@@ -1,0 +1,1689 @@
+\documentclass[conference]{IEEEconf}
+
+\input epsf
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{titlesec}
+\usepackage{balance}
+\usepackage{stfloats}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,backgrounds}
+
+\lstdefinelanguage{Dafny}{
+  keywords={method,function,lemma,predicate,requires,ensures,invariant,
+            forall,exists,assert,assume,var,returns,if,then,else,while,
+            modifies,reads,decreases,ghost,class,datatype,trigger},
+  sensitive=true,
+  morecomment=[l]{//},
+  morestring=[b]"
+}
+\lstset{
+  language=Dafny,
+  basicstyle=\scriptsize\ttfamily,
+  keywordstyle=\bfseries,
+  breaklines=true,
+  breakatwhitespace=false,
+  frame=tb,
+  numbers=none,
+  xleftmargin=0pt,
+  framexleftmargin=0pt,
+  captionpos=b,
+  aboveskip=4pt,
+  belowskip=4pt
+}
+
+\tikzset{
+  phase/.style={draw, rounded corners=3pt, minimum width=1.6cm,
+                minimum height=0.85cm, align=center, font=\scriptsize,
+                fill=blue!10, draw=blue!50!black, thick},
+  artbox/.style={draw, dashed, rounded corners=2pt, minimum width=1.5cm,
+                 minimum height=0.6cm, align=center, font=\tiny,
+                 fill=gray!8},
+  arr/.style={-Latex, thick}
+}
+
+\renewcommand\thesection{\arabic{section}}
+\renewcommand\thesubsectiondis{\thesection.\arabic{subsection}}
+\renewcommand\thesubsubsectiondis{\thesubsectiondis.\arabic{subsubsection}}
+
+\hyphenation{op-tical net-works semi-conduc-tor IEEEconf}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+
+\title{\textbf{\Large DafnyDiag: Hybrid Root-Cause Diagnosis and\\
+Category-Specific Repair Triage for Dafny Verification Timeouts}}
+
+\author{Yeqian Yang$^{1}$, Hongjun Dai$^{1,*}$,\\
+  Yanhu Wang$^{2}$, Fan'an Meng$^{2}$, Zhenyu Zhang$^{2}$\\
+  \normalsize $^{1}$Department of Software, Shandong University, Jinan, Shandong 250101, China\\
+  \normalsize $^{2}$School of Integrated Circuits, Shandong University, Jinan, Shandong 250101, China\\
+  \normalsize yeqianyang1998@gmail.com, dahogn@sdu.edu.cn\\
+  \normalsize wangyh1995@sdu.edu.cn, fameng@mail.sdu.edu.cn, zhenyuzhangedu@gmail.com\\
+  \normalsize *corresponding author
+}
+
+\maketitle
+
+\begin{abstract}
+Formal verification improves software quality, but SMT-backed verifiers
+such as Dafny often time out with little actionable evidence. This paper
+presents DafnyDiag, a five-phase, toolchain-aware,
+LLM-assisted system for diagnosing Dafny verification timeouts and
+triaging category-specific repair interventions. DafnyDiag extracts
+features from Dafny source, verification
+logs, Boogie IR, and SMT-LIB queries; a hybrid classifier combines an
+interpretable rule scorer with selective LLM
+corroboration/fallback, assigning diagnosable timeout-related cases to
+observed root-cause categories with an unknown fallback label. The
+predicted category guides repair triage: DafnyDiag selects a prioritized
+intervention sequence and validates each candidate by re-verifying a
+file copy. We evaluate DafnyDiag on 134 annotated
+verification-problem samples and 233 real-project timed-out methods from
+five open-source Dafny projects. On a new post-revision holdout, the
+frozen detector reaches 71/78 top-1 accuracy (91.0\%). This holdout is
+the main RQ1 external result.
+Annotation-only interventions resolve
+110/220 eligible methods (50.0\%), compared with 87/220 (39.5\%) for
+uniform timeout scaling on the same eligible pool. On the 119-method
+residual pool, a diagnosis-guided LLM patching stage shows a directional
+gain. The resolution rate rises from 4/119 (3.4\%) to 11/119 (9.2\%).
+\end{abstract}
+
+\IEEEoverridecommandlockouts
+\vspace{1.5ex}
+\begin{keywords}
+\itshape Dafny; program verification; SMT; timeout diagnosis;
+repair triage
+\end{keywords}
+
+\IEEEpeerreviewmaketitle
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+Formal verification improves software quality and reliability by
+checking programs against explicit specifications, but SMT-backed
+verifiers still face scalability limits~\cite{jhala2009}. In Dafny,
+timeouts are especially difficult: they are neither proofs nor
+counterexamples, and they usually localize a resource exhaustion to a
+method or assertion batch without explaining the missing proof fact.
+This matters in verified-system case studies such as
+DaisyNFS~\cite{daisy-nfsd} and in program-proof
+practice~\cite{leino2023programproofs}, where timed-out methods can
+accumulate faster than developers can diagnose them manually.
+With project-specific 1--2 second budgets, our study of five
+open-source Dafny projects produced 233 timed-out methods across a
+verified NFS file system, a probability library, and mathematical
+utility libraries.
+Figure~\ref{fig:qrs_position} places this failure mode in the
+Dafny--Boogie--Z3 workflow~\cite{leino2010dafny}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{Figure1.pdf}
+\caption{DafnyDiag in the Dafny verification workflow. Timeouts provide
+no root-cause diagnosis, so DafnyDiag collects cross-layer evidence,
+diagnoses the root cause, and re-verifies repairs.}
+\label{fig:qrs_position}
+\end{figure}
+
+The next challenge is that timeouts do not share one cause. Our
+annotated dataset shows observed root-cause categories that include
+missing triggers, missing lemmas, nonlinear arithmetic, and missing loop
+invariants.
+The missing loop invariant category is underrepresented in
+the current corpus (2/134 samples), so conclusions about it remain
+limited.
+Each category calls for a different intervention, such as trigger injection, VC
+splitting with time-limit escalation, source-level proof decomposition,
+or obligation isolation.
+Consequently, a uniform repair strategy will fail on many cases.
+
+This diversity makes automation hard because evidence is distributed
+across Dafny source, verification logs, Boogie IR, and SMT-LIB queries,
+and standalone LLMs can miss Dafny-specific annotation patterns such as
+triggers. Existing LLM-based proof-generation and Dafny-synthesis
+approaches~\cite{first2023,misu2024dafny} do not combine cross-layer
+timeout diagnosis with diagnosis-guided repair triage.
+
+To address this gap, this paper presents DafnyDiag, a five-phase
+toolchain-aware pipeline for verification, artifact collection, feature
+extraction, diagnosis, and repair triage. DafnyDiag extracts structural
+features from four artifact layers: Dafny source, verification logs,
+Boogie IR, and SMT-LIB queries. It then applies a hybrid root-cause
+classifier. The classifier combines an interpretable rule scorer with
+selective LLM corroboration/fallback.
+The predicted category selects a prioritized repair path. Finally,
+DafnyDiag validates each candidate intervention by re-verification on
+isolated file copies.
+The original source file is not modified during automatic repair.
+We evaluate DafnyDiag on an annotated verification-problem dataset and
+real-project timed-out methods from five open-source Dafny projects.
+The hybrid classifier reaches 90.6\% top-1 accuracy on the fixed
+53-sample labeled set; after the nonlinear-arithmetic-via-induction (NIA-via-induction) detector
+revision, the frozen detector reaches 91.0\% on a new 78-method
+post-revision holdout. Repair-triage
+experiments show higher point estimates than uniform timeout scaling
+and adapted unguided LLM patching; the LLM comparison remains
+directional because the 95\% confidence intervals overlap.
+Quantitative accuracy and resolution-rate claims are primarily driven
+by the three well-represented categories.
+
+This paper makes the following contributions:
+\begin{enumerate}
+\item A project-grounded taxonomy of observed Dafny~4.x verification
+  timeout causes, built from 134 annotated samples from five open-source
+  Dafny projects. Its quantitative claims are driven by the represented
+  categories, with preliminary evidence for loop-invariant timeouts.
+\item A hybrid root-cause classifier that combines an interpretable rule
+  scorer with
+  selective LLM corroboration/fallback and reaches 90.6\% top-1
+  accuracy on a fixed 53-sample labeled set; after revision, the frozen
+  detector reaches 91.0\% on a new 78-method post-revision holdout.
+\item A category-specific repair-triage and validation pipeline that
+  maps each root cause to prioritized annotation and
+  proof-decomposition interventions, with diagnosis-guided LLM patching
+  evaluated as an auxiliary residual-pool repair path.
+\item A public artifact with code, annotated datasets, scripts, and
+  result tables for reproducing all reported measurements.
+\end{enumerate}
+
+%=====================================================================
+\section{Background and Related Work}
+%=====================================================================
+\subsection{Verification Timeouts in Quality and Reliability Assurance}
+
+Formal verification is a core technique for software quality and
+reliability assurance: specifications, assertions, loop invariants, and
+auxiliary lemmas provide machine-checkable evidence that an implementation
+satisfies its intended functional properties. In safety- and
+security-critical settings, the same mechanism is also used to encode
+safety constraints, access-control properties, protocol invariants, and
+other assurance obligations. However, the practical value of such evidence
+depends on the diagnosability of the verification workflow itself.
+
+On complex verification conditions and under bounded verification
+budgets, SMT-backed verifiers such as Dafny may end in a timeout or
+out-of-resource outcome rather than returning a definitive verification
+outcome.
+A timeout leaves the assurance obligation unresolved: developers do not
+know whether the cause is a missing loop invariant, an unguided
+quantifier trigger, an absent auxiliary lemma, or nonlinear arithmetic.
+This makes timeout diagnosis a software quality and reliability problem
+in the verification process itself. A reliable assurance workflow should
+localize the likely root cause, select an appropriate repair strategy,
+and validate the result by re-verification.
+
+\subsection{The Dafny--Boogie--Z3 Pipeline}
+
+Modern SMT-based program verification~\cite{nieuwenhuis2006}
+discharges proof obligations by reducing them to satisfiability
+queries. When Dafny verification runs, the compiler translates
+each method into a Boogie program~\cite{barnett2005boogie}. The
+translation encodes preconditions, postconditions, and loop invariants
+as assumption/assertion pairs around the method body.
+Boogie computes verification conditions and organizes them into
+assertion batches or solver queries. These queries are encoded in
+SMT-LIB~\cite{barrett2011smtlib} form for Z3~\cite{demoura2008z3}.
+Z3 attempts to refute the negation of each query. If a query or
+assertion batch is not discharged within the configured time or solver
+resource budget, Dafny reports a timeout or out-of-resource outcome.
+Wall-clock time limits and solver-side resource-limit units are separate
+controls. The foundational DPLL(T) framework~\cite{nieuwenhuis2006}
+underlies this procedure, splitting satisfiability between a
+propositional solver and theory-specific decision procedures.
+Related verification pipelines, including Why3\cite{filliatre2013}, VeriFast\cite{jacobs2011verifast}, and
+Frama-C/WP~\cite{baudin2021frama},
+similarly expose intermediate proof obligations. DafnyDiag focuses on
+the Dafny--Boogie--Z3 artifact chain and treats those artifacts as
+diagnostic evidence for timeouts rather than as a standalone
+proof-generation target.
+
+Two Z3 mechanisms are central to timeout root causes.
+First, quantifier instantiation via E-matching: Z3 matches
+universally quantified axioms against ground terms using trigger
+patterns~\cite{demoura2007ematching,ge2009}. Without explicit trigger
+annotations, Z3 selects heuristic patterns that may produce
+instantiation loops (divergence) or no instantiation (proof blocked).
+Second, arithmetic theory selection: nonlinear arithmetic over
+symbolic variables is substantially harder than linear arithmetic and
+can lead to expensive or unstable solver search. Dafny and Z3 expose
+options that affect nonlinear-arithmetic reasoning, but solver-side
+support often still needs source-level proof decomposition or auxiliary
+lemmas in verification practice.
+
+Dafny exposes controls that are relevant to timeout repair.
+The verification time limit sets a wall-clock limit for each generated VC.
+When we report a per-method budget, we mean the configured Dafny value
+used for a method-level collection or re-verification run; Dafny
+enforces that value on each generated verification condition rather
+than as a separate global wall-clock limit for the whole method.
+The time-limit multiplier method attribute scales this limit by factor
+$n$. The split-on-every-assert attribute instructs Boogie to verify each
+assertion in its own VC,
+reducing per-VC complexity without altering proof semantics. These
+controls affect how verification obligations are budgeted and
+partitioned.
+
+\subsection{Timeout Root-Cause Categories}
+
+Dafny verification timeouts can arise from several recurring
+proof-engineering failure modes. In this work, we organize these failure
+modes into root-cause categories used by the diagnosis and repair
+pipeline. Table~\ref{tab:taxonomy} defines the active categories and
+their key diagnostic signals; repair operators are listed later in
+Table~\ref{tab:repair_ops}.
+
+\begin{table*}[t]
+\centering
+\caption{Verification Timeout Root-Cause Taxonomy}
+\label{tab:taxonomy}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{3.4cm}p{6.0cm}p{6.2cm}}
+\toprule
+\textbf{Category} & \textbf{Definition} & \textbf{Key diagnostic signals} \\
+\midrule
+\texttt{missing\_lemma} &
+  An intermediate algebraic or data-structure lemma required to close
+  the VC is absent; Z3 cannot bridge the proof gap alone. &
+  Elevated Boogie \texttt{assume}/\texttt{assert} counts; unresolved
+  function applications in the SMT query; high assert-to-VC ratio. \\
+\addlinespace
+\texttt{missing\_trigger} &
+  A \texttt{forall} quantifier lacks an explicit trigger annotation;
+  Z3's heuristic pattern may cause instantiation loops or no
+  instantiation~\cite{demoura2007ematching,moskal2008triggers}. &
+  \texttt{forall} without \texttt{:trigger} in Dafny source;
+  elevated quantifier-instantiation count. \\
+\addlinespace
+\texttt{nonlinear\_arithmetic} &
+  The proof involves multiplication, division, or modulo on symbolic
+  operands, which moves the obligation outside linear arithmetic. &
+  Non-constant \texttt{*}/\texttt{/}/\texttt{\%} in source or in
+  \texttt{ensures} clauses; polynomial terms in SMT query; file path
+  under nonlinear-arithmetic library directories. \\
+\addlinespace
+\texttt{missing\_loop\_invariant} &
+  A loop body cannot be verified without additional invariant clauses;
+  the verifier exhausts resources searching for a proof fixpoint. &
+  Loop body dominates the method; sparse invariant set;
+  large Boogie VC on the loop-exit path. \\
+\bottomrule
+\multicolumn{3}{p{15.8cm}}{\scriptsize
+  The current dataset contains only two
+  \texttt{missing\_loop\_invariant} instances, so claims about this
+  category remain limited.}\\
+\end{tabular}
+\end{table*}
+
+The categories overlap with existing proof-engineering techniques but
+serve a different purpose. Work on automated induction, quantifier
+instantiation, and trigger selection studies how to discharge particular
+classes of proof obligations~\cite{moskal2008triggers},
+while invariant-inference systems such as Daikon~\cite{ernst2007daikon}, Houdini~\cite{flanagan2001houdini}, IC3/PDR~\cite{bradley2011sat}, and
+ICE~\cite{garg2014} generate candidate invariants or abstract-state facts.
+DafnyDiag is complementary: it first diagnoses which proof-engineering
+failure mode is most likely responsible for a timeout, then selects the
+corresponding repair path.
+
+\subsection{Related Work}
+
+\subsubsection{SMT-based verification and triggers.}
+Dafny lowers programs through Boogie to SMT-LIB queries discharged by
+Z3. Z3 provides the SMT backend
+used in this workflow~\cite{demoura2008z3}. Related verification
+pipelines such as Why3 and VeriFast expose intermediate proof
+obligations in a similar way~\cite{filliatre2013,jacobs2011verifast}.
+Frama-C/WP provides another verification pipeline for C programs
+with generated proof obligations~\cite{baudin2021frama}. Quantifier
+instability is closely tied to E-matching and trigger selection
+~\cite{ge2009}. Dafny proof guidance also emphasizes
+explicit trigger annotations~\cite{moskal2008triggers}.
+These lines of work explain why the relevant evidence is distributed
+across source code, verifier logs, Boogie IR, and SMT-LIB queries; our
+system uses those layers to diagnose timeout causes rather than to
+extend the prover itself.
+
+\subsubsection{Invariant and proof-engineering assistance.}
+A second line of work synthesizes missing proof facts. Daikon infers
+likely invariants from executions, while Houdini infers conjunctive
+Boogie invariants by fixpoint iteration
+~\cite{ernst2007daikon,flanagan2001houdini}. IC3/PDR infers inductive
+facts for transition systems~\cite{bradley2011sat}. ICE learns invariants
+from positive, negative, and implication examples~\cite{garg2014}.
+These systems are most relevant when the repair target is already known.
+Here, the diagnostic step comes first: the system asks whether an
+invariant-related timeout pattern is present, and the current corpus
+treats that category as preliminary.
+
+\subsubsection{Automated and LLM-assisted repair.}
+Repair work addresses the next step after diagnosis. Classical automated
+program repair generates patches using search, templates, or semantic
+constraints~\cite{weimer2009,kim2013}. Angelix uses semantic analysis
+and constraint solving for repair~\cite{mechtaev2016angelix}.
+LLM-based formal-methods systems synthesize Dafny programs or invariants
+from specifications and context~\cite{pei2023invariants}.
+Other work studies LLM-based proof generation and retrieval-augmented
+theorem proving~\cite{yang2023}. In contrast, the LLM is not
+the primary proof engine in our pipeline: it is used selectively for
+fallback or corroboration during diagnosis and as an auxiliary repair
+path for residual cases.
+
+\section{DafnyDiag Design}
+%=====================================================================
+
+\subsection{Pipeline Overview}
+\label{sec:pipeline}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{Figure2.png}
+\caption{DafnyDiag pipeline.
+  Phase~1 produces the timed-out-method set; Phases~2--4 diagnose each
+  method from multi-layer artifacts; Phase~5 applies category-specific
+  repairs and re-verifies file copies.}
+\label{fig:pipeline}
+\end{figure*}
+
+Figure~\ref{fig:pipeline} summarizes DafnyDiag as a five-stage
+diagnosis-and-repair pipeline. The workflow consists of the following
+stages:
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\parsep}{0pt}
+\item Phase~1. Dafny runs with a fixed verification timeout.
+Methods whose batches time out or exhaust resources are retained.
+\item Phase~2. DafnyDiag gathers the evidence used for
+diagnosis: the source span, verifier logs, Boogie IR, and SMT-LIB
+solver queries.
+\item Phase~3. These artifacts are converted into a feature
+vector $\mathbf{f}$. The features capture source, log, Boogie, and
+SMT-level signals.
+\item Phase~4. A root-cause category is assigned. The rule
+scorer gives the primary prediction, and the LLM is used only for
+low-confidence cases or corroboration.
+\item Phase~5. The repair path for the predicted category is
+applied. Each candidate patch is written to a file copy and accepted
+only if Dafny verifies it.
+\end{itemize}
+
+Phase~4 also includes a targeted NIA-via-induction revision pass. When
+a case first looks like \texttt{missing\_lemma}, the pass checks whether
+hidden nonlinear arithmetic appears through induction helpers. If the
+evidence is strong enough, the diagnosis is revised to
+\texttt{nonlinear\_arithmetic}; Section~\ref{sec:nia-induction}
+describes this pass in detail.
+
+\subsection{Multi-Layer Feature Extraction}
+\label{sec:features}
+
+DafnyDiag extracts features from four artifact layers.
+Table~\ref{tab:features} lists the feature groups and their primary
+diagnostic targets.
+
+\begin{table}[t]
+\centering
+\caption{Multi-Layer Feature Groups}
+\label{tab:features}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{1.1cm}p{4.2cm}p{2.4cm}}
+\toprule
+\textbf{Layer} & \textbf{Features} & \textbf{Primary signal} \\
+\midrule
+  Source &
+    \texttt{forall\_no\_trigger};
+    \texttt{nonlinear\_op};
+    \texttt{bv\_type\_present};
+    loop/invariant count;
+    lemma call depth;
+    method line count &
+    \texttt{miss\_trigger};
+    \texttt{nlin\_arith.};
+    \shortstack[l]{\texttt{complex\_}\\\texttt{bitvector}};
+    \texttt{loop\_inv};
+    \texttt{miss\_lemma} \\
+\addlinespace
+Log &
+  \texttt{resource\_count};
+  \texttt{assertion\_count};
+  timed-out assert ratio;
+  rlimit throughput &
+  All categories \\
+\addlinespace
+Boogie &
+  Procedure/\texttt{assert}/\texttt{assume}/\texttt{forall} counts;
+  \texttt{select}/\texttt{store} counts;
+  slicer-side induction-helper evidence &
+  \texttt{miss\_lemma};
+  \texttt{loop\_inv} \\
+\addlinespace
+  SMT-LIB &
+    Quantifier count;
+    explicit-pattern count;
+    nonlinear-term count;
+    bitvector-sort flag &
+    \texttt{miss\_trigger};
+    \texttt{nlin\_arith.};
+    \shortstack[l]{\texttt{complex\_}\\\texttt{bitvector}} \\
+\bottomrule
+\multicolumn{3}{l}{\scriptsize
+  \texttt{miss\_*} = \texttt{missing\_*};\;
+  \texttt{nlin\_arith.} = \texttt{nonlinear\_arithmetic}} \\
+\multicolumn{3}{l}{\scriptsize
+  \texttt{complex\_bitvector} is reserved and not evaluated in dataset~v2.}
+\end{tabular}
+\end{table}
+
+\textbf{Source layer.}
+Features are computed by regular-expression patterns and
+indentation-aware line scanning without invoking a full Dafny parser,
+making extraction applicable to files that partially fail to parse
+under Dafny~4.x syntax changes.
+The trigger signal compares a method's total \texttt{forall}/quantifier
+count with its \texttt{\{:trigger\}} annotation count: zero annotations
+against a non-zero quantifier count indicates fully heuristic trigger
+selection, while fewer annotations than quantifiers indicates partial
+coverage. \texttt{nonlinear\_op} flags occurrences of \texttt{*},
+\texttt{/}, or \texttt{\%} where at least one operand is a non-literal
+term.
+
+\textbf{Boogie IR layer.}
+The extractor counts Boogie-level structural elements
+(\texttt{procedure}, \texttt{assert}, \texttt{assume}, \texttt{forall},
+\texttt{select}, \texttt{store}) to indicate how much proof work the
+VC carries and how many array/map accesses it involves. The
+NIA-via-induction revision pass additionally uses an inter-procedural
+slicer (\texttt{bpl\_slicer.py}, Section~\ref{sec:pipeline}) to check
+induction-helper call patterns for hidden nonlinear operators; this
+slicer-side evidence complements the file-level Boogie counts and is
+not part of the per-method feature vector scored by the rule scorer.
+
+\textbf{SMT-LIB layer.}
+The \emph{explicit-pattern count} counts \texttt{:pattern} annotations
+in quantifier declarations; zero patterns with nonzero quantifier
+count indicates fully heuristic trigger selection. Nonlinear-term
+detection identifies \texttt{*} and \texttt{div} applied to symbolic
+(non-numeral) terms in the SMT formula.
+
+\subsection{Rule-Based Scorer}
+\label{sec:rule}
+
+For each diagnosis category considered by the scorer, the rule scorer
+accumulates additive bonuses from a category-specific base contribution
+and a set of Boolean indicator predicates over the feature vector
+$\mathbf{f}$, and then caps the result at one:
+\[
+  \text{conf}(c,\mathbf{f})
+  = \min\!\Bigl(1,\;
+    w_{c,0} + \sum_i w_{c,i}\cdot\mathbf{1}[p_{c,i}(\mathbf{f})]\Bigr).
+\]
+Weights are additive (not normalized by $\sum_i w_{c,i}$) and are drawn
+from the implementation's \texttt{THRESHOLDS} table. Of the four
+represented categories, three---\texttt{missing\_lemma},
+\texttt{missing\_trigger}, and \texttt{nonlinear\_arithmetic}---carry
+enough labeled samples for quantitative claims;
+\texttt{missing\_loop\_invariant} is scored by the same mechanism but
+is underrepresented (2/134) and reported only for pipeline
+completeness. The reserved \texttt{complex\_bitvector} branch is
+retained in the implementation but is not scored on dataset~v2 because
+the dataset contains no such instances.
+Weights were set manually from development runs, synthetic single-cause
+examples, and expert inspection of the evidence patterns. They were not
+tuned on the fixed dataset~v1 used for RQ1. The category with the
+highest confidence above decision threshold $\theta\!=\!0.45$ is
+returned as the top prediction; otherwise the method is labeled
+\texttt{unknown}.
+
+For \texttt{missing\_trigger}, the dominant signal is a bare
+\texttt{forall} without a \texttt{\{:trigger\}} annotation. The score
+combines a quantifier-presence base contribution with a no-trigger bonus
+and additional SMT-layer evidence, so a bare \texttt{forall} typically
+yields a high score for this category when no stronger competing
+diagnosis fires. In the labeled data used for evaluation, this signal
+matched the trigger-related cases and did not fire on other categories;
+Section~\ref{sec:rq1} reports the resulting accuracy.
+
+For \texttt{nonlinear\_arithmetic}, several predicates contribute:
+source-level nonlinear operators, nonlinear arithmetic operators
+($*$, $/$, or $\%$) appearing in \texttt{ensures} clauses,
+nonlinear-term presence in the SMT query, and a project-path prior for
+files in nonlinear-arithmetic library directories such as
+\texttt{DivMod}, \texttt{ModInternals}, and
+\texttt{LittleEndianNat}. These predicates have higher false-positive
+rates than
+the trigger signal, because library functions can hide arithmetic
+under opaque function symbols.
+
+\subsection{LLM Corroboration and Fallback Classifier}
+\label{sec:llm}
+
+DafnyDiag can invoke an LLM in two situations. When the rule scorer is
+confident, the LLM is used only for corroboration: agreement increases
+the confidence score, while disagreement is recorded as a sub-signal and
+does not override the rule verdict. When the rule scorer returns
+confidence below $\theta$ or category \texttt{unknown}, the same LLM
+client acts as a fallback classifier. The prompt provides: (a)~the
+active category set; (b)~the first 3{,}000 characters of the method's
+Dafny source; (c)~the timeout outcome; and (d)~a JSON output schema for
+\texttt{category}, \texttt{confidence}, and \texttt{reason}. The prompt
+template substitutes method text using \texttt{str.replace()} rather
+than Python \texttt{str.format()}, because Dafny source contains literal
+braces that \texttt{format()} would misinterpret as format placeholders.
+
+The LLM response is parsed by extracting the first JSON object in the
+reply. A regex fallback handles free-text responses (observed in
+approximately 8\% of GLM-4-Flash outputs during evaluation).
+DafnyDiag supports two LLM backends used in this study:
+\texttt{claude\_cli} (Claude Sonnet~4.6 via local CLI subprocess)
+and \texttt{glm} (Zhipu GLM-4-Flash via \texttt{open.bigmodel.cn}).
+
+\subsection{Hybrid Fusion}
+\label{sec:hybrid}
+
+Algorithm~\ref{alg:hybrid} gives the hybrid classification procedure.
+The rule scorer runs first; a selective LLM call either corroborates a
+confident rule prediction or supplies a fallback on uncertain cases.
+When the rule scorer is confident, the LLM cannot override the rule
+verdict.
+When rule and LLM agree, the confidence is boosted by $0.15$ to
+reflect corroborating evidence from two independent sources.
+When the rule scorer is confident ($\geq\theta$) but the LLM
+disagrees, the rule verdict is kept, because Dafny annotation patterns
+lie outside LLM training distributions. When neither source is
+confident, a file-path keyword hint provides a low-confidence fallback.
+
+\begin{algorithm}[t]
+\caption{HybridDiagnose($\mathbf{f}$, $\textit{src}$, $\textit{llm}$)}
+\label{alg:hybrid}
+\begin{algorithmic}[1]
+\STATE $c_r,\, s_r,\, \mathit{ev} \leftarrow \textsc{RuleScore}(\mathbf{f})$
+\IF{$c_r \neq \text{unknown}$ \AND $s_r \geq \theta$}
+  \IF{\textit{llm} available}
+    \STATE $c_l,\, s_l \leftarrow \textsc{LLMClassify}(\textit{src})$
+    \IF{$c_l = c_r$}
+      \STATE $s_r \leftarrow \min(1.0,\; s_r + 0.15)$
+    \ELSE
+      \STATE record $c_l$ as sub-signal; keep $c_r$
+    \ENDIF
+  \ENDIF
+  \RETURN $c_r,\, s_r,\, \mathit{ev}$
+\ENDIF
+\IF{\textit{llm} available}
+  \STATE $c_l,\, s_l \leftarrow \textsc{LLMClassify}(\textit{src})$
+  \IF{$c_l \neq \text{unknown}$ \AND $s_l \geq 0.5$}
+    \RETURN $c_l,\, s_l,\, \text{llm-only}$
+  \ENDIF
+\ENDIF
+\STATE $c_h \leftarrow \textsc{PathHint}(\textit{src})$
+\RETURN $c_h \text{ or unknown},\; 0.4,\; \text{no evidence}$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Category-Specific Repair Triage}
+\label{sec:repair}
+
+Table~\ref{tab:repair_ops} lists the repair operators applied per
+category in priority order. The validation loop halts when the method
+verifies or the sequence is exhausted.
+
+\begin{table}[t]
+\centering
+\caption{Category-Specific Repair Operator Sequences}
+\label{tab:repair_ops}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{2.8cm}p{4.8cm}}
+\toprule
+\textbf{Category} & \textbf{Operators (priority order)} \\
+\midrule
+\texttt{missing\_lemma} &
+  (1)~\texttt{:vcs\_split};
+  (2)~\texttt{:tlm~2};
+  (3)~\texttt{:tlm~4};
+  (4)~\texttt{:tlm~8} \\
+\addlinespace
+\texttt{missing\_trigger} &
+  (1)~Trigger injection;
+  (2)~\texttt{:tlm~2} \\
+\addlinespace
+\shortstack[l]{\texttt{nonlinear\_}\\\texttt{arithmetic}} &
+  (1)~\texttt{assert} decomposition;
+  (2)~\texttt{calc} block;
+  (3)~\texttt{:tlm~4} \\
+\addlinespace
+\shortstack[l]{\texttt{missing\_loop\_}\\\texttt{invariant}} &
+  (1)~Obligation isolation;
+  (2)~\texttt{:tlm~2};
+  (3)~\texttt{:tlm~4} \\
+\bottomrule
+\multicolumn{2}{l}{\scriptsize
+  \texttt{:vcs\_split} = \texttt{\{:vcs\_split\_on\_every\_assert\}}} \\
+\multicolumn{2}{l}{\scriptsize
+  \texttt{:tlm~n} = \texttt{\{:timeLimitMultiplier~n\}}} \\
+\end{tabular}
+\end{table}
+
+\textbf{Annotation repair.}
+\texttt{\{:vcs\_split\_on\_every\_assert\}} splits the Boogie VC so
+each assertion is verified independently, reducing per-VC complexity.
+Escalating \texttt{\{:timeLimitMultiplier\}} then re-budgets each
+sub-VC. Both operators are semantics-preserving: no proof obligations
+are removed or weakened.
+
+\textbf{Trigger injection.}
+For \texttt{missing\_trigger}, DafnyDiag identifies each bare
+\texttt{forall}, derives a trigger from the outermost application in
+the quantifier body, and inserts a \texttt{\{:trigger\}} annotation
+before the body. Two checks reject unsuitable candidates:
+triggers consisting only of a bare variable (too broad, causes
+matching loops~\cite{moskal2008triggers}) and triggers that span the
+entire body (too specific, unlikely to fire on relevant ground terms).
+
+\textbf{NIA proof-decomposition hints.}
+For \texttt{nonlinear\_arithmetic}, DafnyDiag emits structured
+suggestions (bridging \texttt{assert}s and \texttt{calc} blocks)
+that the Setting~C LLM stage materializes into concrete patches. A targeted probe (Section~\ref{sec:nia-induction}) showed
+that solver-side tactic switching alone resolves 0/84 unresolved
+\textit{dafny-libraries} NIA methods, motivating source-level
+decomposition as the primary repair.
+
+\textbf{Validation.}
+After each operator, DafnyDiag calls
+\texttt{dafny verify --filter-symbol:<name>} on the modified file
+copy, with \texttt{--filter-position} added for \textit{dfyconfig}-based
+projects that require file-scoped filtering.
+A method is considered resolved when the filtered target method reports
+\texttt{Passed} and no new failures are introduced in other methods of
+the file.
+For LLM-generated candidates, DafnyDiag checks the patch before
+re-verification and rejects changes to method signatures,
+\texttt{requires}/\texttt{ensures} clauses, or existing assertions.
+Accepted patches are limited to proof guidance: auxiliary
+\texttt{assert}s, lemma calls, trigger annotations, and \texttt{calc}
+blocks.
+
+\subsection{Implementation Notes}
+\label{sec:impl}
+
+DafnyDiag is implemented in Python~3.10. The \texttt{dafnydiag}
+package contains the verifier, extractor, rule scorer, hybrid fusion,
+and NIA-via-induction revision pass; \texttt{dafnydiag\_new} is used
+only for the LLM classifier client and response parser. The verifier
+normalizes all five timeout-output formats observed in Dafny~4.0--4.11,
+because Dafny~4.x changed timeout reporting from exit code to
+per-method standard-output messages. Parallelism uses a
+\texttt{--cores~k} flag that distributes timed-out methods across $k$
+worker processes. The Setting~A evaluation in Section~\ref{sec:rq2}
+used a 4-way split with 4 cores per split.
+Feature names used in Table~\ref{tab:features} (e.g.,
+\texttt{forall\_no\_trigger}, \texttt{nonlinear\_op}) are paper-level
+aliases for readability; the released implementation prefixes
+source-layer features with \texttt{dafny\_} and SMT-LIB features with
+\texttt{smt2\_}.
+The public artifact contains the implementation, datasets, scripts,
+result tables, and accepted patch diffs. It records project revisions,
+Dafny/Z3 versions, collection budgets, command lines, diagnosis outputs,
+and repair outcomes used in the evaluation.
+
+%=====================================================================
+\section{Experimental Evaluation}
+%=====================================================================
+
+\subsection{Dataset and Annotation Protocol}
+\label{sec:dataset}
+
+We selected five publicly available Dafny projects compatible with
+Dafny~4.11.0 that each produce at least two timeout-related candidates
+under project-specific 1--2\,s collection budgets:
+\textit{daisy-nfsd}~\cite{daisy-nfsd} (verified NFS server, 59 samples),
+\textit{dafny-libraries} (official standard library, 40 samples),
+\textit{dafny-vmc} (Monte Carlo probability library, 27 samples),
+\textit{dafny-vmc2} (VMC extension fork, 6 samples), and
+\textit{dafny-stdlib} (supplementary data structures, 2 samples).
+All experiments use Dafny~4.11.0 with Z3~4.8.12 on Linux x86-64.
+
+For each project, \texttt{dafny verify --verification-time-limit~$T$}
+with $T\in\{1,2\}$ identifies timed-out methods. Methods with outcome
+\texttt{TimedOut} or \texttt{OutOfResource}, together with
+timeout-related \texttt{Failed} assertion batches produced by the same
+collection workflow (isolated-assertion runs that surface a per-batch
+failure without the outer method verifying), are added to the
+candidate pool. Methods
+that time out only with \texttt{--isolate-assertions} active but not
+in the default mode are excluded, as their behavior is
+artifact-dependent. Duplicate method-file pairs from multiple
+evaluation runs are deduplicated on the project + relative-path +
+method-name key before annotation.
+
+Each candidate is first processed by the rule scorer and by
+GLM-4-Flash; the proposed label and evidence strings are written into
+a review CSV. A single human annotator then adjudicates each row by
+inspecting the Dafny source, Boogie IR, and evidence, either accepting
+the proposed label (\texttt{auto\_accepted}) or overriding it with a
+corrected category and a one-sentence evidence note. All samples with
+rule confidence below~$0.6$ are re-inspected regardless of the agreement
+field. Methods with ambiguous or multi-cause timeouts are excluded
+(\texttt{unknown}). Because the process is single-annotator
+adjudication rather than independent double annotation, we treat label
+validity as a threat in Section~\ref{sec:threats}.
+The post-revision holdout uses a separate frozen source-review protocol. Its
+labels are assigned by a rubric that reads the method
+source, path, and outcome, but not the revised detector prediction.
+
+The final dataset contains 134 verification-problem samples from 134
+distinct methods. The outcome breakdown is \texttt{TimedOut}~103
+(76.9\%), \texttt{Failed}~29 (21.6\%), and
+\texttt{OutOfResource}~2 (1.5\%). The \texttt{Failed} rows are retained
+because they arise from the same timeout-collection workflow: after
+batch isolation or repeated verification, Dafny reports the unresolved
+assertion batch as \texttt{Failed} rather than as a top-level timeout.
+Mean annotator confidence is 0.67; 92.5\% of samples are
+\texttt{auto\_accepted}. Table~\ref{tab:dataset} shows the
+project-by-category distribution. The dominance of
+\texttt{missing\_lemma} (85/134, 63.4\%) reflects the project
+selection: file-system consistency proofs, probability formalizations,
+and mathematical-library lemma chains all depend on dense auxiliary
+lemma hierarchies. The scarcity of \texttt{missing\_loop\_invariant}
+(2/134) and the absence of \texttt{complex\_bitvector} reflect the
+functional verification style of the selected projects
+(see Section~\ref{sec:threats}).
+
+\begin{table}[t]
+\centering
+\caption{Dataset v2 -- Project $\times$ Category (134 samples)}
+\label{tab:dataset}
+\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Project} & \textbf{ML} & \textbf{MT} & \textbf{NA} & \textbf{LI} & \textbf{Tot.} \\
+\midrule
+daisy-nfsd      & 43 &  9 &  5 & 2 &  59 \\
+dafny-libraries & 21 &  4 & 15 & 0 &  40 \\
+dafny-vmc       & 16 & 11 &  0 & 0 &  27 \\
+dafny-vmc2      &  3 &  3 &  0 & 0 &   6 \\
+dafny-stdlib    &  2 &  0 &  0 & 0 &   2 \\
+\midrule
+\textbf{Total} &\textbf{85}&\textbf{27}&\textbf{20}&\textbf{2}&\textbf{134}\\
+\bottomrule
+\multicolumn{6}{l}{\scriptsize ML=\texttt{missing\_lemma};\;
+  MT=\texttt{missing\_trigger}} \\
+\multicolumn{6}{l}{\scriptsize NA=\texttt{nonlinear\_arithmetic};\;
+  LI=\texttt{missing\_loop\_invariant}}
+\end{tabular}
+\end{table}
+
+\subsection{Research Questions}
+
+Our evaluation addresses two questions corresponding to DafnyDiag's two
+intended functions: timeout diagnosis and diagnosis-guided repair triage.
+
+\textbf{RQ1 (Diagnosis Accuracy).}
+On the fixed classifier-comparison set, the revision-analysis blind set,
+and the post-revision holdout, how accurately do the classifiers identify
+the adjudicated root-cause category?
+
+\textbf{RQ2 (Repair Triage and Resolution).}
+On collected timeout pools from real Dafny projects, how many methods
+can DafnyDiag route to effective annotation interventions and residual
+LLM patching, and how do these diagnosis-guided paths compare with
+unguided LLM patching and uniform timeout scaling under the same stated
+pool definitions?
+
+\subsection{Evaluation Pools}
+\label{sec:pools}
+
+\begin{table}[t]
+\centering
+\caption{Evaluation Pools}
+\label{tab:pools}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{2.2cm}r p{2.7cm} p{1.1cm}}
+\toprule
+\textbf{Pool} & \textbf{N} & \textbf{Role} & \textbf{Claim} \\
+\midrule
+Dataset~v1 & 53 & fixed classifier comparison & aux. \\
+Dataset~v2 & 134 & taxonomy/category counts & data \\
+Revision blind set & 49 & revision stress test & aux. \\
+Post-revision holdout & 78 & RQ1 external check & main \\
+Full timeout pool & 233 & repair universe & ctx. \\
+Eligible pool & 220 & Setting~A / same-pool naive & main \\
+Residual pool & 119 & Settings~B/C and LLM baselines & main \\
+Curated slices & 52/23 & operator isolation & aux. \\
+NIA-retry view & 119 & residual label/retry view & aux. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:pools} separates diagnosis pools from repair pools.
+RQ1 uses Dataset~v1 for fixed-set classifier comparison. It uses the
+49-method blind check for revision analysis and the 78-method
+post-revision holdout as the main external check. RQ2 uses the
+233-method full timeout pool as the repair universe, the 220-method
+eligible pool for Setting~A, and the 119-method residual pool for
+Settings~B/C. The curated slices and NIA-retry view are auxiliary; the
+latter keeps the same 119 residual methods and reports the separate
+14-method NIA retry where relevant.
+
+\subsection{RQ1: Diagnosis Accuracy}
+\label{sec:rq1}
+
+We evaluate all five classifier configurations on dataset~v1
+(53 samples, see Section~\ref{sec:pools}). Top-1 accuracy is the
+fraction of samples whose predicted category matches the ground-truth
+label, and no parameter tuning was performed on this set.
+
+Table~\ref{tab:accuracy} shows that the hybrid obtains the highest
+top-1 count on this fixed 53-sample set. We interpret this as an
+in-sample comparison, not as a standalone generalization estimate. The
+post-revision holdout below provides the external check. The
+gain over the rule scorer concentrates on cases where arithmetic
+evidence is hidden behind opaque function symbols and is therefore
+invisible to the structural rule signals; the category-level
+breakdown below identifies where each component contributes.
+
+\begin{table}[t]
+\centering
+\caption{Top-1 Diagnosis Accuracy (53 labeled samples)}
+\label{tab:accuracy}
+\footnotesize
+\begin{tabular}{p{4.0cm}rr}
+\toprule
+\textbf{Classifier} & \textbf{Correct/Total} & \textbf{Acc.} \\
+\midrule
+Rule-only                         & 43/53 & 81.1\% \\
+LLM-only (GLM-4-Flash)            & 31/53 & 58.5\% \\
+LLM-only (Claude Sonnet~4.6)      & 33/53 & 62.3\% \\
+Hybrid (Rule + GLM-4-Flash)       & 48/53 & \textbf{90.6\%} \\
+Hybrid (Rule + Claude Sonnet~4.6) & 48/53 & \textbf{90.6\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 10 rule-only errors on the 53-sample set are distributed across
+all four categories: 
+\begin{enumerate}
+  \item \texttt{missing\_lemma} (4).
+  \item  \texttt{missing\_trigger} (2).
+  \item  \texttt{nonlinear\_arithmetic} (2).
+  \item  \texttt{missing\_loop\_invariant} (2).
+\end{enumerate}
+The \texttt{missing\_trigger} signal remains the most reliable of the four but is not perfect on this set (9/11); both standalone LLMs score near zero on trigger cases because the Dafny-specific trigger syntax is absent from
+general-purpose training data.
+The rule scorer's \texttt{nonlinear\_arithmetic} errors include
+methods that hide multiplications behind library functions (e.g.,
+\texttt{Nat.Pow}). The LLM recovers several of these from lemma names
+and postcondition structure, which is the primary source of the
+hybrid's improvement.
+
+GLM-4-Flash and Claude Sonnet~4.6 yield the same aggregate hybrid
+accuracy (48/53 = 90.6\%) despite a 3.8-point difference in standalone
+accuracy; per-sample hybrid predictions differ on 3 of the 53 methods,
+so the two backends agree on aggregate count but are not identical on
+individual cases. The LLM can change the final category only for
+methods where rule confidence falls at or below $\theta$; on confident
+rule cases it can only corroborate the rule verdict. This aggregate
+equivalence means that either backend gives the same top-1 count on
+this fixed set, though individual predictions may differ.
+
+The 5 hybrid misclassifications involve methods that combine two
+potential root causes---e.g., a lemma statement whose proof requires
+nonlinear arithmetic. The single-label taxonomy forces an arbitrary
+choice that neither classifier matches consistently. Multi-label
+diagnosis is a direction for future work.
+
+To test the fixed-set result, we blind-annotated 49 additional
+\textit{dafny-libraries} samples. The pre-revision pipeline scored
+14/49 (28.6\%). Most errors were \emph{proximate-vs.-ultimate}
+confusions: the rule scorer labeled failing induction-framework helpers
+as \texttt{missing\_lemma}, while the postcondition exposed
+\texttt{nonlinear\_arithmetic}. This blind set motivated the
+NIA-via-induction revision. It is therefore revision analysis, not
+independent post-revision evidence. Re-running the revised detector on
+the same annotations gives 42/49 top-1 accuracy (85.7\%, Wilson 95\%
+CI: [73.3\%,\,92.9\%]).
+
+The main RQ1 external result uses a frozen revised detector and a new
+78-method post-revision holdout drawn from previously unused timeout
+candidates. The holdout labels are frozen source-review labels, not
+outputs from the revised detector. DafnyDiag reaches 71/78 top-1
+accuracy (91.0\%, Wilson 95\% CI: [82.6\%,\,95.6\%]). The seven errors
+are four NIA induction helpers predicted as \texttt{missing\_trigger}.
+Three \textit{daisy-nfsd} initialization methods are predicted as
+\texttt{unknown}. The fixed set remains the classifier-comparison set;
+the 49-method blind set remains the revision-analysis set.
+
+\subsection{RQ2: Repair Triage and Resolution}
+\label{sec:rq2}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\columnwidth]{Figure3.png}
+\caption{Repair evaluation flow.
+  Setting~A applies annotation-only repair and re-verifies each candidate.
+  The remaining methods form the residual LLM patching pool, which is
+  handled either without diagnosis guidance in Setting~B or with
+  diagnosis-guided hints in Setting~C. Lemma retrieval and
+  closed-loop distillation provide
+  additional support for Setting~C.}
+\label{fig:repair_flow}
+\end{figure}
+
+Figure~\ref{fig:repair_flow} summarizes the repair-evaluation flow used
+for RQ2. The quantitative outcomes of each setting are reported in
+Table~\ref{tab:repair_results}.
+
+\textbf{Naive baseline.}
+As a contextual baseline, we re-run Dafny with an 8$\times$ timeout
+budget (\texttt{--verification-time-limit~16} for 2\,s methods;
+\texttt{--verification-time-limit~8} for 1\,s methods), without
+annotation changes or solver tuning.
+
+\subsubsection{Setting~A: Annotation repair on the full timeout pool.}
+The annotation-only operator---
+\texttt{\{:vcs\_split\_on\_every\_assert\}} combined with escalating
+\texttt{\{:timeLimitMultiplier\}} ($\times$2, $\times$4, $\times$8)
+over three rounds---is applied to the 220-method eligible pool
+(Section~\ref{sec:pools}). The base timeout per method is taken from
+the original collection run (1\,s or 2\,s per project); evaluation
+used a 4-way parallel split with 4 cores per split.
+
+The first three rows of Table~\ref{tab:repair_results} summarize annotation
+repair and the naive baseline on the pools defined in
+Section~\ref{sec:pools}: Setting~A resolves 110/220 on the eligible
+pool, and the naive 8$\times$ baseline resolves 91/233 on the full
+candidate pool. On the same 220-method eligible pool used by
+Setting~A, the naive baseline resolves 87/220, giving a like-for-like
+comparison.
+
+Setting~A's category breakdown reveals a structural ceiling:
+\texttt{nonlinear\_arithmetic} is resolved at 7/46 (15.2\%), far below
+the 57\% rate for \texttt{missing\_lemma} and \texttt{missing\_trigger}.
+VC splitting reduces per-VC complexity for proof-gap failures but does
+not shrink the NIA search space, so DafnyDiag flags these cases for
+source-level proof decomposition and routes them to Settings~B/C.
+
+\textbf{Curated subsets.}
+Two curated experiments (3\,s base timeout, three rounds) isolate
+individual operator contributions (Table~\ref{tab:repair_results}
+rows four and five): assertion isolation on 52 \textit{daisy-nfsd}/%
+\textit{dafny-vmc} methods resolves 8/52 (all
+\texttt{missing\_lemma}/\texttt{missing\_trigger}, no NIA); rule-based
+source-level edits on 23 pure-\texttt{TimedOut} methods resolve 0/23.
+Section~\ref{sec:limits-source} interprets these results.
+
+\subsubsection{Setting~B: Unguided LLM patching on Setting~A residuals.}
+GLM-4-Flash is applied to the 119-method residual pool with no
+diagnosis label (method source and Dafny error output only). Each
+method receives up to three proof-generation rounds (10\,s verification
+per round); within each round, up to two syntax-correction sub-rounds
+follow a failed \texttt{dafny resolve}. Patched files are written
+adjacent to the original to preserve relative \texttt{include} paths.
+
+\subsubsection{Setting~C: Diagnosis-guided residual LLM patching.}
+Setting~C uses the same protocol and 119-method pool as Setting~B,
+but additionally supplies the diagnosis label produced by the hybrid
+classifier and the category-specific repair hint from
+Table~\ref{tab:repair_ops} in the prompt.
+
+Table~\ref{tab:setting_c_versions} reports Setting~C across three
+iterative versions, progressing from 5.0\% (v1) to 9.2\% (v3) via two
+improvements.
+
+\textbf{v2: Lemma retrieval augmentation.}
+For \texttt{missing\_lemma}, the prompt is augmented with up to eight
+candidate lemmas retrieved from the project's codebase by TF-IDF
+token overlap between the method source and each lemma's name and
+signature.
+
+\textbf{v3: Closed-loop distillation.}
+After each repair batch, a three-layer distillation updates artifacts
+used by subsequent attempts:
+\emph{(L1)} per-\textit{(category, lemma)} utility scores that
+re-rank v2's retrieval list based on past successes and failures;
+\emph{(L2)} strategy-level hallucination warnings injected into the
+category-specific prompt guides to discourage already-failed
+strategies;
+\emph{(L3)} an automatic adjustment of the NIA diagnosis confidence
+threshold when the NIA$\to$\texttt{missing\_lemma} misdiagnosis rate
+exceeds 15\%.
+
+\begin{table}[t]
+\centering
+\caption{Setting~C Version Evolution (119-method pool, GLM-4-Flash)}
+\label{tab:setting_c_versions}
+\footnotesize
+\begin{tabular}{p{2.3cm}rrr}
+\toprule
+\textbf{Version} & \textbf{Res./Tot.} & \textbf{Rate}
+  & \textbf{Wilson 95\% CI} \\
+\midrule
+v1 & 6/119 & 5.0\% & [2.3\%,\,10.6\%] \\
+v2 & 7/119 & 5.9\% & [2.9\%,\,11.6\%] \\
+v3 & \textbf{11/119} & \textbf{9.2\%} & [5.2\%,\,15.8\%] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:repair_results} shows that Setting~C improves over
+Setting~B on the same residual pool. Setting~B's per-category rates
+(\texttt{missing\_trigger} 1/15, \texttt{unknown} 2/10,
+\texttt{missing\_lemma} 1/51, \texttt{nonlinear\_arithmetic} 0/43)
+confirm that without a diagnosis label the LLM cannot discriminate
+NIA from ordinary proof-gap failures.
+
+\begin{table}[t]
+\centering
+\caption{Repair Triage and Resolution}
+\label{tab:repair_results}
+\footnotesize
+\begin{tabular}{p{3.8cm}rr}
+\toprule
+\textbf{Strategy} & \textbf{Res./Cand.} & \textbf{Rate} \\
+\midrule
+Naive 8$\times$ timeout (full pool)     &  91/233 & 39.1\% \\
+Naive 8$\times$ timeout (same pool)     &  87/220 & 39.5\% \\
+Annotation repair (Setting~A)          & 110/220 & \textbf{50.0\%} \\
+Assertion isolation (curated, 52 meth.) &   8/52  & 15.4\% \\
+Source-level edits (curated, 23 meth.) &   0/23  &  0.0\% \\
+Unguided LLM patching (Setting~B)      &   4/119 &  3.4\% \\
+Diagnosis-guided patching (Setting~C)  &  11/119 & \textbf{9.2\%} \\
+\bottomrule
+\multicolumn{3}{p{7.2cm}}{\scriptsize Wilson 95\% CIs:
+  naive-full [33.0,\,45.4]; naive-same-pool [33.3,\,46.1];
+  Setting~A [43.4,\,56.6];
+  Setting~B [1.3,\,8.3]; Setting~C [5.2,\,15.8].}\\
+\multicolumn{3}{p{7.2cm}}{\scriptsize Pool definitions are summarized
+  in Table~\ref{tab:pools}.}
+\end{tabular}
+\end{table}
+
+\subsubsection{Comparison with Unguided LLM Repair Baselines}
+\label{sec:rq2_comparison}
+
+Table~\ref{tab:three_system} compares Setting~C against two unguided
+LLM baselines on the same 119-method pool:
+a DafnyPro-style baseline~\cite{misu2024dafny} that applies
+Algorithm~1 (annotation-only generation with diff-checking,
+non-inductive invariant pruning, and hint augmentation; $N\!=\!3$,
+10\,s, \texttt{vcs\_split} allowed), and a Misu-style
+dynamic few-shot baseline~\cite{misu2024dafny} that first generates
+a repair plan and then constructs a chain-of-thought prompt with the
+five most similar exemplars retrieved by TF-IDF cosine similarity
+from a corpus of 55 verified Dafny methods ($N\!=\!3$, $k\!=\!5$,
+10\,s). Neither baseline receives a diagnosis label.
+
+\begin{table}[t]
+\centering
+\caption{Three-System Comparison on 119-Method Residual Pool}
+\label{tab:three_system}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{3.7cm}rrr}
+\toprule
+\textbf{System} & \textbf{Res./Tot.} & \textbf{Rate}
+  & \textbf{Wilson 95\% CI} \\
+\midrule
+Setting~C (diagnosis-guided)
+  & \textbf{11/119} & \textbf{9.2\%} & [5.2\%,\,15.8\%] \\
+DafnyPro adapted ($N\!=\!3$)
+  &  5/119 & 4.2\% & [1.8\%,\, 9.5\%] \\
+Misu DFS adapted ($N\!=\!3$, $k\!=\!5$)
+  &  1/119 & 0.8\% & [0.1\%,\, 4.6\%] \\
+% \midrule
+\bottomrule
+\multicolumn{4}{p{7.5cm}}{\scriptsize All three systems use
+  GLM-4-Flash on the same 119 methods; the 17 resolved methods are
+  disjoint across the three systems. Setting~C's
+  \texttt{nonlinear\_arithmetic} count uses the NIA-retry label view:
+  the 5/43 total combines the original v3 run (5/29) with an
+  independent retry on 14 reclassified methods (0/14).}
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:three_system} yields three observations.
+\emph{(P1)} Setting~C's advantage over DafnyPro is a consistent
+directional gain rather than a statistically decisive one at
+$n\!=\!119$ (CIs partially overlap).
+\emph{(P2)} The advantage is concentrated in
+\texttt{nonlinear\_arithmetic} (Setting~C 5/43, 11.6\%,
+combining 5/29 from the original v3 run with 0/14 from the
+NIA-retry run, vs.
+DafnyPro 1/43, 2.3\%); for
+\texttt{missing\_lemma} (51) Setting~C and DafnyPro tie at 4/51,
+suggesting that TF-IDF retrieval captures most of the actionable
+signal for that category and the diagnosis label adds no further
+benefit once the candidate list is provided.
+\texttt{missing\_trigger} (15) is resolved only by Misu (1/15), and
+\texttt{unknown} (10) is resolved only by Setting~C (2/10).
+\emph{(P3)} The 17 resolved methods are disjoint across the three
+systems, so the approaches are complementary and diagnosis guidance
+activates a distinct repair pathway.
+
+\subsubsection{Analysis of Repair Results}
+
+The naive baseline's 39.1\% overall rate is dominated by
+\textit{daisy-nfsd} (90/97, 92.8\%), where the 1\,s default is a tight
+resource budget; \textit{dafny-libraries} and \textit{dafny-vmc}
+resolve at under 1\% because their failures are proof-structural
+(E-matching divergence and symbolic NIA) and unaffected by budget
+scaling.
+
+The Setting~A--naive gap is attributable to VC splitting rather than
+budget: applying naive 8$\times$ on the same 220-method pool resolves
+87/220 (39.5\%), and 33 of the 110 annotation successes are
+\emph{not} among them (a structural increment of 15.0 percentage
+points). All 33 come from proof-structural projects
+(\textit{dafny-libraries}: 19; \textit{dafny-vmc}/\textit{-vmc2}: 9;
+others: 5). Conversely, 10 \textit{daisy-nfsd} methods are resolved
+by scaling but not by annotation repair, reflecting the complementary
+coverage of the two strategies.
+
+Setting~B resolves 4/119; the remaining 115 unresolved samples fall
+into several modes. The two common pure modes are 20 methods that
+exhaust all rounds entirely with \texttt{syntax\_failed} (invalid
+Dafny~4.x, despite syntax guidance in the prompt) and 25 methods
+that reach only \texttt{still\_failed} (syntactically valid patches
+that still time out within 10\,s). The remaining 70 mix outcomes
+across rounds: 49 show both syntax and still-failed rounds, 8 end in
+\texttt{apply\_failed} only (patch could not be applied), 8 end in
+\texttt{llm\_error} only (backend failure), and 5 combine
+\texttt{llm\_error} with another failed mode. The \texttt{nonlinear\_arithmetic} category (0/43)
+is a proof-structural failure: without a diagnosis label the LLM
+returns near-identity patches. Section~\ref{sec:nia-induction}
+analyzes why induction-framework NIA resists both blind LLM patching
+and solver-tactic switching.
+
+\subsection{Case Study: Missing Trigger}
+\label{sec:cs-trigger}
+
+The following pattern is representative of \texttt{missing\_trigger}
+timeouts in \textit{dafny-vmc}, where a lemma quantifies over
+elements of a probability distribution without an explicit trigger%
+\footnote{Actual \texttt{missing\_trigger} methods in \textit{dafny-vmc}
+include \texttt{ProbabilityOfE} and
+\texttt{DecomposeEImplication\{One,Two\}} in
+\texttt{src/Util/FisherYates/Correctness.dfy}; the example below
+abstracts their common bare-\texttt{forall} pattern into a simpler
+signature for exposition.}:
+
+\begin{lstlisting}[caption={Illustrative example inspired by
+  \textit{dafny-vmc} missing-trigger methods
+  (\texttt{ProbabilityOfE} and
+  \texttt{DecomposeEImplication\{One,Two\}})}]
+lemma SupportProbBound<T>(d: Distribution<T>)
+  ensures forall x :: x in d.Support()
+             ==> 0.0 <= d.Prob(x) <= 1.0
+{
+  // Z3 cannot find a matching trigger for
+  // this forall; instantiation diverges.
+}
+\end{lstlisting}
+
+The rule scorer fires \texttt{forall\_no\_trigger}\,$=1$ and assigns
+\texttt{missing\_trigger} with high confidence. DafnyDiag injects
+\texttt{\{:trigger d.Prob(x)\}} before the quantifier body:
+
+\begin{lstlisting}[caption={After trigger injection in the illustrative example}]
+lemma SupportProbBound<T>(d: Distribution<T>)
+  ensures forall x {:trigger d.Prob(x)} ::
+             x in d.Support()
+             ==> 0.0 <= d.Prob(x) <= 1.0
+\end{lstlisting}
+
+For shallow call chains the injected trigger resolves the timeout.
+For deeply nested chains the relevant ground term may appear two or
+three levels below the outermost call, requiring a trigger on an
+intermediate function that the current injector does not yet locate.
+
+\subsection{Case Study: Missing Lemma}
+\label{sec:cs-lemma}
+
+The following pattern is representative of \texttt{missing\_lemma}
+timeouts in \textit{daisy-nfsd}, where a method asserts a consistency
+property requiring an intermediate monotonicity argument%
+\footnote{Actual \texttt{missing\_lemma} methods resolved by Setting~A
+in \textit{daisy-nfsd} include \texttt{alignedWrite},
+\texttt{updateInPlace}, and \texttt{zeroFreeSpace}
+in \texttt{fs/byte\_fs.dfy}; the example below
+abstracts their common large-VC pattern into a minimal signature
+for exposition.}:
+
+\begin{lstlisting}[caption={Illustrative example inspired by
+  \textit{daisy-nfsd} missing-lemma methods
+  (\texttt{alignedWrite}, \texttt{updateInPlace},
+  \texttt{zeroFreeSpace})}]
+lemma InodeCountBound(fs: FileSys)
+  requires fs.Valid()
+  ensures fs.InodeCount() <= fs.MaxInodes()
+{
+  // VC too large for Z3 without an intermediate
+  // lemma relating AllocBitmap to InodeCount.
+}
+\end{lstlisting}
+
+The rule scorer detects \texttt{unresolved\_function\_count}\,$=2$
+in the Boogie IR and \texttt{call\_depth}\,$=4$, assigning
+\texttt{missing\_lemma} with confidence 0.71.
+DafnyDiag applies \texttt{\{:vcs\_split\_on\_every\_assert\}}, which
+splits the postcondition into two separate VCs. The simpler sub-VC
+verifies in round~1; the harder sub-VC verifies after
+\texttt{\{:timeLimitMultiplier~2\}} in round~2 (1.2\,s). The
+illustrative method itself is not counted as a benchmark row; it
+summarizes the repair pattern observed in the concrete
+\textit{daisy-nfsd} Setting~A successes named in the caption.
+
+\subsection{Case Study: Nonlinear Arithmetic}
+\label{sec:cs-nonlinear}
+
+NIA methods in production Dafny libraries rarely reduce to a bare
+polynomial identity; they are dominated by induction-framework
+patterns where the solver needs intermediate facts to bridge quotient,
+remainder, and product expressions. A representative case from
+\textit{dafny-libraries} is \texttt{LemmaRemainderLower}:
+
+\begin{lstlisting}[caption={NIA resolution by assertion decomposition (Setting~C)}]
+lemma LemmaRemainderLower(x: int, d: int)
+  requires x >= 0 && d > 0
+  ensures x - (x / d) * d >= 0
+{
+  assert x >= x / d * d;  // bridging fact added by Setting C
+}
+\end{lstlisting}
+
+The rule scorer detects \texttt{nonlinear\_op}\,$=2$ (one symbolic
+division and one symbolic multiplication) and assigns the
+\texttt{nonlinear\_arithmetic} category. The diagnosis label then
+guides the residual LLM patching stage (Setting~C) to insert a single bridging
+assertion that exposes the monotonicity of integer division; the
+patched method verifies in the subsequent Setting~C validation run.
+This is the mechanism behind
+the five NIA resolutions observed in Setting~C; source-level proof
+decomposition, not solver tactic switching, is the practically
+effective intervention on this benchmark.
+
+%=====================================================================
+\section{Discussion}
+%=====================================================================
+
+\subsection{Why the Hybrid Design Is Necessary}
+
+The two classifier components cover disjoint failure modes:
+the rule scorer exploits a Dafny-specific structural signal
+(bare \texttt{forall} without \texttt{:trigger}) that no
+general-purpose LLM replicates, while the LLM recovers NIA cases in
+which multiplications are hidden behind library function symbols
+invisible to the rule scorer. The hybrid's backend independence
+(GLM-4-Flash and Claude Sonnet~4.6 both reach 90.6\% on the fixed
+53-sample set) follows from the fusion policy: the LLM can change the category only on the
+${\sim}20\%$ of methods below rule confidence $\theta$, where both
+models agree; on confident rule cases it only corroborates the rule
+verdict. A substantially weaker LLM might degrade this tail, but we did
+not evaluate smaller models.
+
+\subsection{NIA-via-Induction: A Classifier Boundary}
+\label{sec:nia-induction}
+
+The 49-method revision analysis (Section~\ref{sec:rq1}) surfaces a
+structured failure mode: methods in \textit{dafny-libraries}'
+\texttt{src/NonlinearArithmetic/} delegate proofs to induction-framework
+lemmas and were systematically diagnosed as \texttt{missing\_lemma}
+before the NIA-via-induction revision.
+A representative pattern:
+
+\begin{lstlisting}[caption={NIA-via-induction delegation (\textit{dafny-libraries})}]
+lemma LemmaDivDecreases(x: int, d: int)
+  requires 0 < x && 1 < d
+  ensures x / d < x          // NIA: variable / variable
+{
+  LemmaDivInductionAuto(d, x, u => 0 < u ==> u / d < u);
+}
+\end{lstlisting}
+
+When this times out, the Boogie IR reports a failing call to
+\texttt{LemmaDivInductionAuto}, so the rule scorer infers
+\texttt{missing\_lemma} (proximate cause). The ultimate cause is that
+the helper cannot close \texttt{u\,/\,d\,$<$\,u}, a variable-division
+NIA fact outside Z3's default linear arithmetic. Reclassifying as
+\texttt{nonlinear\_arithmetic} matters because
+\texttt{\{:vcs\_split\_on\_every\_assert\}} offers no benefit---the
+induction framework already decomposes the VC internally.
+
+When the postcondition is syntactically nonlinear (e.g.,
+\texttt{ensures x\,/\,d\,$<$\,x}), extending \texttt{nl\_in\_ensures}
+to match \texttt{/} and \texttt{\%} corrects the diagnosis directly
+(equivalent to Layer~1 of the revision pass in
+Section~\ref{sec:pipeline}).
+For opaque postconditions (e.g., \texttt{ensures DivAuto(n)}), the
+revision pass adds two further cascading layers: Layer~2 scans
+one-hop Boogie callees for NIA operators (confidence 0.75/0.60 for
+known/unknown induction callees), and Layer~3 falls back to a
+\texttt{*Auto}/\texttt{*InductionAuto} name heuristic
+(confidence 0.55). Any layer reaching
+$\theta_{\mathrm{NIA}}\!=\!0.45$ revises the top diagnosis.
+We have no per-layer ablation, but the distillation pipeline reports
+that 54.5\% of cases reaching the revision pass were previously
+mislabeled \texttt{missing\_lemma}, confirming that opaque NIA
+delegation is systematic rather than incidental.
+
+\subsection{Annotation Repair and Resource Failures}
+
+The naive--Setting~A comparison (Section~\ref{sec:rq2}) reveals a
+structural bimodality: \textit{daisy-nfsd} timeouts are largely
+resource-allocation failures (90/97 resolved by budget scaling
+alone), while \textit{dafny-libraries} and \textit{dafny-vmc} failures
+are proof-structural and insensitive to budget. DafnyDiag's
+contribution is to automate the triage so that trigger-related cases
+receive injection, complex lemma chains receive VC splitting, and NIA
+cases are routed to source-level proof decomposition via the residual
+patching stage
+rather than being handled by annotation repair alone.
+
+\subsection{Limits of Source-Level Automated Repair}
+\label{sec:limits-source}
+
+The rule-based source editor achieves 96.2\% (25/26) on a synthetic
+benchmark of isolated single-cause methods, yet 0/23 (0.0\%) on real
+projects in the curated evaluation.
+The gap reflects a genuine difficulty: correct trigger injection
+requires identifying the relevant ground-term matching pattern in a
+complex, multi-predicate proof body; correct lemma insertion requires
+knowing which lemma to call and with what arguments.
+Both tasks require reconstructing the full specification context that
+the current rule extractor---operating on surface-level patterns without
+proof-state awareness---cannot reliably provide.
+The 96.2\% synthetic rate is an upper bound achievable only when each
+method has exactly one root cause and the repair is uniquely determined
+by the category label.
+
+The curated 8/52 result should not be read as evidence for NIA
+solver-side tuning. Those successes come from assertion isolation on
+\texttt{missing\_lemma}/\texttt{missing\_trigger} methods in
+\textit{daisy-nfsd} and \textit{dafny-vmc}.
+The difficult \textit{dafny-libraries} NIA cases have a different
+shape: methods in DivMod, Mul, and Power delegate their proofs to
+induction-framework helpers such as \texttt{LemmaDivInductionAuto}.
+These obligations are not isolated polynomial identities.
+In a targeted probe, Z3's dedicated nonlinear tactic
+(\texttt{--solver-option:smt.arith.solver=6}, \texttt{nl\_sat})
+resolved 0 of 84 unresolved \textit{dafny-libraries} NIA methods%
+\footnote{Probe results are available in the artifact repository
+  (\url{https://github.com/NikolaIIIII/DafnyDiag}) as
+  \texttt{results/probe\_nlsat\_results.json}.}.
+The practically effective intervention on this benchmark is instead
+source-level proof decomposition: Setting~C resolves five NIA methods
+by inserting bridging \texttt{assert}s and \texttt{calc} blocks driven
+by the diagnosis label (Section~\ref{sec:cs-nonlinear}).
+
+Even when a capable general-purpose LLM (GLM-4-Flash) is given the
+full method source and error output and is free to generate any
+annotation change it judges appropriate, resolution remains at 3.4\%.
+For the \texttt{nonlinear\_arithmetic} category (43 of the 119
+Setting~B methods), the LLM correctly recognizes that the existing
+proof structure is sound and refrains from modifying it---but without
+a diagnosis label it has no principled basis for distinguishing
+induction-framework NIA from ordinary missing-lemma failures.
+These results---0\% rule-based source edits on real projects, 0/84
+\texttt{nl\_sat} successes on unresolved \textit{dafny-libraries} NIA,
+and 3.4\% unguided LLM patching (Setting~B)---converge on the same
+conclusion: residual NIA failures are not solved by a single annotation
+edit or a single solver switch.
+The diagnosis component is still necessary because it separates this
+failure mode from \texttt{missing\_lemma} and gives Setting~C the
+category-specific context that explains its limited gain:
+5/43 (11.6\%) of NIA-labeled methods are resolved under diagnosis guidance.
+
+%=====================================================================
+\section{Threats to Validity}
+\label{sec:threats}
+%=====================================================================
+
+\textbf{Dataset coverage.}
+Dataset~v2 is drawn from five Dafny projects with a largely functional
+verification style. As a result, \texttt{missing\_loop\_invariant} has
+only 2/134 samples and \texttt{complex\_bitvector} has none; the
+reported accuracy and repair rates should therefore be read as claims
+about the represented timeout categories, not about loop-heavy
+algorithm verification or low-level bitvector code.
+
+\textbf{Label validity.}
+Because labels are adjudicated by a single annotator and 92.5\% are
+\texttt{auto\_accepted}, coincidental rule matches remain possible.
+We therefore added a source-based audit of 36/134 labels. The audit
+reviewed all manual overrides and a stratified sample of auto-accepted
+rows, giving 28/36 agreement and moderate support
+($\kappa=0.644$). It is not a full double-annotation study. All rows
+below confidence $0.6$ were manually re-inspected. The revision blind
+check (Section~\ref{sec:rq1}) and audit disagreements exposed the main
+labeling threat:
+pre-revision scoring often labeled \textit{dafny-libraries}
+NIA-via-induction methods as \texttt{missing\_lemma} because
+\texttt{nl\_in\_ensures} matched multiplication but not division or
+modulo. The implementation now checks all three operators. The
+49-method blind set motivated this change, so it is not independent
+post-revision evidence. The 78-method post-revision holdout was not used
+to revise the detector. Its labels come from the frozen source-review
+protocol, not from full independent double annotation. The audit reduces,
+but does not remove, rule-induced labeling risk. Audit disagreements are
+retained in the artifact.
+
+\textbf{Statistical and comparison limits.}
+The fixed diagnosis set is small (48/53 = 90.6\%, Wilson 95\% CI:
+[79.7\%,\,95.9\%]). The 49-method blind result is revision analysis
+(42/49 = 85.7\%, Wilson 95\% CI: [73.3\%,\,92.9\%]). The main
+post-revision holdout is 71/78 = 91.0\% (Wilson 95\% CI:
+[82.6\%,\,95.6\%]). The descriptive aggregate is 161/180 = 89.4\%,
+but it mixes fixed-set comparison, revision analysis, and
+post-revision evaluation. Repair
+denominators also differ by design: Setting~A, the naive timeout
+baseline, curated subsets, and Settings~B/C answer different
+questions unless they are explicitly reported on the same pool
+(Section~\ref{sec:pools}).
+
+\textbf{Instrumentation and benchmark realism.}
+Large solver logs can make SMT-LIB feature extraction expensive on
+quantifier-heavy VCs, so SMT counts should be interpreted as one
+evidence layer rather than a complete query summary. Finally, the
+96.2\% source-edit rate on isolated synthetic examples is an upper
+bound; the 0\% curated real-project result in Section~\ref{sec:limits-source}
+shows that multi-cause proof context sharply reduces direct
+source-edit applicability.
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+
+DafnyDiag turns Dafny verification timeouts from non-diagnostic
+failures into root-cause categories that guide repair triage. Its
+hybrid classifier combines an interpretable rule scorer with selective
+LLM corroboration/fallback and revises cases where arithmetic evidence
+is hidden behind library calls. With the NIA-via-induction revision
+frozen, the detector reaches 71/78 (91.0\%) on the post-revision
+holdout, showing the value of combining source, Boogie, SMT-LIB, and
+verifier-log evidence.
+
+The repair-triage results show that timeout recovery is not just a matter
+of giving the solver more time. Annotation interventions resolve 110/220
+eligible real-project methods, compared with 87/220 under uniform timeout
+scaling. On the harder residual pool, LLM repair remains preliminary but
+improves from 4/119 to 11/119 when given diagnosis labels,
+category-specific hints, retrieved lemmas, and closed-loop feedback.
+Accurate diagnosis therefore helps repair choose a more appropriate
+strategy, while residual proof repair remains challenging.
+
+Future work will add imperative Dafny projects for underrepresented
+categories and study fine-tuning for source-level repair and multi-label
+diagnosis.
+
+\section*{Acknowledgment}
+This work is supported by the National Key Research and Development
+Program of China (Grant No. 2023YFB4503901), the National Natural
+Science Foundation of China (Grant No. U25A6023), and the Jinan
+``New Universities 20'' Initiative (Grant No. 202333041).
+
+\balance
+\begin{thebibliography}{99}
+
+\bibitem{jhala2009}
+R. Jhala and R. Majumdar,
+``Software Model Checking,''
+\emph{ACM Comput. Surv.}, vol.~41, no.~4, article~21,
+pp.~21:1--21:54, 2009.
+
+\bibitem{daisy-nfsd}
+T. Chajed, J. Tassarotti, M. Theng, M.~F. Kaashoek, and N. Zeldovich,
+``Verifying the DaisyNFS Concurrent and Crash-Safe File System
+with Sequential Reasoning,'' in \emph{Proc. OSDI}, 2022, pp.~447--463.
+
+\bibitem{leino2023programproofs}
+K.~R.~M. Leino, \emph{Program Proofs}. MIT Press, 2023.
+
+\bibitem{leino2010dafny}
+K.~R.~M. Leino, ``Dafny: An Automatic Program Verifier for Functional
+Correctness,'' in \emph{Proc. LPAR-16}, 2010, pp.~348--370.
+
+
+
+\bibitem{first2023}
+E. First, M.~N. Rabe, T. Ringer, and Y. Brun,
+``Baldur: Whole-Proof Generation and Repair with Large Language
+Models,'' in \emph{Proc. ESEC/FSE}, 2023, pp.~1229--1241.
+
+\bibitem{misu2024dafny}
+M.~R.~H. Misu, C.~V. Lopes, I. Ma, and J. Noble,
+``Towards AI-Assisted Synthesis of Verified Dafny Methods,''
+in \emph{Proc. ACM Softw. Eng.}, vol.~1, no.~FSE, 2024, pp.~812--835.
+
+\bibitem{nieuwenhuis2006}
+R. Nieuwenhuis, A. Oliveras, and C. Tinelli,
+``Solving SAT and SAT Modulo Theories: From an Abstract
+Davis--Putnam--Logemann--Loveland Procedure to DPLL(T),''
+\emph{J. ACM}, vol.~53, no.~6, pp.~937--977, 2006.
+
+\bibitem{barnett2005boogie}
+M. Barnett, B.-Y.~E. Chang, R. DeLine, B. Jacobs, and K.~R.~M. Leino,
+``Boogie: A Modular Reusable Verifier for Object-Oriented Programs,''
+in \emph{Proc. FMCO}, 2005, pp.~364--387.
+
+\bibitem{barrett2011smtlib}
+C. Barrett, A. Stump, and C. Tinelli,
+``The SMT-LIB Standard: Version 2.0,''
+in \emph{Proc. SMT Workshop}, 2010.
+\bibitem{demoura2008z3}
+L. de~Moura and N. Bj{\o}rner, ``Z3: An Efficient SMT Solver,''
+in \emph{Proc. TACAS}, 2008, pp.~337--340.
+\bibitem{filliatre2013}
+J.-C. Filli\^{a}tre and A. Paskevich,
+``Why3 --- Where Programs Meet Provers,''
+in \emph{Proc. ESOP}, 2013, pp.~125--128.
+
+\bibitem{jacobs2011verifast}
+B. Jacobs et al.,
+``VeriFast: A Powerful, Sound, Predictable, Fast Verifier for C
+and Java,'' in \emph{Proc. NFM}, 2011.
+
+\bibitem{baudin2021frama}
+P. Baudin et al.,
+``The Dogged Pursuit of Bug-Free C Programs: The Frama-C Software
+Analysis Platform,'' \emph{Commun. ACM}, vol.~64, no.~8,
+pp.~56--68, 2021.
+
+\bibitem{demoura2007ematching}
+L. de~Moura and N. Bj{\o}rner, ``Efficient E-Matching for SMT Solvers,''
+in \emph{Proc. CADE}, 2007, pp.~183--198.
+
+\bibitem{ge2009}
+Y. Ge and L. de~Moura,
+``Complete Instantiation for Quantified Formulas in
+Satisfiability Modulo Theories,''
+in \emph{Proc. CAV}, 2009, pp.~306--320.
+
+\bibitem{moskal2008triggers}
+M. Moskal, ``Programming with Triggers,''
+in \emph{Proc. SMT Workshop}, 2008.
+
+% \bibitem{leino2012}
+% K.~R.~M. Leino,
+% ``Automating Induction with an SMT Solver,''
+% in \emph{Proc. VMCAI}, 2012, pp.~315--331.
+
+% \bibitem{reynolds2015}
+% A. Reynolds, M. Deters, V. Kuncak, C. Tinelli, and C. Barrett,
+% ``Counterexample-Guided Quantifier Instantiation for Synthesis
+% in SMT,'' in \emph{Proc. CAV}, 2015, pp.~198--216.
+
+\bibitem{ernst2007daikon}
+M.~D. Ernst et al.,
+``The Daikon System for Dynamic Detection of Likely Invariants,''
+\emph{Sci. Comput. Program.}, vol.~69, no.~1--3, pp.~35--45, 2007.
+
+\bibitem{flanagan2001houdini}
+C. Flanagan and K.~R.~M. Leino,
+``Houdini, an Annotation Assistant for ESC/Java,''
+in \emph{Proc. FME}, 2001, pp.~500--517.
+
+\bibitem{bradley2011sat}
+A.~R. Bradley, ``SAT-Based Model Checking without Unrolling,''
+in \emph{Proc. VMCAI}, 2011, pp.~70--87.
+
+\bibitem{garg2014}
+P. Garg, C. L\"{o}ding, P. Madhusudan, and D. Neider,
+``ICE: A Robust Framework for Learning Invariants,''
+in \emph{Proc. CAV}, 2014, pp.~69--87.
+
+\bibitem{weimer2009}
+W. Weimer, T. Nguyen, C. Le~Goues, and S. Forrest,
+``Automatically Finding Patches Using Genetic Programming,''
+in \emph{Proc. ICSE}, 2009, pp.~364--374.
+
+% \bibitem{legoues2012genprog}
+% C. Le~Goues, T. Nguyen, S. Forrest, and W. Weimer,
+% ``GenProg: A Generic Method for Automatic Software Repair,''
+% \emph{IEEE Trans. Softw. Eng.}, vol.~38, no.~1, pp.~54--72, 2012.
+
+\bibitem{kim2013}
+D. Kim, J. Nam, J. Song, and S. Kim,
+``Automatic Patch Generation Learned from Human-Written Patches,''
+in \emph{Proc. ICSE}, 2013, pp.~802--811.
+
+% \bibitem{long2015}
+% F. Long and M. Rinard,
+% ``Staged Program Repair with Condition Synthesis,''
+% in \emph{Proc. FSE}, 2015, pp.~166--178.
+
+\bibitem{mechtaev2016angelix}
+S. Mechtaev, J. Yi, and A. Roychoudhury,
+``Angelix: Scalable Multiline Program Repair,''
+in \emph{Proc. ICSE}, 2016, pp.~691--701.
+
+% \bibitem{nguyen2013semfix}
+% H.~D.~T. Nguyen, D. Qi, A. Roychoudhury, and S. Chandra,
+% ``SemFix: Program Repair via Semantic Analysis,''
+% in \emph{Proc. ICSE}, 2013, pp.~772--781.
+
+\bibitem{pei2023invariants}
+K. Pei et al.,
+``Can Large Language Models Reason about Program Invariants?,''
+in \emph{Proc. ICML}, 2023.
+
+\bibitem{yang2023}
+K. Yang et al.,
+``LeanDojo: Theorem Proving with Retrieval-Augmented Language
+Models,'' in \emph{Proc. NeurIPS}, 2023.
+
+\end{thebibliography}
+
+\end{document}

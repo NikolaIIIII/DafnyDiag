@@ -1,0 +1,3 @@
+system,n_samples,n_already_passing,n_resolved,n_spec_error,n_skipped,n_repair_candidates,fix_rate,spec_error_rate,new_error_rate,avg_rounds_fixed,note
+z3_tuning,53,1,7,0,0,52,13.5%,0.0%,0.0%,0.0,2 flaky baseline_3s resolved removed; only isolate_asserts remains
+rule_only,53,1,0,1,29,23,0.0%,4.3%,21.7%,0.0,"Failed samples excluded (assertion errors, not timeouts); rule_denom=TimedOut only"

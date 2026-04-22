@@ -1,0 +1,11 @@
+*.dfy.ok
+/.dafnydeps.d
+# from profile-collect
+/dafny-qi.profile
+/dafnygen
+*.prof
+# from go build
+/daisy-nfsd
+/daisy-eval
+# from eval scripts
+/nfs.out

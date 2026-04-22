@@ -1,0 +1,117 @@
+{
+  "dataset_stats": {
+    "total_samples": 53,
+    "failing_samples": 26,
+    "categories": {
+      "missing_loop_invariant": 13,
+      "missing_trigger": 2,
+      "complex_bitvector": 3,
+      "missing_lemma": 6,
+      "nonlinear_arithmetic": 2
+    }
+  },
+  "RQ1_diagnosis_accuracy": {
+    "total_evaluated": 26,
+    "top1_accuracy": 1.0,
+    "top2_accuracy": 1.0,
+    "per_category": {
+      "missing_loop_invariant": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 13,
+        "fp": 0,
+        "fn": 0
+      },
+      "missing_trigger": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "complex_bitvector": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "missing_lemma": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0
+      },
+      "nonlinear_arithmetic": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "macro_f1": 1.0,
+    "top1_correct": 26,
+    "top2_correct": 26
+  },
+  "RQ2_fix_success_rate": {
+    "z3_tuning": {
+      "total_attempted": 26,
+      "fix_rate": 0.0,
+      "resolved": 0,
+      "unresolved": 26,
+      "new_error_rate": 0.0,
+      "avg_rounds_to_fix": null,
+      "min_rounds": null,
+      "max_rounds": null
+    },
+    "rule_only": {
+      "total_attempted": 26,
+      "fix_rate": 0.9615,
+      "resolved": 25,
+      "unresolved": 1,
+      "new_error_rate": 0.0,
+      "avg_rounds_to_fix": 2.04,
+      "min_rounds": 1,
+      "max_rounds": 3
+    },
+    "_best_system": "rule_only"
+  },
+  "RQ3_cross_generalization": {
+    "per_category_loo": {
+      "missing_loop_invariant": {
+        "n_test": 13,
+        "top1_accuracy": 1.0,
+        "correct": 13
+      },
+      "missing_trigger": {
+        "n_test": 2,
+        "top1_accuracy": 1.0,
+        "correct": 2
+      },
+      "complex_bitvector": {
+        "n_test": 3,
+        "top1_accuracy": 1.0,
+        "correct": 3
+      },
+      "missing_lemma": {
+        "n_test": 6,
+        "top1_accuracy": 1.0,
+        "correct": 6
+      },
+      "nonlinear_arithmetic": {
+        "n_test": 2,
+        "top1_accuracy": 1.0,
+        "correct": 2
+      }
+    },
+    "avg_loo_accuracy": 1.0
+  },
+  "ablation": {}
+}

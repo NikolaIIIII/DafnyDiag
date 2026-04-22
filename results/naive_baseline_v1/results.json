@@ -1,0 +1,232 @@
+{
+  "summary": {
+    "timestamp": "2026-04-15T10:19:56.724849",
+    "samples_csv": "results/real_timeouts_merged.csv",
+    "multipliers": [
+      2,
+      4,
+      8
+    ],
+    "n_candidates": 5,
+    "n_resolved": 1,
+    "repair_rate": 0.2,
+    "wilson_ci_95_low": 0.0362,
+    "wilson_ci_95_high": 0.6245,
+    "resolved_by_multiplier": {
+      "4": 1
+    },
+    "by_project": {
+      "dafny-libraries": {
+        "total": 5,
+        "resolved": 1,
+        "rate": 0.2
+      }
+    }
+  },
+  "per_sample": [
+    {
+      "sample_key": "dafny-libraries::examples/MutableMap/MutableMapExamples.dfy:MutableMapExamples.Main:2",
+      "project": "dafny-libraries",
+      "method_qual": "MutableMapExamples.Main",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 4,
+      "attempts": [
+        {
+          "multiplier": 2,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 6.98,
+          "vtl": 4
+        },
+        {
+          "multiplier": 4,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 7.4,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/Collections/Sequences/LittleEndianNat.dfy:LittleEndianNat.LemmaSeqAdd:2",
+      "project": "dafny-libraries",
+      "method_qual": "LittleEndianNat.LemmaSeqAdd",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 2,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 24,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 15.81,
+          "vtl": 4
+        },
+        {
+          "multiplier": 4,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 25,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 22.71,
+          "vtl": 8
+        },
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 25,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 37.77,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/Collections/Sequences/LittleEndianNat.dfy:LittleEndianNat.LemmaSeqNatBound:2",
+      "project": "dafny-libraries",
+      "method_qual": "LittleEndianNat.LemmaSeqNatBound",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 2,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 1,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 5.22,
+          "vtl": 4
+        },
+        {
+          "multiplier": 4,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 1,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 5.59,
+          "vtl": 8
+        },
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 1,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 5.42,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/Collections/Sequences/LittleEndianNat.dfy:LittleEndianNat.LemmaSeqPrefix:2",
+      "project": "dafny-libraries",
+      "method_qual": "LittleEndianNat.LemmaSeqPrefix",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 2,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 37,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 17.81,
+          "vtl": 4
+        },
+        {
+          "multiplier": 4,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 37,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.78,
+          "vtl": 8
+        },
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 37,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 73.46,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/Collections/Sequences/LittleEndianNat.dfy:LittleEndianNat.LemmaSeqSub:2",
+      "project": "dafny-libraries",
+      "method_qual": "LittleEndianNat.LemmaSeqSub",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 2,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 34,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 15.89,
+          "vtl": 4
+        },
+        {
+          "multiplier": 4,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 34,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 24.09,
+          "vtl": 8
+        },
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 35,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 39.3,
+          "vtl": 16
+        }
+      ]
+    }
+  ]
+}

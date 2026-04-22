@@ -1,0 +1,2 @@
+system_a,system_b,n_common,a_only_wins,b_only_wins,both_win,both_lose,mcnemar_chi2,mcnemar_p,mcnemar_sig,fisher_p,fisher_sig
+z3_tuning,rule_only,308,66,5,3,234,50.7042,0.0,yes,0.0,yes

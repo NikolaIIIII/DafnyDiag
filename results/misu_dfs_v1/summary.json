@@ -1,0 +1,69 @@
+{
+  "n_samples": 119,
+  "n_resolved": 1,
+  "fix_rate": 0.0084,
+  "wilson_95ci": [
+    0.0015,
+    0.0461
+  ],
+  "by_project": {
+    "dafny-libraries": {
+      "resolved": 1,
+      "total": 99,
+      "rate": 0.0101
+    },
+    "dafny-stdlib": {
+      "resolved": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "dafny-vmc2": {
+      "resolved": 0,
+      "total": 2,
+      "rate": 0.0
+    },
+    "dafny-vmc": {
+      "resolved": 0,
+      "total": 4,
+      "rate": 0.0
+    },
+    "daisy-nfsd": {
+      "resolved": 0,
+      "total": 13,
+      "rate": 0.0
+    }
+  },
+  "by_category": {
+    "nonlinear_arithmetic": {
+      "resolved": 0,
+      "total": 43,
+      "rate": 0.0
+    },
+    "missing_lemma": {
+      "resolved": 0,
+      "total": 51,
+      "rate": 0.0
+    },
+    "missing_trigger": {
+      "resolved": 1,
+      "total": 15,
+      "rate": 0.0667
+    },
+    "unknown": {
+      "resolved": 0,
+      "total": 10,
+      "rate": 0.0
+    }
+  },
+  "status_counts": {
+    "unresolved": 118,
+    "resolved": 1
+  },
+  "model": "glm-4-flash",
+  "mode": "dynamic_few_shot_repair",
+  "timestamp": "2026-04-19T00:26:32.092139",
+  "max_attempts": 3,
+  "k_exemplars": 5,
+  "dafny_timeout_s": 10,
+  "allow_vcs_split": true
+}

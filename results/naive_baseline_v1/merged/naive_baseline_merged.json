@@ -1,0 +1,4938 @@
+{
+  "summary": {
+    "timestamp": "2026-04-15T10:52:26.191981",
+    "n_candidates": 233,
+    "n_resolved": 91,
+    "n_unresolved": 142,
+    "n_skipped": 0,
+    "repair_rate": 0.3906,
+    "wilson_ci_95_low": 0.3302,
+    "wilson_ci_95_high": 0.4545,
+    "resolved_by_multiplier": {
+      "8": 91
+    },
+    "by_project": {
+      "dafny-libraries": {
+        "total": 119,
+        "resolved": 1,
+        "rate": 0.0084
+      },
+      "dafny-stdlib": {
+        "total": 2,
+        "resolved": 0,
+        "rate": 0.0
+      },
+      "dafny-vmc2": {
+        "total": 6,
+        "resolved": 0,
+        "rate": 0.0
+      },
+      "dafny-vmc": {
+        "total": 9,
+        "resolved": 0,
+        "rate": 0.0
+      },
+      "daisy-nfsd": {
+        "total": 97,
+        "resolved": 90,
+        "rate": 0.9278
+      }
+    },
+    "note": "Naive baseline: re-run Dafny with multiplied timeout on original source, no annotation or source modification. Resolved = any multiplier succeeds."
+  },
+  "per_sample": [
+    {
+      "sample_key": "dafny-libraries::examples/MutableMap/MutableMapExamples.dfy:MutableMapExamples.Main:2",
+      "project": "dafny-libraries",
+      "method_qual": "MutableMapExamples.Main",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 7.45,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/Collections/Sequences/LittleEndianNat.dfy:LittleEndianNat.LemmaSeqAdd:2",
+      "project": "dafny-libraries",
+      "method_qual": "LittleEndianNat.LemmaSeqAdd",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 25,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 37.92,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/Collections/Sequences/LittleEndianNat.dfy:LittleEndianNat.LemmaSeqNatBound:2",
+      "project": "dafny-libraries",
+      "method_qual": "LittleEndianNat.LemmaSeqNatBound",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 1,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 4.4,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/Collections/Sequences/LittleEndianNat.dfy:LittleEndianNat.LemmaSeqPrefix:2",
+      "project": "dafny-libraries",
+      "method_qual": "LittleEndianNat.LemmaSeqPrefix",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 37,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 97.92,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/Collections/Sequences/LittleEndianNat.dfy:LittleEndianNat.LemmaSeqSub:2",
+      "project": "dafny-libraries",
+      "method_qual": "LittleEndianNat.LemmaSeqSub",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 35,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 38.3,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/Collections/Sequences/LittleEndianNat.dfy:LittleEndianNat.LemmaToNatLeftEqToNatRight:2",
+      "project": "dafny-libraries",
+      "method_qual": "LittleEndianNat.LemmaToNatLeftEqToNatRight",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 53,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.71,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/Collections/Sequences/Seq.dfy:Seq.LemmaFilterDistributesOverConcat:2",
+      "project": "dafny-libraries",
+      "method_qual": "Seq.LemmaFilterDistributesOverConcat",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.11,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaAddModNoopRightAuto:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaAddModNoopRightAuto",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.53,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaDivByMultipleIsStronglyOrdered:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaDivByMultipleIsStronglyOrdered",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.56,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaDivDecreases:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaDivDecreases",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.51,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaDivDenominator:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaDivDenominator",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.42,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaDivIsDivRecursive:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaDivIsDivRecursive",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.41,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaDivIsOrdered:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaDivIsOrdered",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.28,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaDivIsStrictlyOrderedByDenominator:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaDivIsStrictlyOrderedByDenominator",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.28,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaDivMultiplesVanishFancy:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaDivMultiplesVanishFancy",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 22.16,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaDivNonincreasing:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaDivNonincreasing",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.5,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaDivPosIsPos:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaDivPosIsPos",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.63,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaFundamentalDivModConverse:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaFundamentalDivModConverse",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 125.25,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaHoistOverDenominator:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaHoistOverDenominator",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 21.41,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaIndistinguishableQuotients:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaIndistinguishableQuotients",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.01,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaModAdds:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaModAdds",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 24.77,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaModEquivalence:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaModEquivalence",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.05,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaModMultiplesBasic:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaModMultiplesBasic",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": false,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 138.12,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaModMultiplesVanish:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaModMultiplesVanish",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.64,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaModNegNeg:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaModNegNeg",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": false,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 138.09,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaModSubtraction:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaModSubtraction",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.3,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaMulHoistInequality:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaMulHoistInequality",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.09,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaMulModNoopLeft:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaMulModNoopLeft",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 24.25,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaMulModNoopRight:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaMulModNoopRight",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 25.77,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaMultiplyDivideLe:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaMultiplyDivideLe",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.97,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaMultiplyDivideLt:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaMultiplyDivideLt",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.31,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaRemainder:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaRemainder",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 36.68,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaRemainderLower:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaRemainderLower",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.4,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaRemainderUpper:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaRemainderUpper",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.99,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaRoundDown:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaRoundDown",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.96,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaSubModNoop:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaSubModNoop",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.49,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/DivMod.dfy:DivMod.LemmaSubModNoopRight:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivMod.LemmaSubModNoopRight",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.95,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/Internals/DivInternals.dfy:DivInternals.LemmaDivAuto:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivInternals.LemmaDivAuto",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.93,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/Internals/DivInternals.dfy:DivInternals.LemmaDivBasics:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivInternals.LemmaDivBasics",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.81,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/Internals/DivInternals.dfy:DivInternals.LemmaDivInductionAuto:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivInternals.LemmaDivInductionAuto",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 24.3,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/Internals/DivInternals.dfy:DivInternals.LemmaDivInductionAutoForall:2",
+      "project": "dafny-libraries",
+      "method_qual": "DivInternals.LemmaDivInductionAutoForall",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 23.18,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/Internals/ModInternals.dfy:ModInternals.LemmaDivAddDenominator:2",
+      "project": "dafny-libraries",
+      "method_qual": "ModInternals.LemmaDivAddDenominator",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.96,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/Internals/ModInternals.dfy:ModInternals.LemmaDivSubDenominator:2",
+      "project": "dafny-libraries",
+      "method_qual": "ModInternals.LemmaDivSubDenominator",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.86,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/Internals/ModInternals.dfy:ModInternals.LemmaModAddDenominator:2",
+      "project": "dafny-libraries",
+      "method_qual": "ModInternals.LemmaModAddDenominator",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.93,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/Internals/ModInternals.dfy:ModInternals.LemmaModAuto:2",
+      "project": "dafny-libraries",
+      "method_qual": "ModInternals.LemmaModAuto",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.73,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/Internals/ModInternals.dfy:ModInternals.LemmaModInductionAuto:2",
+      "project": "dafny-libraries",
+      "method_qual": "ModInternals.LemmaModInductionAuto",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.08,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/Internals/ModInternals.dfy:ModInternals.LemmaModInductionAutoForall:2",
+      "project": "dafny-libraries",
+      "method_qual": "ModInternals.LemmaModInductionAutoForall",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.99,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/Internals/ModInternals.dfy:ModInternals.LemmaModSubDenominator:2",
+      "project": "dafny-libraries",
+      "method_qual": "ModInternals.LemmaModSubDenominator",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.86,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/Internals/ModInternals.dfy:ModInternals.LemmaQuotientAndRemainder:2",
+      "project": "dafny-libraries",
+      "method_qual": "ModInternals.LemmaQuotientAndRemainder",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 20,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.14,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/Power.dfy:Power.LemmaPowAuto:2",
+      "project": "dafny-libraries",
+      "method_qual": "Power.LemmaPowAuto",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.14,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/Power.dfy:Power.LemmaPowIncreases:2",
+      "project": "dafny-libraries",
+      "method_qual": "Power.LemmaPowIncreases",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.71,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/Power.dfy:Power.LemmaPowStrictlyIncreases:2",
+      "project": "dafny-libraries",
+      "method_qual": "Power.LemmaPowStrictlyIncreases",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.06,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/NonlinearArithmetic/Power2.dfy:Power2.LemmaPow2MaskDiv2:2",
+      "project": "dafny-libraries",
+      "method_qual": "Power2.LemmaPow2MaskDiv2",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.66,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/BinaryOperations.dfy:BinaryOperations.GroupHomomorphismPreservesInverse:2",
+      "project": "dafny-libraries",
+      "method_qual": "BinaryOperations.GroupHomomorphismPreservesInverse",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": false,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 0.84,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/Collections/LittleEndianNat.dfy:Dafny.Collections.LittleEndianNat.LemmaSeqAdd:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Collections.LittleEndianNat.LemmaSeqAdd",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": false,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 1.09,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/Collections/LittleEndianNat.dfy:Dafny.Collections.LittleEndianNat.LemmaSeqNatBound:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Collections.LittleEndianNat.LemmaSeqNatBound",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": false,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 1.15,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/Collections/LittleEndianNat.dfy:Dafny.Collections.LittleEndianNat.LemmaSeqPrefix:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Collections.LittleEndianNat.LemmaSeqPrefix",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": false,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 1.12,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/Collections/LittleEndianNat.dfy:Dafny.Collections.LittleEndianNat.LemmaSeqSub:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Collections.LittleEndianNat.LemmaSeqSub",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": false,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 0.99,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/Collections/LittleEndianNat.dfy:Dafny.Collections.LittleEndianNat.LemmaToNatLeftEqToNatRight:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Collections.LittleEndianNat.LemmaToNatLeftEqToNatRight",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": false,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 1.12,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/Collections/Seqs.dfy:Dafny.Collections.Seq.LemmaFilterDistributesOverConcat:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Collections.Seq.LemmaFilterDistributesOverConcat",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": false,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 1.0,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/Collections/Seqs.dfy:Dafny.Collections.Seq.LemmaMapDistributesOverConcat:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Collections.Seq.LemmaMapDistributesOverConcat",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": false,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 0.94,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaDivByMultipleIsStronglyOrdered:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaDivByMultipleIsStronglyOrdered",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.54,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaDivDecreases:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaDivDecreases",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.9,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaDivDenominator:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaDivDenominator",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.98,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaDivIsDivRecursive:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaDivIsDivRecursive",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.26,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaDivIsOrdered:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaDivIsOrdered",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.45,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaDivIsStrictlyOrderedByDenominator:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaDivIsStrictlyOrderedByDenominator",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.53,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaDivMultiplesVanishFancy:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaDivMultiplesVanishFancy",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 21.84,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaDivNonincreasing:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaDivNonincreasing",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.53,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaDivPosIsPos:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaDivPosIsPos",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.01,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaFundamentalDivModConverse:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaFundamentalDivModConverse",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 128.92,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaHoistOverDenominator:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaHoistOverDenominator",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 22.6,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaIndistinguishableQuotients:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaIndistinguishableQuotients",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.16,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaModAdds:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaModAdds",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 25.31,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaModEquivalence:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaModEquivalence",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.44,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaModMultiplesBasic:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaModMultiplesBasic",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": false,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 138.03,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaModMultiplesVanish:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaModMultiplesVanish",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.25,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaModNegNeg:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaModNegNeg",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": false,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 138.12,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaModSubtraction:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaModSubtraction",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.88,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaMulHoistInequality:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaMulHoistInequality",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.15,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaMulModNoopLeft:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaMulModNoopLeft",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 24.23,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaMulModNoopRight:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaMulModNoopRight",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 23.57,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaMultiplyDivideLe:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaMultiplyDivideLe",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.51,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaMultiplyDivideLt:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaMultiplyDivideLt",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.96,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaRemainder:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaRemainder",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 36.43,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaRemainderLower:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaRemainderLower",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.26,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaRemainderUpper:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaRemainderUpper",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.08,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaRoundDown:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaRoundDown",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.48,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaSubModNoop:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaSubModNoop",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.2,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/DivMod.dfy:Dafny.DivMod.LemmaSubModNoopRight:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivMod.LemmaSubModNoopRight",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.25,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Internals/DivInternals.dfy:Dafny.DivInternals.LemmaDivAuto:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivInternals.LemmaDivAuto",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.08,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Internals/DivInternals.dfy:Dafny.DivInternals.LemmaDivBasics:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivInternals.LemmaDivBasics",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.72,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Internals/DivInternals.dfy:Dafny.DivInternals.LemmaDivInductionAuto:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivInternals.LemmaDivInductionAuto",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 23.54,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Internals/DivInternals.dfy:Dafny.DivInternals.LemmaDivInductionAutoForall:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.DivInternals.LemmaDivInductionAutoForall",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 23.58,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy:Dafny.ModInternals.LemmaDivAddDenominator:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.ModInternals.LemmaDivAddDenominator",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 25.75,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy:Dafny.ModInternals.LemmaDivSubDenominator:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.ModInternals.LemmaDivSubDenominator",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 28.5,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy:Dafny.ModInternals.LemmaModAddDenominator:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.ModInternals.LemmaModAddDenominator",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 28.4,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy:Dafny.ModInternals.LemmaModAuto:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.ModInternals.LemmaModAuto",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.91,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy:Dafny.ModInternals.LemmaModInductionAuto:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.ModInternals.LemmaModInductionAuto",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.02,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy:Dafny.ModInternals.LemmaModInductionAutoForall:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.ModInternals.LemmaModInductionAutoForall",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.98,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy:Dafny.ModInternals.LemmaModSubDenominator:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.ModInternals.LemmaModSubDenominator",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 28.51,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy:Dafny.ModInternals.LemmaQuotientAndRemainder:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.ModInternals.LemmaQuotientAndRemainder",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 20,
+          "failed": 1,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 18.91,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Multiply.dfy:Dafny.Multiply.LemmaMulEqualityConverse:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Multiply.LemmaMulEqualityConverse",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.63,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Multiply.dfy:Dafny.Multiply.LemmaMulIncreases:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Multiply.LemmaMulIncreases",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.8,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Multiply.dfy:Dafny.Multiply.LemmaMulInequality:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Multiply.LemmaMulInequality",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.91,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Multiply.dfy:Dafny.Multiply.LemmaMulInequalityConverse:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Multiply.LemmaMulInequalityConverse",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.79,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Multiply.dfy:Dafny.Multiply.LemmaMulIsMulPos:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Multiply.LemmaMulIsMulPos",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.68,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Multiply.dfy:Dafny.Multiply.LemmaMulIsMulRecursive:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Multiply.LemmaMulIsMulRecursive",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.86,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Multiply.dfy:Dafny.Multiply.LemmaMulLeftInequality:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Multiply.LemmaMulLeftInequality",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.49,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Multiply.dfy:Dafny.Multiply.LemmaMulNonnegative:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Multiply.LemmaMulNonnegative",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.6,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Multiply.dfy:Dafny.Multiply.LemmaMulProperties:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Multiply.LemmaMulProperties",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.9,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Multiply.dfy:Dafny.Multiply.LemmaMulStrictInequalityConverse:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Multiply.LemmaMulStrictInequalityConverse",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.87,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Multiply.dfy:Dafny.Multiply.LemmaMulStrictlyIncreases:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Multiply.LemmaMulStrictlyIncreases",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.9,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Multiply.dfy:Dafny.Multiply.LemmaMulUnaryNegation:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Multiply.LemmaMulUnaryNegation",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 18.72,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Power.dfy:Dafny.Power.LemmaPowAuto:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Power.LemmaPowAuto",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.8,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Power.dfy:Dafny.Power.LemmaPowIncreases:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Power.LemmaPowIncreases",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.7,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Power.dfy:Dafny.Power.LemmaPowStrictlyIncreases:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Power.LemmaPowStrictlyIncreases",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.09,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/NonlinearArithmetic/Power2.dfy:Dafny.Power2.LemmaPow2MaskDiv2:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Power2.LemmaPow2MaskDiv2",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 19.66,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-libraries::src/dafny/Unicode/Utf8EncodingScheme.dfy:Dafny.Utf8EncodingScheme.LemmaSerializeDeserialize:2",
+      "project": "dafny-libraries",
+      "method_qual": "Dafny.Utf8EncodingScheme.LemmaSerializeDeserialize",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": false,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 1.01,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-stdlib:6359ad0f85ce9c9e42ce9d10f7ab751562fe6026:Base64.dfy:Std.Base64.AboutDecodeValid:2",
+      "project": "dafny-stdlib",
+      "method_qual": "Std.Base64.AboutDecodeValid",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 1,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 14.07,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-stdlib:6359ad0f85ce9c9e42ce9d10f7ab751562fe6026:Base64.dfy:Std.Base64.BVsToUInt8sToBVs:2",
+      "project": "dafny-stdlib",
+      "method_qual": "Std.Base64.BVsToUInt8sToBVs",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 1,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 13.86,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-vmc2:e3631f8d335bf7ec3648b13976fa2a96a2a5406e:Util/FisherYates/Correctness.dfy:FisherYates.Correctness.CorrectnessFisherYatesUniqueElementsGeneralGreater1:2",
+      "project": "dafny-vmc2",
+      "method_qual": "FisherYates.Correctness.CorrectnessFisherYatesUniqueElementsGeneralGreater1",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 21.09,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-vmc2:e3631f8d335bf7ec3648b13976fa2a96a2a5406e:Util/FisherYates/Correctness.dfy:FisherYates.Correctness.DecomposeEImplicationOne:2",
+      "project": "dafny-vmc2",
+      "method_qual": "FisherYates.Correctness.DecomposeEImplicationOne",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 21.63,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-vmc2:e3631f8d335bf7ec3648b13976fa2a96a2a5406e:Util/FisherYates/Correctness.dfy:FisherYates.Correctness.DecomposeEImplicationTwo:2",
+      "project": "dafny-vmc2",
+      "method_qual": "FisherYates.Correctness.DecomposeEImplicationTwo",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 21.88,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-vmc2:e3631f8d335bf7ec3648b13976fa2a96a2a5406e:Util/FisherYates/Correctness.dfy:FisherYates.Correctness.ProbabilityOfE:2",
+      "project": "dafny-vmc2",
+      "method_qual": "FisherYates.Correctness.ProbabilityOfE",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 22.22,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-vmc2:e3631f8d335bf7ec3648b13976fa2a96a2a5406e:Util/FisherYates/Implementation.dfy:FisherYates.Implementation.Trait.Shuffle:2",
+      "project": "dafny-vmc2",
+      "method_qual": "FisherYates.Implementation.Trait.Shuffle",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 21.09,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-vmc2:e3631f8d335bf7ec3648b13976fa2a96a2a5406e:Util/FisherYates/Model.dfy:FisherYates.Model.ShuffleCurried:2",
+      "project": "dafny-vmc2",
+      "method_qual": "FisherYates.Model.ShuffleCurried",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.51,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-vmc:e3631f8d335bf7ec3648b13976fa2a96a2a5406e:Distributions/Uniform/Correctness.dfy:Uniform.Correctness.IntervalSampleIsMeasurePreserving:1",
+      "project": "dafny-vmc",
+      "method_qual": "Uniform.Correctness.IntervalSampleIsMeasurePreserving",
+      "base_timeout": 1,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 1,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 6.64,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-vmc:e3631f8d335bf7ec3648b13976fa2a96a2a5406e:Distributions/Uniform/Interface.dfy:Uniform.Interface.Trait.UniformIntervalSample:1",
+      "project": "dafny-vmc",
+      "method_qual": "Uniform.Interface.Trait.UniformIntervalSample",
+      "base_timeout": 1,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 1,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 15.71,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-vmc:e3631f8d335bf7ec3648b13976fa2a96a2a5406e:Util/FisherYates/Correctness.dfy:FisherYates.Correctness.CorrectnessFisherYatesUniqueElementsGeneralGreater1:2",
+      "project": "dafny-vmc",
+      "method_qual": "FisherYates.Correctness.CorrectnessFisherYatesUniqueElementsGeneralGreater1",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 21.51,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-vmc:e3631f8d335bf7ec3648b13976fa2a96a2a5406e:Util/FisherYates/Correctness.dfy:FisherYates.Correctness.DecomposeEImplicationOne:1",
+      "project": "dafny-vmc",
+      "method_qual": "FisherYates.Correctness.DecomposeEImplicationOne",
+      "base_timeout": 1,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 13.5,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-vmc:e3631f8d335bf7ec3648b13976fa2a96a2a5406e:Util/FisherYates/Correctness.dfy:FisherYates.Correctness.DecomposeEImplicationOne:2",
+      "project": "dafny-vmc",
+      "method_qual": "FisherYates.Correctness.DecomposeEImplicationOne",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 21.94,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-vmc:e3631f8d335bf7ec3648b13976fa2a96a2a5406e:Util/FisherYates/Correctness.dfy:FisherYates.Correctness.DecomposeEImplicationTwo:2",
+      "project": "dafny-vmc",
+      "method_qual": "FisherYates.Correctness.DecomposeEImplicationTwo",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 21.95,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-vmc:e3631f8d335bf7ec3648b13976fa2a96a2a5406e:Util/FisherYates/Correctness.dfy:FisherYates.Correctness.ProbabilityOfE:2",
+      "project": "dafny-vmc",
+      "method_qual": "FisherYates.Correctness.ProbabilityOfE",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 21.92,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-vmc:e3631f8d335bf7ec3648b13976fa2a96a2a5406e:Util/FisherYates/Implementation.dfy:FisherYates.Implementation.Trait.Shuffle:2",
+      "project": "dafny-vmc",
+      "method_qual": "FisherYates.Implementation.Trait.Shuffle",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.79,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "dafny-vmc:e3631f8d335bf7ec3648b13976fa2a96a2a5406e:Util/FisherYates/Model.dfy:FisherYates.Model.ShuffleCurried:2",
+      "project": "dafny-vmc",
+      "method_qual": "FisherYates.Model.ShuffleCurried",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.63,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::examples/bank.dfy:Bank.Bank.Transfer:1",
+      "project": "daisy-nfsd",
+      "method_qual": "Bank.Bank.Transfer",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 10.22,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::examples/bank.dfy:Bank.Bank.Transfer:2",
+      "project": "daisy-nfsd",
+      "method_qual": "Bank.Bank.Transfer",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 9.57,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/block_fs.dfy:BlockFs.New:1",
+      "project": "daisy-nfsd",
+      "method_qual": "BlockFs.New",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 6.9,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/block_fs.dfy:BlockFs.block_write:1",
+      "project": "daisy-nfsd",
+      "method_qual": "BlockFs.block_write",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 8.22,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/block_fs.dfy:BlockFs.block_zero_free:1",
+      "project": "daisy-nfsd",
+      "method_qual": "BlockFs.block_zero_free",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 6.45,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.Init:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.Init",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 12.5,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.alignedRawWrite:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.alignedRawWrite",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 14.17,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.alignedRawWrite:2",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.alignedRawWrite",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 13.83,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.alignedWrite:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.alignedWrite",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 15.41,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.alignedWrite:2",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.alignedWrite",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 14.67,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.appendAtEnd:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.appendAtEnd",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 14.63,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.appendIno:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.appendIno",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 16.29,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.append_txn:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.append_txn",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 14.08,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.checkZero:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.checkZero",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 13.16,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.growBy:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.growBy",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 13.54,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.growBy:2",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.growBy",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 14.06,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.overwrite:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.overwrite",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 18.28,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.overwrite:2",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.overwrite",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 18.4,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.rawCheckZero:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.rawCheckZero",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 13.99,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.readInternal:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.readInternal",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 17.74,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.readInternal:2",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.readInternal",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 16.19,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.readInternalLarge:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.readInternalLarge",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 14.45,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.readInternalLarge:2",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.readInternalLarge",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 13.0,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.readWithInode:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.readWithInode",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 12.65,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.setAttrs:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.setAttrs",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 12.31,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.setSize:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.setSize",
+      "base_timeout": 1,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.31,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.setSize:2",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.setSize",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 25.62,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.shrinkTo:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.shrinkTo",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 14.37,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.updateInPlace:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.updateInPlace",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 16.88,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.updateInPlace:2",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.updateInPlace",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 17.05,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.write:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.write",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 20.92,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.write:2",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.write",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 22.65,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.zeroFreeSpace:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.zeroFreeSpace",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 13.5,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.zeroFreeSpace:2",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.zeroFreeSpace",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 13.96,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.zeroFromRaw:1",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.zeroFromRaw",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 14.48,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/byte_fs.dfy:ByteFs.ByteFilesys.zeroFromRaw:2",
+      "project": "daisy-nfsd",
+      "method_qual": "ByteFs.ByteFilesys.zeroFromRaw",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 14.88,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/dir_fs.dfy:DirFs.DirFilesys.CREATE:1",
+      "project": "daisy-nfsd",
+      "method_qual": "DirFs.DirFilesys.CREATE",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 14.22,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/dir_fs.dfy:DirFs.DirFilesys.GETATTR:1",
+      "project": "daisy-nfsd",
+      "method_qual": "DirFs.DirFilesys.GETATTR",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 11.8,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/dir_fs.dfy:DirFs.DirFilesys.LOOKUP:1",
+      "project": "daisy-nfsd",
+      "method_qual": "DirFs.DirFilesys.LOOKUP",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 13.44,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/dir_fs.dfy:DirFs.DirFilesys.LOOKUP:2",
+      "project": "daisy-nfsd",
+      "method_qual": "DirFs.DirFilesys.LOOKUP",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 12.59,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/dir_fs.dfy:DirFs.DirFilesys.MKDIR:1",
+      "project": "daisy-nfsd",
+      "method_qual": "DirFs.DirFilesys.MKDIR",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 14.44,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/dir_fs.dfy:DirFs.DirFilesys.MKDIR:2",
+      "project": "daisy-nfsd",
+      "method_qual": "DirFs.DirFilesys.MKDIR",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 14.77,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/dir_fs.dfy:DirFs.DirFilesys.New:1",
+      "project": "daisy-nfsd",
+      "method_qual": "DirFs.DirFilesys.New",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 12.1,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/dir_fs.dfy:DirFs.DirFilesys.SETATTR:1",
+      "project": "daisy-nfsd",
+      "method_qual": "DirFs.DirFilesys.SETATTR",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 12.41,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/dir_fs.dfy:DirFs.DirFilesys.SETATTR:2",
+      "project": "daisy-nfsd",
+      "method_qual": "DirFs.DirFilesys.SETATTR",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 12.79,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/dir_fs.dfy:DirFs.DirFilesys.WRITE:1",
+      "project": "daisy-nfsd",
+      "method_qual": "DirFs.DirFilesys.WRITE",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 14.19,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/dir_fs.dfy:DirFs.DirFilesys.readWithNameFree:1",
+      "project": "daisy-nfsd",
+      "method_qual": "DirFs.DirFilesys.readWithNameFree",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 12.07,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/dir_fs.dfy:DirFs.DirFilesys.readWithNameFree:2",
+      "project": "daisy-nfsd",
+      "method_qual": "DirFs.DirFilesys.readWithNameFree",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 14.76,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect/ind_block.dfy:IndBlocks.to_blknos_zero:1",
+      "project": "daisy-nfsd",
+      "method_qual": "IndBlocks.to_blknos_zero",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 5.43,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.Init:1",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.Init",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 12.16,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.Init:2",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.Init",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 10.6,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.allocateIndirectMetadata:1",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.allocateIndirectMetadata",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 19.07,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.allocateIndirectMetadata:2",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.allocateIndirectMetadata",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 18.08,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.allocateRootMetadata:1",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.allocateRootMetadata",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 12.87,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.allocateRootMetadata:2",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.allocateRootMetadata",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 13.56,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.checkZeroAt:1",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.checkZeroAt",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 13.71,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.checkZeroAt:2",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.checkZeroAt",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 12.79,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.resolveMetadata:1",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.resolveMetadata",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 3,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 15.3,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.resolveMetadata:2",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.resolveMetadata",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 3,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 16.9,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.write:1",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.write",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 15.47,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.write:2",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.write",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 15.94,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.writeInodeMeta:1",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.writeInodeMeta",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 10.81,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.zeroFrom:1",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.zeroFrom",
+      "base_timeout": 1,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 24.71,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.zeroFrom:2",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.zeroFrom",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 30.86,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.zeroOutDirect:1",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.zeroOutDirect",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 15.19,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.zeroOutDirect:2",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.zeroOutDirect",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 15.3,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.zeroOutIndirectFromInode:1",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.zeroOutIndirectFromInode",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 13.84,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.zeroOutIndirectFromInode:2",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.zeroOutIndirectFromInode",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 13.97,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.zeroOutIndirectWithParent:1",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.zeroOutIndirectWithParent",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 14.86,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.zeroOutIndirectWithParent:2",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.zeroOutIndirectWithParent",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 15.86,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.zeroOutIntermediateIndirectWithParent:1",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.zeroOutIntermediateIndirectWithParent",
+      "base_timeout": 1,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 17.68,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/indirect_fs.dfy:IndFs.IndFilesys.zeroOutIntermediateIndirectWithParent:2",
+      "project": "daisy-nfsd",
+      "method_qual": "IndFs.IndFilesys.zeroOutIntermediateIndirectWithParent",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 16.54,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/inode_fs.dfy:InodeFs.InodeFilesys.Init:1",
+      "project": "daisy-nfsd",
+      "method_qual": "InodeFs.InodeFilesys.Init",
+      "base_timeout": 1,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 12.21,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/inode_fs.dfy:InodeFs.InodeFilesys.Init:2",
+      "project": "daisy-nfsd",
+      "method_qual": "InodeFs.InodeFilesys.Init",
+      "base_timeout": 2,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 0,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 20.95,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.Init:1",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.Init",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 7.48,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.Recover:1",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.Recover",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 11.55,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.Recover:2",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.Recover",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 11.97,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.allocInode:1",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.allocInode",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 11.24,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.allocInode:2",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.allocInode",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 11.82,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.allocateAt:1",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.allocateAt",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 12.15,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.allocateAt:2",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.allocateAt",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 10.98,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.freeInode:1",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.freeInode",
+      "base_timeout": 1,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 23.31,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.freeInode:2",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.freeInode",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 27.41,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.read:1",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.read",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 8.97,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.setAttrs:1",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.setAttrs",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 10.61,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.setAttrs:2",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.setAttrs",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 10.6,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.setSize:1",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.setSize",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 8.92,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.startInode:1",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.startInode",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 7.95,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.write:1",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.write",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 14.3,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.writeBlock:1",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.writeBlock",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 11.12,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.writeBlock:2",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.writeBlock",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 10.98,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.writeBlockFile:1",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.writeBlockFile",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 8.9,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.writeBlockFile:2",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.writeBlockFile",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 10.27,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.writeOne_:1",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.writeOne_",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 10.21,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.writeOne_:2",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.writeOne_",
+      "base_timeout": 2,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 10.16,
+          "vtl": 16
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::fs/typed_fs.dfy:TypedFs.TypedFilesys.zeroFreeSpace:1",
+      "project": "daisy-nfsd",
+      "method_qual": "TypedFs.TypedFilesys.zeroFreeSpace",
+      "base_timeout": 1,
+      "final_status": "resolved",
+      "resolved_at_multiplier": 8,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": true,
+          "matched_any": true,
+          "passed": 2,
+          "failed": 0,
+          "timed_out": 0,
+          "spec_error": false,
+          "elapsed_s": 8.74,
+          "vtl": 8
+        }
+      ]
+    },
+    {
+      "sample_key": "daisy-nfsd::util/marshal.i.dfy:Marshal.decode_uint64_seq_modify_one:1",
+      "project": "daisy-nfsd",
+      "method_qual": "Marshal.decode_uint64_seq_modify_one",
+      "base_timeout": 1,
+      "final_status": "unresolved",
+      "resolved_at_multiplier": null,
+      "attempts": [
+        {
+          "multiplier": 8,
+          "resolved": false,
+          "matched_any": true,
+          "passed": 1,
+          "failed": 0,
+          "timed_out": 1,
+          "spec_error": false,
+          "elapsed_s": 11.16,
+          "vtl": 8
+        }
+      ]
+    }
+  ]
+}

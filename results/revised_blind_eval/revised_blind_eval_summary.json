@@ -1,0 +1,123 @@
+{
+  "annotations": "results/dafny_libraries_blind_annotation.csv",
+  "audit_for_precheck_logs": "results/rq2_timeouts_per_sample_audit.csv",
+  "blind_total": 49,
+  "blind_correct": 42,
+  "blind_accuracy": 85.7,
+  "blind_wilson_95": [
+    73.3,
+    92.9
+  ],
+  "fixed_total": 53,
+  "fixed_correct": 48,
+  "fixed_accuracy": 90.6,
+  "combined_total": 102,
+  "combined_correct": 90,
+  "combined_accuracy": 88.2,
+  "combined_wilson_95": [
+    80.6,
+    93.1
+  ],
+  "manual_counts": {
+    "nonlinear_arithmetic": 44,
+    "missing_trigger": 1,
+    "missing_lemma": 4
+  },
+  "revised_auto_counts": {
+    "nonlinear_arithmetic": 41,
+    "missing_lemma": 3,
+    "missing_trigger": 5
+  },
+  "confusion_manual_to_auto": {
+    "missing_lemma->missing_trigger": 4,
+    "missing_trigger->missing_trigger": 1,
+    "nonlinear_arithmetic->missing_lemma": 3,
+    "nonlinear_arithmetic->nonlinear_arithmetic": 41
+  },
+  "wrong": [
+    {
+      "id": "4",
+      "method_name": "LemmaSeqNatBound",
+      "relative_path": "src/Collections/Sequences/LittleEndianNat.dfy",
+      "manual_diagnosis": "nonlinear_arithmetic",
+      "revised_auto_diagnosis": "missing_lemma",
+      "revised_auto_confidence": "0.600",
+      "correct": "false",
+      "method_source_found": "true",
+      "evidence": "Method has 1 ensures clause(s) | Recursive function \u2013 inductive lemma likely needed | This is a lemma with no proof body (trivially needs proof)",
+      "top2": "[{\"category\": \"missing_lemma\", \"confidence\": 0.6}, {\"category\": \"nonlinear_arithmetic\", \"confidence\": 0.3}]"
+    },
+    {
+      "id": "5",
+      "method_name": "LemmaSeqPrefix",
+      "relative_path": "src/Collections/Sequences/LittleEndianNat.dfy",
+      "manual_diagnosis": "nonlinear_arithmetic",
+      "revised_auto_diagnosis": "missing_lemma",
+      "revised_auto_confidence": "0.600",
+      "correct": "false",
+      "method_source_found": "true",
+      "evidence": "Method has 1 ensures clause(s) | Recursive function \u2013 inductive lemma likely needed | This is a lemma with no proof body (trivially needs proof)",
+      "top2": "[{\"category\": \"missing_lemma\", \"confidence\": 0.6}, {\"category\": \"nonlinear_arithmetic\", \"confidence\": 0.3}]"
+    },
+    {
+      "id": "7",
+      "method_name": "LemmaToNatLeftEqToNatRight",
+      "relative_path": "src/Collections/Sequences/LittleEndianNat.dfy",
+      "manual_diagnosis": "nonlinear_arithmetic",
+      "revised_auto_diagnosis": "missing_lemma",
+      "revised_auto_confidence": "0.700",
+      "correct": "false",
+      "method_source_found": "true",
+      "evidence": "Method has 1 ensures clause(s) | Recursive function \u2013 inductive lemma likely needed | Long method body (42 lines) \u2013 consider splitting into lemmas | This is a lemma with no proof body (trivially needs proof)",
+      "top2": "[{\"category\": \"missing_lemma\", \"confidence\": 0.7}, {\"category\": \"nonlinear_arithmetic\", \"confidence\": 0.3}]"
+    },
+    {
+      "id": "43",
+      "method_name": "LemmaDivInductionAuto",
+      "relative_path": "src/NonlinearArithmetic/Internals/DivInternals.dfy",
+      "manual_diagnosis": "missing_lemma",
+      "revised_auto_diagnosis": "missing_trigger",
+      "revised_auto_confidence": "0.500",
+      "correct": "false",
+      "method_source_found": "true",
+      "evidence": "Method has 6 quantifier(s) | Partial trigger coverage: 5 triggers for 6 quantifiers",
+      "top2": "[{\"category\": \"missing_trigger\", \"confidence\": 0.5}, {\"category\": \"missing_lemma\", \"confidence\": 0.5}]"
+    },
+    {
+      "id": "44",
+      "method_name": "LemmaDivInductionAutoForall",
+      "relative_path": "src/NonlinearArithmetic/Internals/DivInternals.dfy",
+      "manual_diagnosis": "missing_lemma",
+      "revised_auto_diagnosis": "missing_trigger",
+      "revised_auto_confidence": "0.500",
+      "correct": "false",
+      "method_source_found": "true",
+      "evidence": "Method has 7 quantifier(s) | Partial trigger coverage: 6 triggers for 7 quantifiers",
+      "top2": "[{\"category\": \"missing_trigger\", \"confidence\": 0.5}, {\"category\": \"missing_lemma\", \"confidence\": 0.5}]"
+    },
+    {
+      "id": "50",
+      "method_name": "LemmaModInductionAuto",
+      "relative_path": "src/NonlinearArithmetic/Internals/ModInternals.dfy",
+      "manual_diagnosis": "missing_lemma",
+      "revised_auto_diagnosis": "missing_trigger",
+      "revised_auto_confidence": "0.500",
+      "correct": "false",
+      "method_source_found": "true",
+      "evidence": "Method has 6 quantifier(s) | Partial trigger coverage: 5 triggers for 6 quantifiers",
+      "top2": "[{\"category\": \"missing_trigger\", \"confidence\": 0.5}, {\"category\": \"missing_lemma\", \"confidence\": 0.5}]"
+    },
+    {
+      "id": "51",
+      "method_name": "LemmaModInductionAutoForall",
+      "relative_path": "src/NonlinearArithmetic/Internals/ModInternals.dfy",
+      "manual_diagnosis": "missing_lemma",
+      "revised_auto_diagnosis": "missing_trigger",
+      "revised_auto_confidence": "0.500",
+      "correct": "false",
+      "method_source_found": "true",
+      "evidence": "Method has 7 quantifier(s) | Partial trigger coverage: 6 triggers for 7 quantifiers",
+      "top2": "[{\"category\": \"missing_trigger\", \"confidence\": 0.5}, {\"category\": \"missing_lemma\", \"confidence\": 0.5}]"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+system,n_samples,n_skipped,n_already_passing,n_repair_candidates,n_resolved,fix_rate,fix_rate_ci95_low,fix_rate_ci95_high
+z3_tuning,233,229,4,0,0,N/A,N/A,N/A
+rule_only,233,9,4,220,110,50.0%,0.434,0.566
+llm_direct,233,0,0,233,0,0.0%,0.000,0.016
+dafnydiag_full,233,0,0,233,0,0.0%,0.000,0.016
+llm_lemma_predict,233,0,0,233,0,0.0%,0.000,0.016

@@ -1,0 +1,28 @@
+{
+  "setting": "C-v3 (distillation-guided LLM patch)",
+  "n_samples": 14,
+  "n_resolved": 0,
+  "fix_rate": 0.0,
+  "fix_rate_pct": 0.0,
+  "wilson_95ci": [
+    0.0,
+    21.5
+  ],
+  "by_category": {
+    "nonlinear_arithmetic": {
+      "resolved": 0,
+      "total": 14,
+      "rate": 0.0
+    }
+  },
+  "by_project": {
+    "dafny-libraries": {
+      "resolved": 0,
+      "total": 14,
+      "rate": 0.0
+    }
+  },
+  "status_counts": {
+    "unresolved": 14
+  }
+}

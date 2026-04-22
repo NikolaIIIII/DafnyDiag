@@ -1,0 +1,54 @@
+id,project,relative_path,method_name,outcome,auto_diagnosis,manual_diagnosis,manual_confidence,agreement,manual_evidence
+1,daisy-nfsd,examples/bank.dfy,Transfer,TimedOut,missing_lemma,missing_lemma,0.55,auto_accepted,Method has 1 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+2,daisy-nfsd,examples/bank.dfy,Init,Failed,unknown,nonlinear_arithmetic,0.7,manual_override,ensures acct_sum == 512*(init_bal as nat) — multiplication in postcondition; C.sum_repeat lemma call does not close the goal
+3,daisy-nfsd,fs/byte_fs.dfy,setSize,TimedOut,missing_lemma,missing_lemma,0.55,auto_accepted,Method has 2 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+4,daisy-nfsd,fs/byte_fs.dfy,updateInPlace,TimedOut,missing_lemma,missing_lemma,0.55,auto_accepted,Method has 2 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+5,daisy-nfsd,fs/byte_fs.dfy,readInternalLarge,TimedOut,missing_lemma,missing_lemma,0.75,auto_accepted,Method has 2 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+6,daisy-nfsd,fs/byte_fs.dfy,alignedWrite,TimedOut,missing_lemma,missing_lemma,0.45,auto_accepted,Method has 4 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+7,daisy-nfsd,fs/dir/mem_dirent.dfy,usedDents,Failed,missing_lemma,missing_lemma,0.85,auto_accepted,Method has 4 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+8,daisy-nfsd,fs/dir/mem_dirent.dfy,is_name,Failed,missing_trigger,missing_trigger,0.7,auto_accepted,Method has 1 quantifier(s) | No explicit {{:trigger}} annotations found (Z3 may do blind E-matching)
+9,daisy-nfsd,fs/dir/mem_dirent.dfy,deleteAt,Failed,missing_lemma,missing_lemma,0.65,auto_accepted,Method has 3 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+10,daisy-nfsd,fs/dir/mem_dirent.dfy,findName,Failed,missing_lemma,missing_lemma,0.95,auto_accepted,Method has 3 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+11,daisy-nfsd,fs/dir/mem_dirent.dfy,isEmpty,Failed,missing_lemma,missing_lemma,0.75,auto_accepted,Method has 2 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+12,daisy-nfsd,fs/dir_fs.dfy,growInodeFor,Failed,unknown,missing_lemma,0.65,manual_override,growInodeFor: complex object-state invariant involving jrnl and dents; no single lemma connects all ensures
+13,daisy-nfsd,fs/dir_fs.dfy,updateDirentsMtime,Failed,missing_lemma,missing_lemma,0.55,auto_accepted,Method has 4 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+14,daisy-nfsd,fs/dir_fs.dfy,unlinkInodeAt,Failed,missing_lemma,missing_lemma,0.65,auto_accepted,Method has 3 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+15,daisy-nfsd,fs/indirect/pos.dfy,from_to_flat_id,Failed,missing_lemma,missing_lemma,0.45,auto_accepted,Method has 1 ensures clause(s) | No calc block (no manual proof guidance)
+16,daisy-nfsd,fs/indirect/pos.dfy,flat,Failed,unknown,nonlinear_arithmetic,0.7,manual_override,flat(): total_to(k) expands to indirect-block offset arithmetic involving multiplication
+17,daisy-nfsd,fs/indirect_fs.dfy,zeroFrom,TimedOut,unknown,missing_trigger,0.75,manual_override,zeroFrom: forall off' in ensures with no {:trigger}; Z3 blind E-matching on Pos.from_flat
+18,daisy-nfsd,fs/indirect_fs.dfy,allocateIndirectMetadata,TimedOut,unknown,missing_lemma,0.65,manual_override,"allocateIndirectMetadata: complex to_blkno update invariant, {:timeLimitMultiplier 2}"
+19,daisy-nfsd,fs/indirect_fs.dfy,allocateRootMetadata,TimedOut,missing_lemma,missing_lemma,0.55,auto_accepted,Method has 3 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+20,daisy-nfsd,fs/indirect_fs.dfy,zeroOutIntermediateIndirectWithParent,TimedOut,missing_trigger,missing_trigger,0.7,auto_accepted,Method has 1 quantifier(s) | No explicit {{:trigger}} annotations found (Z3 may do blind E-matching)
+21,daisy-nfsd,fs/indirect_fs.dfy,write,TimedOut,missing_lemma,missing_lemma,0.65,auto_accepted,Method has 4 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+22,daisy-nfsd,fs/indirect_fs.dfy,zeroOutDirect,TimedOut,missing_lemma,missing_lemma,0.65,auto_accepted,Method has 2 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+23,daisy-nfsd,fs/indirect_fs.dfy,zeroOutIndirectFromInode,TimedOut,missing_lemma,missing_lemma,0.55,auto_accepted,Method has 3 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+24,daisy-nfsd,fs/inode_fs.dfy,Init,TimedOut,unknown,missing_loop_invariant,0.7,manual_override,Recover: loop updates ialloc but invariant doesn't capture full Valid() relationship
+25,daisy-nfsd,fs/super.dfy,super_block_inbounds,Failed,nonlinear_arithmetic,nonlinear_arithmetic,0.6,auto_accepted,Nonlinear arithmetic ops in source: * | Nonlinear multiplication appears in ensures clause (Z3 NIA likely)
+26,daisy-nfsd,fs/super.dfy,DataBlk,Failed,unknown,missing_lemma,0.7,manual_override,DataBlk {:opaque}: Arith.zero_mod alone insufficient; addrsForKinds membership not closed
+27,daisy-nfsd,fs/super.dfy,datablk_inbounds,Failed,nonlinear_arithmetic,nonlinear_arithmetic,0.6,auto_accepted,Nonlinear arithmetic ops in source: * | Nonlinear multiplication appears in ensures clause (Z3 NIA likely)
+28,daisy-nfsd,fs/super.dfy,InodeBlk,Failed,missing_lemma,missing_lemma,0.75,auto_accepted,Method has 1 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+29,daisy-nfsd,fs/typed_fs.dfy,freeInode,TimedOut,unknown,missing_lemma,0.65,manual_override,"freeInode: data[ino:=[]] update requires auxiliary monotonicity lemma, {:timeLimitMultiplier 2}"
+30,daisy-nfsd,fs/typed_fs.dfy,allocInode,TimedOut,missing_lemma,missing_lemma,0.55,auto_accepted,Method has 2 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+31,daisy-nfsd,fs/typed_fs.dfy,Recover,TimedOut,unknown,missing_loop_invariant,0.7,manual_override,Recover constructor: loop invariant omits connection between byte_fs state and ialloc
+32,daisy-nfsd,fs/typed_fs.dfy,allocateAt,TimedOut,missing_lemma,missing_lemma,0.55,auto_accepted,Method has 4 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+33,daisy-nfsd,jrnl/kinds_facts.dfy,kind_block_size,Failed,nonlinear_arithmetic,nonlinear_arithmetic,0.6,auto_accepted,Nonlinear arithmetic ops in source: * | Nonlinear multiplication appears in ensures clause (Z3 NIA likely)
+34,daisy-nfsd,util/marshal.i.dfy,decode_uint64_seq_modify_one,TimedOut,missing_trigger,missing_trigger,0.7,auto_accepted,Method has 1 quantifier(s) | No explicit {{:trigger}} annotations found (Z3 may do blind E-matching)
+35,dafny-vmc,src/Uniform/Interface/Trait32.dfy,UniformIntervalSample32,Failed,missing_lemma,missing_lemma,0.55,auto_accepted,Method has 3 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+36,dafny-vmc,src/FisherYates/Correctness.dfy,CorrectnessFisherYatesUniqueElementsGeneralGreater1,TimedOut,missing_lemma,missing_lemma,0.7,auto_accepted,Method has 1 ensures clause(s) | Recursive function – inductive lemma likely needed
+37,dafny-vmc,src/FisherYates/Correctness.dfy,DecomposeEImplicationTwo,TimedOut,missing_trigger,missing_trigger,0.7,auto_accepted,Method has 1 quantifier(s) | No explicit {{:trigger}} annotations found (Z3 may do blind E-matching)
+38,dafny-vmc,src/FisherYates/Correctness.dfy,DecomposeEImplicationOne,TimedOut,missing_trigger,missing_trigger,0.7,auto_accepted,Method has 1 quantifier(s) | No explicit {{:trigger}} annotations found (Z3 may do blind E-matching)
+39,dafny-vmc,src/FisherYates/Implementation/Trait.dfy,Shuffle,TimedOut,missing_lemma,missing_lemma,0.75,auto_accepted,Method has 1 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+40,dafny-vmc,src/FisherYates/Model.dfy,ShuffleCurried,TimedOut,unknown,missing_trigger,0.75,manual_override,"ShuffleCurried: ensures forall j | 0<=j<i :: ShuffleInvariancePredicatePointwise(xs,r,j) — no {:trigger}"
+41,dafny-vmc,src/FisherYates/Correctness.dfy,ProbabilityOfE,TimedOut,missing_trigger,missing_trigger,0.7,auto_accepted,Method has 1 quantifier(s) | No explicit {{:trigger}} annotations found (Z3 may do blind E-matching)
+42,dafny-vmc,src/Uniform/Correctness.dfy,IntervalSampleIsMeasurePreserving,Failed,missing_trigger,missing_trigger,0.7,auto_accepted,Method has 4 quantifier(s) | No explicit {{:trigger}} annotations found (Z3 may do blind E-matching)
+43,dafny-vmc,src/Uniform/Interface/Trait.dfy,UniformIntervalSample,Failed,missing_lemma,missing_lemma,0.55,auto_accepted,Method has 2 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+44,dafny-vmc,src/FisherYates/Model.dfy,Swap,Failed,missing_lemma,missing_lemma,0.45,auto_accepted,Method has 5 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma)
+45,dafny-vmc,src/Uniform/Correctness.dfy,IntervalSampleIsIndepFunction,Failed,missing_trigger,missing_trigger,0.7,auto_accepted,Method has 3 quantifier(s) | No explicit {{:trigger}} annotations found (Z3 may do blind E-matching)
+46,dafny-vmc,src/Uniform/Correctness.dfy,IntervalSampleBound,Failed,missing_lemma,missing_lemma,0.5,auto_accepted,Method has 1 ensures clause(s) | No calc block (no manual proof guidance)
+47,dafny-vmc,src/Uniform/Correctness.dfy,UniformFullCorrectness,Failed,missing_lemma,missing_lemma,0.5,auto_accepted,Method has 1 ensures clause(s) | No calc block (no manual proof guidance)
+48,dafny-vmc,src/Monad.dfy,CompositionIsAssociative,Failed,missing_lemma,missing_lemma,0.5,auto_accepted,Method has 1 ensures clause(s) | No calc block (no manual proof guidance)
+49,dafny-vmc,src/Monad.dfy,UnitalityJoinReturn,Failed,missing_lemma,missing_lemma,0.5,auto_accepted,Method has 1 ensures clause(s) | No calc block (no manual proof guidance)
+50,dafny-vmc,src/Rand.dfy,TailOfIterateTail,Failed,missing_lemma,missing_lemma,0.5,auto_accepted,Method has 1 ensures clause(s) | No calc block (no manual proof guidance)
+51,dafny-vmc,src/Monad.dfy,JoinIsAssociative,Failed,missing_lemma,missing_lemma,0.5,auto_accepted,Method has 1 ensures clause(s) | No calc block (no manual proof guidance)
+52,dafny-vmc,src/Monad.dfy,UnitalityBindReturn,Failed,missing_lemma,missing_lemma,0.5,auto_accepted,Method has 1 ensures clause(s) | No calc block (no manual proof guidance)
+53,dafny-vmc,src/Uniform/Correctness.dfy,SampleIsMeasurePreserving,Failed,missing_trigger,missing_trigger,0.7,auto_accepted,Method has 1 quantifier(s) | No explicit {{:trigger}} annotations found (Z3 may do blind E-matching)

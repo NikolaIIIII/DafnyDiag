@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+
+import sys
+from timing import parse_df
+import pandas as pd
+import argparse
+
+
+def main():
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument("--max",
+                        type=int,
+                        default=10,
+                        help="number of methods to show (0 for all)")
+    args = parser.parse_args()
+
+    df = parse_df(sys.stdin)
+    df.sort_values(by="time_s", ascending=False, inplace=True)
+
+    top_df = df.head(args.max) if args.max > 0 else df
+    pd.set_option('display.max_rows', None)
+    pd.set_option('display.max_columns', None)
+    pd.set_option('display.width', None)
+    pd.set_option('display.max_colwidth', None)
+    print(top_df)
+
+    total_s = df.time_s.sum()
+    total_methods = len(df)
+    print(f"total: {total_s:0.2f}  methods: {total_methods}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,53 @@
+% ============================================================
+% DafnyDiag RQ2 LaTeX Tables
+% Generated: 2026-04-10
+% Data: 308 valid samples (z3/rule), 50-sample subset (LLM baselines)
+% ============================================================
+
+% Table 1: Four-system comparison
+\begin{table}[t]
+\centering
+\caption{RQ2: Four-System Repair Rate Comparison on Real \textsc{TimedOut} Samples}
+\label{tab:rq2-four-system}
+\begin{tabular}{lrrll}
+\toprule
+\textbf{System} & $n$ & \textbf{Fixed} & \textbf{Fix Rate} & \textbf{Wilson 95\% CI} \\
+\midrule
+\texttt{Z3 Tuning}        & 308 & 69 & 22.4\% & [18.1\%, 27.4\%] \\
+\texttt{Rule Only}        & 308 &  8 &  2.6\% & [1.3\%, 5.0\%]   \\
+\texttt{LLM-Direct}$^\dagger$       &  13 &  0 &  0.0\% & [0.0\%, 22.8\%]  \\
+\texttt{DafnyDiag-Full}$^\dagger$   &  13 &  0 &  0.0\% & [0.0\%, 22.8\%]  \\
+\midrule
+\multicolumn{5}{l}{McNemar (Z3 vs.\ Rule, $n$=308): $\chi^2=50.7$, $p\approx 0$ \quad Fisher $p\approx 0$} \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+
+\footnotesize{$^\dagger$ Evaluated on a 50-sample \texttt{dafny-libraries} subset; 13 repair
+candidates after precheck filtering. LLM: \textsc{claude-haiku-4-5-20251001}
+(\texttt{claude\_cli} via Claude Code). Z3/Rule numbers from full 5-project dataset.}
+\end{table}
+
+% Table 2: Per-project breakdown (Z3 + Rule, full 308-sample dataset)
+\begin{table}[t]
+\centering
+\caption{RQ2: Per-Project Repair Rates (5 open-source Dafny projects, 308 valid samples)}
+\label{tab:rq2-per-project}
+\begin{tabular}{lrrlrl}
+\toprule
+\textbf{Project} & $n$ & \textbf{Z3 Fixed} & \textbf{Z3 Rate} & \textbf{Rule Fixed} & \textbf{Rule Rate} \\
+\midrule
+\texttt{dafny-vmc}      &   7 &  4 & 57.1\% & 0 & 0.0\% \\
+\texttt{dafny-examples} &  10 &  5 & 50.0\% & 0 & 0.0\% \\
+\texttt{adt-dafny}      &  74 & 23 & 31.1\% & 4 & 5.4\% \\
+\texttt{dafny-libraries}&  120& 27 & 22.5\% & 2 & 1.7\% \\
+\texttt{daisy-nfsd}     &  69 & 10 & 14.5\% & 2 & 2.9\% \\
+\midrule
+\textbf{Total}          & 280 & 69 & 24.6\% & 8 & 2.9\% \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+
+\footnotesize{Z3 Wilson 95\% CI: [18.1\%, 27.4\%] ($n$=308). Rule Wilson 95\% CI: [1.3\%, 5.0\%] ($n$=308).
+McNemar $\chi^2=50.7$, $p\approx 0$; Fisher $p\approx 0$ (Z3 vs.\ Rule, highly significant).}
+\end{table}

@@ -1,0 +1,53 @@
+{
+  "summary": {
+    "dataset": "real_projects",
+    "n_samples": 53,
+    "n_covered": 43,
+    "coverage": 0.8113,
+    "top1_accuracy_overall": 0.8113,
+    "top1_accuracy_covered": 1.0,
+    "macro_f1": 0.6473
+  },
+  "per_category": [
+    {
+      "category": "missing_lemma",
+      "n": 35,
+      "tp": 31,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.8857,
+      "f1": 0.9394
+    },
+    {
+      "category": "missing_loop_invariant",
+      "n": 2,
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": 0,
+      "recall": 0.0,
+      "f1": 0
+    },
+    {
+      "category": "missing_trigger",
+      "n": 11,
+      "tp": 9,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.8182,
+      "f1": 0.9
+    },
+    {
+      "category": "nonlinear_arithmetic",
+      "n": 5,
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75
+    }
+  ]
+}

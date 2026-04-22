@@ -1,0 +1,6 @@
+holdout_label,missing_lemma,missing_trigger,nonlinear_arithmetic,missing_loop_invariant,unknown
+missing_lemma,16,0,0,0,0
+missing_trigger,0,2,0,0,0
+nonlinear_arithmetic,0,0,60,0,0
+missing_loop_invariant,0,0,0,0,0
+unknown,0,0,0,0,0

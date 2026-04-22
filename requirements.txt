@@ -1,0 +1,13 @@
+# DafnyDiag requirements
+# Core (no LLM)
+json5>=0.9.14
+tqdm>=4.66.0
+
+# Optional: LLM providers (install as needed)
+# anthropic>=0.25.0      # pip install anthropic
+# openai>=1.30.0         # pip install openai
+
+# Optional: ML-based classifier enhancement
+# scikit-learn>=1.4.0    # pip install scikit-learn
+# xgboost>=2.0.0         # pip install xgboost
+# pandas>=2.0.0          # pip install pandas

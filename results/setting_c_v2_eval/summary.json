@@ -1,0 +1,64 @@
+{
+  "setting": "C (diagnosis-guided LLM patch)",
+  "n_samples": 119,
+  "n_resolved": 7,
+  "fix_rate": 0.0588,
+  "fix_rate_pct": 5.9,
+  "wilson_95ci": [
+    2.9,
+    11.6
+  ],
+  "by_category": {
+    "unknown": {
+      "resolved": 2,
+      "total": 24,
+      "rate": 0.0833
+    },
+    "missing_lemma": {
+      "resolved": 2,
+      "total": 51,
+      "rate": 0.0392
+    },
+    "nonlinear_arithmetic": {
+      "resolved": 3,
+      "total": 29,
+      "rate": 0.1034
+    },
+    "missing_trigger": {
+      "resolved": 0,
+      "total": 15,
+      "rate": 0.0
+    }
+  },
+  "by_project": {
+    "dafny-libraries": {
+      "resolved": 5,
+      "total": 99,
+      "rate": 0.0505
+    },
+    "dafny-stdlib": {
+      "resolved": 0,
+      "total": 1,
+      "rate": 0.0
+    },
+    "dafny-vmc2": {
+      "resolved": 0,
+      "total": 2,
+      "rate": 0.0
+    },
+    "dafny-vmc": {
+      "resolved": 0,
+      "total": 4,
+      "rate": 0.0
+    },
+    "daisy-nfsd": {
+      "resolved": 2,
+      "total": 13,
+      "rate": 0.1538
+    }
+  },
+  "status_counts": {
+    "unresolved": 112,
+    "resolved": 7
+  }
+}

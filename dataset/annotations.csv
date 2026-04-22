@@ -1,0 +1,54 @@
+id,project,relative_path,category,difficulty,has_failure,failed_methods,manual_diagnosis,manual_confidence,manual_annotator,auto_diagnosis,auto_confidence,auto_evidence,correct_top1
+0,synthetic,cat1_loop_invariant/array_copy.dfy,missing_loop_invariant,easy,True,ArrayCopy,missing_loop_invariant,high,synthetic_ground_truth,missing_loop_invariant,0.85,Method has 1 loop(s) | No invariant clauses found (strong signal) | Loop modifies array/sequence (frame invariant likely missing),True
+1,synthetic,cat1_loop_invariant/array_reverse.dfy,missing_loop_invariant,medium,True,ArrayReverse,missing_loop_invariant,high,synthetic_ground_truth,missing_loop_invariant,0.85,Method has 1 loop(s) | No invariant clauses found (strong signal) | Loop modifies array/sequence (frame invariant likely missing),True
+2,synthetic,cat1_loop_invariant/array_sum.dfy,missing_loop_invariant,easy,True,ArraySum,missing_loop_invariant,high,synthetic_ground_truth,missing_loop_invariant,0.7,Method has 1 loop(s) | No invariant clauses found (strong signal),True
+3,synthetic,cat1_loop_invariant/binary_search.dfy,missing_loop_invariant,medium,True,BinarySearch,missing_loop_invariant,high,synthetic_ground_truth,missing_loop_invariant,0.7,Method has 1 loop(s) | No invariant clauses found (strong signal),True
+4,synthetic,cat1_loop_invariant/bubble_sort.dfy,missing_loop_invariant,hard,True,BubbleSort,missing_loop_invariant,high,synthetic_ground_truth,missing_loop_invariant,0.85,Method has 2 loop(s) | No invariant clauses found (strong signal) | Loop modifies array/sequence (frame invariant likely missing),True
+5,synthetic,cat1_loop_invariant/count_occurrences.dfy,missing_loop_invariant,easy,True,CountOccurrences,missing_loop_invariant,high,synthetic_ground_truth,missing_loop_invariant,0.7,Method has 1 loop(s) | No invariant clauses found (strong signal),True
+6,synthetic,cat1_loop_invariant/dutch_flag.dfy,missing_loop_invariant,hard,True,DutchFlag,missing_loop_invariant,high,synthetic_ground_truth,missing_loop_invariant,0.85,Method has 1 loop(s) | No invariant clauses found (strong signal) | Loop modifies array/sequence (frame invariant likely missing),True
+7,synthetic,cat1_loop_invariant/find_max.dfy,missing_loop_invariant,easy,True,FindMax,missing_loop_invariant,high,synthetic_ground_truth,missing_loop_invariant,0.7,Method has 1 loop(s) | No invariant clauses found (strong signal),True
+8,synthetic,cat1_loop_invariant/gcd_loop.dfy,missing_loop_invariant,easy,True,GCD,missing_loop_invariant,high,synthetic_ground_truth,missing_loop_invariant,0.7,Method has 1 loop(s) | No invariant clauses found (strong signal),True
+9,synthetic,cat1_loop_invariant/insertion_sort.dfy,missing_loop_invariant,hard,True,InsertionSort,missing_loop_invariant,high,synthetic_ground_truth,missing_loop_invariant,0.85,Method has 2 loop(s) | No invariant clauses found (strong signal) | Loop modifies array/sequence (frame invariant likely missing),True
+10,synthetic,cat1_loop_invariant/partition.dfy,missing_loop_invariant,medium,True,Partition,missing_loop_invariant,high,synthetic_ground_truth,missing_loop_invariant,0.85,Method has 1 loop(s) | No invariant clauses found (strong signal) | Loop modifies array/sequence (frame invariant likely missing),True
+11,synthetic,cat1_loop_invariant/prefix_sum.dfy,missing_loop_invariant,easy,True,PrefixSum,missing_loop_invariant,high,synthetic_ground_truth,missing_loop_invariant,0.85,Method has 1 loop(s) | No invariant clauses found (strong signal) | Loop modifies array/sequence (frame invariant likely missing),True
+12,synthetic,cat1_loop_invariant/string_search.dfy,missing_loop_invariant,medium,True,StringSearch,missing_loop_invariant,high,synthetic_ground_truth,missing_loop_invariant,0.7,Method has 1 loop(s) | No invariant clauses found (strong signal),True
+13,synthetic,cat2_quantifier_trigger/complex_forall.dfy,missing_trigger,hard,True,SeqProp,missing_trigger,high,synthetic_ground_truth,missing_trigger,0.7,Method has 2 quantifier(s) | No explicit {{:trigger}} annotations found (Z3 may do blind E-matching),True
+14,synthetic,cat2_quantifier_trigger/forall_array.dfy,missing_trigger,easy,False,,none,high,synthetic_ground_truth,,,,
+15,synthetic,cat2_quantifier_trigger/function_extensionality.dfy,missing_trigger,medium,False,,none,high,synthetic_ground_truth,,,,
+16,synthetic,cat2_quantifier_trigger/map_forall.dfy,missing_trigger,medium,False,,none,high,synthetic_ground_truth,,,,
+17,synthetic,cat2_quantifier_trigger/map_property.dfy,missing_trigger,medium,False,,none,high,synthetic_ground_truth,,,,
+18,synthetic,cat2_quantifier_trigger/multiset_property.dfy,missing_trigger,medium,True,MultisetPermutation,missing_trigger,high,synthetic_ground_truth,missing_trigger,0.7,Method has 1 quantifier(s) | No explicit {{:trigger}} annotations found (Z3 may do blind E-matching),True
+19,synthetic,cat2_quantifier_trigger/nested_forall.dfy,missing_trigger,hard,False,,none,high,synthetic_ground_truth,,,,
+20,synthetic,cat2_quantifier_trigger/sequence_prefix.dfy,missing_trigger,easy,False,,none,high,synthetic_ground_truth,,,,
+21,synthetic,cat2_quantifier_trigger/set_membership.dfy,missing_trigger,easy,False,,none,high,synthetic_ground_truth,,,,
+22,synthetic,cat2_quantifier_trigger/sorted_property.dfy,missing_trigger,easy,False,,none,high,synthetic_ground_truth,,,,
+23,synthetic,cat2_quantifier_trigger/universal_property.dfy,missing_trigger,medium,False,,none,high,synthetic_ground_truth,,,,
+24,synthetic,cat3_bitvector/bit_reverse.dfy,complex_bitvector,hard,True,BitReverse32,complex_bitvector,high,synthetic_ground_truth,complex_bitvector,0.7,"Method uses bitwise operations (<<, >>, &, |, ^, bvN) | Method has bv-typed parameters (: bv8/bv16/bv32/bv64) — BV-heavy verification | High BV op density in source: 0.14",True
+25,synthetic,cat3_bitvector/bitmask.dfy,complex_bitvector,easy,False,,none,high,synthetic_ground_truth,,,,
+26,synthetic,cat3_bitvector/byte_swap.dfy,complex_bitvector,medium,False,,none,high,synthetic_ground_truth,,,,
+27,synthetic,cat3_bitvector/crc_checksum.dfy,complex_bitvector,hard,False,,none,high,synthetic_ground_truth,,,,
+28,synthetic,cat3_bitvector/flag_encoding.dfy,complex_bitvector,medium,False,,none,high,synthetic_ground_truth,,,,
+29,synthetic,cat3_bitvector/gray_code.dfy,complex_bitvector,medium,True,GrayCodeConsecutive,complex_bitvector,high,synthetic_ground_truth,complex_bitvector,0.6,"Method uses bitwise operations (<<, >>, &, |, ^, bvN) | Method has bv-typed parameters (: bv8/bv16/bv32/bv64) — BV-heavy verification",True
+30,synthetic,cat3_bitvector/popcount.dfy,complex_bitvector,hard,False,,none,high,synthetic_ground_truth,,,,
+31,synthetic,cat3_bitvector/ring_buffer_ptr.dfy,complex_bitvector,medium,False,,none,high,synthetic_ground_truth,,,,
+32,synthetic,cat3_bitvector/saturating_add.dfy,complex_bitvector,medium,True,SaturatingAdd,complex_bitvector,high,synthetic_ground_truth,complex_bitvector,0.6,"Method uses bitwise operations (<<, >>, &, |, ^, bvN) | Method has bv-typed parameters (: bv8/bv16/bv32/bv64) — BV-heavy verification",True
+33,synthetic,cat3_bitvector/sign_extend.dfy,complex_bitvector,medium,False,,none,high,synthetic_ground_truth,,,,
+34,synthetic,cat4_missing_lemma/append_length.dfy,missing_lemma,easy,False,,none,high,synthetic_ground_truth,,,,
+35,synthetic,cat4_missing_lemma/fib_bound.dfy,missing_lemma,medium,False,,none,high,synthetic_ground_truth,,,,
+36,synthetic,cat4_missing_lemma/gcd_property.dfy,missing_lemma,hard,True,GCDDivides|GCD,missing_lemma,high,synthetic_ground_truth,missing_lemma,0.5,Method has 3 ensures clause(s) | No calc block (no manual proof guidance) | This is a lemma with no proof body (trivially needs proof),True
+37,synthetic,cat4_missing_lemma/map_update.dfy,missing_lemma,medium,True,MapUpdatePreserves,missing_lemma,high,synthetic_ground_truth,missing_lemma,0.5,Method has 1 ensures clause(s) | No calc block (no manual proof guidance) | This is a lemma with no proof body (trivially needs proof),True
+38,synthetic,cat4_missing_lemma/power_lemma.dfy,missing_lemma,medium,True,PowerAdd,missing_lemma,high,synthetic_ground_truth,missing_lemma,0.5,Method has 1 ensures clause(s) | No calc block (no manual proof guidance) | This is a lemma with no proof body (trivially needs proof),True
+39,synthetic,cat4_missing_lemma/reverse_involution.dfy,missing_lemma,medium,True,RevInvolution,missing_lemma,high,synthetic_ground_truth,missing_lemma,0.5,Method has 1 ensures clause(s) | No calc block (no manual proof guidance) | This is a lemma with no proof body (trivially needs proof),True
+40,synthetic,cat4_missing_lemma/sorted_merge.dfy,missing_lemma,hard,True,MergeIsSorted,missing_lemma,high,synthetic_ground_truth,missing_lemma,0.5,Method has 1 ensures clause(s) | No calc block (no manual proof guidance) | This is a lemma with no proof body (trivially needs proof),True
+41,synthetic,cat4_missing_lemma/sum_recursive.dfy,missing_lemma,medium,True,ComputeSum,missing_lemma,high,synthetic_ground_truth,missing_lemma,0.75,Method has 1 ensures clause(s) | Method does not call any lemma (may need auxiliary lemma) | No calc block (no manual proof guidance),True
+42,synthetic,cat5_nonlinear/area_perimeter.dfy,nonlinear_arithmetic,easy,True,RectangleArea,nonlinear_arithmetic,high,synthetic_ground_truth,nonlinear_arithmetic,0.6,Nonlinear arithmetic ops in source: * | Nonlinear multiplication appears in ensures clause (Z3 NIA likely),True
+43,synthetic,cat5_nonlinear/digit_sum.dfy,nonlinear_arithmetic,hard,False,,none,high,synthetic_ground_truth,,,,
+44,synthetic,cat5_nonlinear/division.dfy,nonlinear_arithmetic,medium,False,,none,high,synthetic_ground_truth,,,,
+45,synthetic,cat5_nonlinear/integer_sqrt.dfy,nonlinear_arithmetic,medium,False,,none,high,synthetic_ground_truth,,,,
+46,synthetic,cat5_nonlinear/modular_exp.dfy,nonlinear_arithmetic,hard,False,,none,high,synthetic_ground_truth,,,,
+47,synthetic,cat5_nonlinear/multiply_loop.dfy,nonlinear_arithmetic,easy,False,,none,high,synthetic_ground_truth,,,,
+48,synthetic,cat5_nonlinear/prime_check.dfy,nonlinear_arithmetic,hard,True,CheckPrime,nonlinear_arithmetic,high,synthetic_ground_truth,nonlinear_arithmetic,0.75,"Nonlinear arithmetic ops in source: *, % | Nonlinear arithmetic in loop condition (e.g., d*d <= n) — NIA solver needed",True
+49,synthetic,cat5_nonlinear/quadratic.dfy,nonlinear_arithmetic,medium,False,,none,high,synthetic_ground_truth,,,,
+50,synthetic,cat5_nonlinear/squares.dfy,nonlinear_arithmetic,medium,False,,none,high,synthetic_ground_truth,,,,
+51,synthetic,cat5_nonlinear/sum_pairs.dfy,nonlinear_arithmetic,medium,False,,none,high,synthetic_ground_truth,,,,
+52,synthetic,cat5_nonlinear/triangle_numbers.dfy,nonlinear_arithmetic,medium,False,,none,high,synthetic_ground_truth,,,,

@@ -1,0 +1,49 @@
+{
+  "total": 134,
+  "n_projects": 5,
+  "n_categories": 4,
+  "avg_confidence": 0.673,
+  "auto_accepted_rate": 0.925,
+  "category_distribution": {
+    "missing_lemma": 85,
+    "nonlinear_arithmetic": 20,
+    "missing_trigger": 27,
+    "missing_loop_invariant": 2
+  },
+  "outcome_distribution": {
+    "TimedOut": 103,
+    "Failed": 29,
+    "OutOfResource": 2
+  },
+  "project_distribution": {
+    "daisy-nfsd": 59,
+    "dafny-vmc": 27,
+    "dafny-libraries": 40,
+    "dafny-stdlib": 2,
+    "dafny-vmc2": 6
+  },
+  "project_category_matrix": {
+    "daisy-nfsd": {
+      "missing_lemma": 43,
+      "nonlinear_arithmetic": 5,
+      "missing_trigger": 9,
+      "missing_loop_invariant": 2
+    },
+    "dafny-vmc": {
+      "missing_lemma": 16,
+      "missing_trigger": 11
+    },
+    "dafny-libraries": {
+      "nonlinear_arithmetic": 15,
+      "missing_lemma": 21,
+      "missing_trigger": 4
+    },
+    "dafny-stdlib": {
+      "missing_lemma": 2
+    },
+    "dafny-vmc2": {
+      "missing_trigger": 3,
+      "missing_lemma": 3
+    }
+  }
+}

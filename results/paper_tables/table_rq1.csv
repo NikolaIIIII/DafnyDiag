@@ -1,0 +1,4 @@
+dataset,coverage,top1_accuracy,top2_accuracy,macro_f1
+synthetic (26 failing),100.0%,100.0%,100.0%,1.0
+real (53 failing),81.1%,81.1%,N/A,0.6473
+real covered-only,N/A,100.0%,N/A,N/A

@@ -1,0 +1,6 @@
+/src/*
+/pkg/*
+!/src/*_test.go
+!.gitignore
+*.test
+*.prof

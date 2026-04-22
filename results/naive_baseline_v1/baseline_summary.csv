@@ -1,0 +1,6 @@
+sample_key,project,method_qual,base_timeout,final_status,resolved_at_multiplier
+dafny-libraries::examples/MutableMap/MutableMapExamples.dfy:MutableMapExamples.Main:2,dafny-libraries,MutableMapExamples.Main,2,resolved,4
+dafny-libraries::src/Collections/Sequences/LittleEndianNat.dfy:LittleEndianNat.LemmaSeqAdd:2,dafny-libraries,LittleEndianNat.LemmaSeqAdd,2,unresolved,
+dafny-libraries::src/Collections/Sequences/LittleEndianNat.dfy:LittleEndianNat.LemmaSeqNatBound:2,dafny-libraries,LittleEndianNat.LemmaSeqNatBound,2,unresolved,
+dafny-libraries::src/Collections/Sequences/LittleEndianNat.dfy:LittleEndianNat.LemmaSeqPrefix:2,dafny-libraries,LittleEndianNat.LemmaSeqPrefix,2,unresolved,
+dafny-libraries::src/Collections/Sequences/LittleEndianNat.dfy:LittleEndianNat.LemmaSeqSub:2,dafny-libraries,LittleEndianNat.LemmaSeqSub,2,unresolved,

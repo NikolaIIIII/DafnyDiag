@@ -1,0 +1,1376 @@
+review_id,project,relative_path,method_name,original_outcome,dfy_file,method_source_found,source_stats,method_source_excerpt
+H001,dafny-libraries,src/NonlinearArithmetic/Power2.dfy,LemmaPow2MaskDiv2,TimedOut,benchmarks/real_projects/dafny-libraries/src/NonlinearArithmetic/Power2.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 2, ""trigger_count"": 2}","  lemma LemmaPow2MaskDiv2(e: nat)
+    requires 0 < e
+    ensures (Pow2(e) - 1) / 2 == Pow2(e - 1) - 1
+  {
+    LemmaPow2Auto();
+    LemmaPowAuto();
+    var f := e => 0 < e ==> (Pow2(e) - 1) / 2 == Pow2(e - 1) - 1;
+    assert forall i {:trigger IsLe(0, i)} :: IsLe(0, i) && f(i) ==> f(i + 1);
+    assert forall i {:trigger IsLe(i, 0)} :: IsLe(i, 0) && f(i) ==> f(i - 1);
+    LemmaMulInductionAuto(e, f);
+  }"
+H002,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaDivIsDivRecursive,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaDivIsDivRecursive(x: int, d: int)
+    requires 0 < d
+    ensures DivRecursive(x, d) == x / d
+  {
+    reveal DivPos();
+    reveal DivRecursive();
+    LemmaDivInductionAuto(d, x, u => DivRecursive(u, d) == u / d);
+  }"
+H003,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaDivNonincreasing,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaDivNonincreasing(x: int, d: int)
+    requires 0 <= x
+    requires 0 < d
+    ensures x / d  <= x
+  {
+    LemmaDivInductionAuto(d, x, u => 0 <= u ==> u / d <= u);
+  }"
+H004,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaIndistinguishableQuotients,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaIndistinguishableQuotients(a: int, b: int, d: int)
+    requires 0 < d
+    requires 0 <= a - a % d <= b < a + d - a % d
+    ensures a / d == b / d
+  {
+    LemmaDivInductionAuto(d, a - b, ab => var u := ab + b; 0 <= u - u % d <= b < u + d - u % d ==> u / d == b / d);
+  }"
+H005,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaModMultiplesVanish,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaModMultiplesVanish(a: int, b: int, m: int)
+    decreases if a > 0 then a else -a
+    requires 0 < m
+    ensures (m * a + b) % m == b % m
+  {
+    LemmaModAuto(m);
+    LemmaMulInductionAuto(a, u => (m * u + b) % m == b % m);
+  }"
+H006,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaMulModNoopLeft,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaMulModNoopLeft(x: int, y: int, m: int)
+    requires 0 < m
+    ensures (x % m) * y % m == x * y % m
+  {
+    LemmaModAuto(m);
+    LemmaMulInductionAuto(y, u => (x % m) * u % m == x * u % m);
+  }"
+H007,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaRemainder,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaRemainder(x: int, d: int)
+    requires 0 <= x
+    requires 0 < d
+    ensures  0 <= x - (x / d * d) < d
+  {
+    LemmaMulAuto();
+    LemmaDivInductionAuto(d, x, u => 0 <= u - u / d * d < d);
+  }"
+H008,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaSubModNoop,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaSubModNoop(x: int, y: int, m: int)
+    requires 0 < m
+    ensures ((x % m) - (y % m)) % m == (x - y) % m
+  {
+    LemmaModAuto(m);
+  }"
+H009,dafny-libraries,src/dafny/NonlinearArithmetic/Internals/DivInternals.dfy,LemmaDivInductionAuto,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Internals/DivInternals.dfy,true,"{""calc_count"": 0, ""ensures_count"": 2, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 6, ""trigger_count"": 5}","  lemma LemmaDivInductionAuto(n: int, x: int, f: int->bool)
+    requires n > 0
+    requires DivAuto(n) ==> && (forall i {:trigger IsLe(0, i)} :: IsLe(0, i) && i < n ==> f(i))
+                            && (forall i {:trigger IsLe(0, i)} :: IsLe(0, i) && f(i) ==> f(i + n))
+                            && (forall i {:trigger IsLe(i + 1, n)} :: IsLe(i + 1, n) && f(i) ==> f(i - n))
+    ensures  DivAuto(n)
+    ensures  f(x)
+  {
+    LemmaDivAuto(n);
+    assert forall i :: IsLe(0, i) && i < n ==> f(i);
+    assert forall i {:trigger f(i), f(i + n)} :: IsLe(0, i) && f(i) ==> f(i + n);
+    assert forall i {:trigger f(i), f(i - n)} :: IsLe(i + 1, n) && f(i) ==> f(i - n);
+    LemmaModInductionForall(n, f);
+    assert f(x);
+  }"
+H010,dafny-libraries,src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy,LemmaModAddDenominator,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaModAddDenominator(n: int, x: int)
+    requires n > 0
+    ensures (x + n) % n == x % n
+  {
+    LemmaFundamentalDivMod(x, n);
+    LemmaFundamentalDivMod(x + n, n);
+    var zp := (x + n) / n - x / n - 1;
+    assert 0 == n * zp + ((x + n) % n) - (x % n) by { LemmaMulAuto(); }
+    if (zp > 0) { LemmaMulInequality(1, zp, n); }
+    if (zp < 0) { LemmaMulInequality(zp, -1, n); }
+  }"
+H011,dafny-libraries,src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy,LemmaModSubDenominator,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaModSubDenominator(n: int, x: int)
+    requires n > 0
+    ensures (x - n) % n == x % n
+  {
+    LemmaFundamentalDivMod(x, n);
+    LemmaFundamentalDivMod(x - n, n);
+    var zm := (x - n) / n - x / n + 1;
+    assert 0 == n * zm + ((x - n) % n) - (x % n) by { LemmaMulAuto(); }
+    if (zm > 0) { LemmaMulInequality(1, zm, n); }
+    if (zm < 0) { LemmaMulInequality(zm, -1, n); }
+  }"
+H012,dafny-libraries,src/dafny/NonlinearArithmetic/Multiply.dfy,LemmaMulInequality,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Multiply.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaMulInequality(x: int, y: int, z: int)
+    requires x <= y
+    requires z >= 0
+    ensures  x * z <= y * z
+  {
+    LemmaMulInductionAuto(z, u => u >= 0 ==> x * u <= y * u);
+  }"
+H013,dafny-libraries,src/dafny/NonlinearArithmetic/Multiply.dfy,LemmaMulLeftInequality,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Multiply.dfy,true,"{""calc_count"": 0, ""ensures_count"": 2, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaMulLeftInequality(x: int, y: int, z: int)
+    requires 0 < x
+    ensures y <= z ==> x * y <= x * z
+    ensures y < z ==> x * y < x * z
+  {
+    LemmaMulInductionAuto(x, u => u > 0 ==> y <= z ==> u * y <= u * z);
+    LemmaMulInductionAuto(x, u => u > 0 ==> y < z ==> u * y < u * z);
+  }"
+H014,dafny-libraries,src/dafny/NonlinearArithmetic/Multiply.dfy,LemmaMulStrictlyIncreases,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Multiply.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaMulStrictlyIncreases(x: int, y: int)
+    requires 1 < x
+    requires 0 < y
+    ensures y < x * y
+  {
+    LemmaMulInductionAuto(x, u => 1 < u ==> y < u * y);
+  }"
+H015,dafny-libraries,src/dafny/NonlinearArithmetic/Power.dfy,LemmaPowStrictlyIncreases,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Power.dfy,true,"{""calc_count"": 2, ""ensures_count"": 2, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 1, ""trigger_count"": 1}","  lemma LemmaPowStrictlyIncreases(b: nat, e1: nat, e2: nat)
+    requires 1 < b
+    requires e1 < e2
+    ensures Pow(b, e1) < Pow(b, e2)
+  {
+    reveal Pow();
+    LemmaPowAuto();
+    var f := e => 0 < e ==> Pow(b, e1) < Pow(b, e1 + e);
+    forall i {:trigger IsLe(0, i)} | IsLe(0, i) && f(i)
+      ensures f(i + 1)
+    {
+      assert 0 < i ==> Pow(b, e1) < Pow(b, e1 + i);
+      calc {
+         Pow(b, e1 + i);
+      <= { LemmaPowPositive(b, e1 + i);
+           LemmaMulLeftInequality(Pow(b, e1 + i), 1, b); }
+         Pow(b, e1 + i) * b;
+      == { LemmaPow1(b); }
+         Pow(b, e1 + i) * Pow(b, 1);
+      == { LemmaPowAdds(b, e1 + i, 1); }
+         Pow(b, e1 + i + 1);
+      == calc {
+           e1 + i + 1;
+           e1 + (i + 1);
+         }
+         Pow(b, e1 + (i + 1));
+      }
+      assert f(i+1);
+    }
+    LemmaMulInductionAuto(e2 - e1, f);
+    assert Pow(b, e1) < Pow(b, e1 + (e2 - e1)) == Pow(b, e2) by {
+      assert 0 < e2 - e1;
+    }
+  }"
+H016,daisy-nfsd,fs/byte_fs.dfy,setAttrs,TimedOut,benchmarks/real_projects/daisy-nfsd/src/fs/byte_fs.dfy,true,"{""calc_count"": 0, ""ensures_count"": 2, ""invariant_count"": 0, ""is_lemma"": false, ""lemma_call"": false, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": false, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 0, ""trigger_count"": 0}","    method setAttrs(ghost ino: Ino, i: MemInode, attrs': Inode.Attrs)
+      modifies Repr, i.Repr
+      requires fs.ValidIno(ino, i) ensures fs.ValidIno(ino, i)
+      ensures data() == old(data())
+      ensures inode_types() == old(inode_types()[ino :=  attrs'])
+    {
+      fs.inode_metadata(ino, i);
+      fs.writeInodeMeta(ino, i, i.meta().(attrs := attrs'));
+      assert block_data(fs.data) == old(block_data(fs.data));
+      assert data() == old(data()) by {
+        reveal raw_inode_data();
+        assert raw_data(ino) == old(raw_data(ino));
+        assert fs.metadata[ino].sz == old(fs.metadata[ino].sz);
+      }
+      reveal inode_types();
+    }"
+H017,daisy-nfsd,fs/byte_fs.dfy,zeroFreeSpace,TimedOut,benchmarks/real_projects/daisy-nfsd/src/fs/byte_fs.dfy,true,"{""calc_count"": 0, ""ensures_count"": 3, ""invariant_count"": 0, ""is_lemma"": false, ""lemma_call"": false, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": false, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 0, ""trigger_count"": 0}","    method zeroFreeSpace(txn: Txn, ghost ino: Ino, i: MemInode, sz_hint: uint64)
+      returns (done: bool)
+      modifies Repr, i.Repr
+      requires fs.has_jrnl(txn)
+      requires fs.ValidIno(ino, i) ensures fs.ValidIno(ino, i)
+      ensures data() == old(data())
+      ensures fs.metadata == old(fs.metadata)
+      ensures types_unchanged()
+    {
+      var sz := i.sz;
+      fs.inode_metadata(ino, i);
+      assert sz == fs.metadata[ino].sz;
+      var unusedStart := Round.roundup64(sz, 4096);
+      done := false;
+      if unusedStart < Inode.MAX_SZ_u64 {
+        done := zeroFromRaw(txn, ino, i, unusedStart, sz_hint);
+        assert raw_data(ino)[..unusedStart] == old(raw_data(ino)[..unusedStart]);
+        assert data()[ino] == raw_data(ino)[..unusedStart][..sz];
+        assert old(data()[ino]) == old(raw_data(ino)[..unusedStart][..sz]);
+      }
+    }"
+H018,daisy-nfsd,fs/indirect_fs.dfy,zeroOutIndirectWithParent,TimedOut,benchmarks/real_projects/daisy-nfsd/src/fs/indirect_fs.dfy,true,"{""calc_count"": 0, ""ensures_count"": 6, ""invariant_count"": 0, ""is_lemma"": false, ""lemma_call"": false, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": false, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 1, ""trigger_count"": 0}","    method {:timeLimitMultiplier 2} zeroOutIndirectWithParent(txn: Txn,
+                                                              pos: Pos, ibn: Blkno, ib: Bytes, i: MemInode)
+      modifies Repr, i.Repr, ib
+      requires has_jrnl(txn)
+      requires ib != i.bs
+      requires ValidInoExcept(pos.ino, i, ibn) ensures ValidInoExcept(pos.ino, i, ibn)
+      requires pos.ilevel > 0 // indirect
+      requires pos.data?      // last level
+      requires ibn != 0
+      requires ibn == to_blkno[pos.parent()]
+      requires ib.data == fs.data_block[ibn]
+      ensures data == old(data[pos := block0])
+      ensures to_blkno == old(to_blkno[pos := 0 as Blkno])
+      ensures metadata == old(metadata)
+      ensures ibn == to_blkno[pos.parent()]
+      ensures ib.data == fs.data_block[ibn]
+    {
+      valid_parent_at(pos);
+      assert ib !in i.Repr;
+      var parent: Pos := pos.parent();
+      var child: IndOff := pos.child();
+      var child_bn := IndBlocks.decode_one(ib, child.j);
+      if child_bn == 0 {
+        data_zero(pos);
+        return;
+      }
+      assert blkno_pos(child_bn).Some? by {
+        reveal ValidPos();
+      }
+      fs.freeWithException(txn, child_bn, ibn);
+      IndBlocks.modify_one(ib, child.j, 0);
+      assert i.Valid();
+      fs.fakeWriteDataBlock(ibn, ib.data);
+      data := data[pos := block0];
+      to_blkno := to_blkno[pos := 0 as Blkno];
+      assert ValidBasics();
+      assert ValidPos() by {
+        ValidPos_dealloc_one(child_bn, pos);
+      }
+      assert ValidData() by {
+        reveal ValidPos();
+        reveal ValidData();
+      }
+      assert valid_parent(pos) by {
+        IndBlocks.to_blknos_zero();
+      }
+      assert ValidMetadata() by { reveal ValidMetadata(); }
+      assert ValidInodes() by { reveal ValidInodes(); }
+      assert ValidIndirect() by {
+        reveal ValidIndirect();
+        var pos0 := pos;
+        forall pos: Pos | pos.ilevel > 0
+          ensures valid_parent(pos)
+        {
+          if pos == pos0  {}
+          else {
+            if pos.parent() == pos0 {
+              reveal ValidPos();
+            } else {
+              reveal ValidPos();
+            }
+          }
+        }
+      }
+      assert && fs.ValidExcept(ibn)
+             && ValidThis();
+      assert i.Valid();
+      assert fs.is_cur_inode(pos.ino, i.val());
+    }"
+H019,daisy-nfsd,fs/typed_fs.dfy,write,TimedOut,benchmarks/real_projects/daisy-nfsd/src/fs/typed_fs.dfy,true,"{""calc_count"": 0, ""ensures_count"": 2, ""invariant_count"": 8, ""is_lemma"": false, ""lemma_call"": false, ""loop_count"": 1, ""nia_method_name"": false, ""nia_path"": false, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 0, ""trigger_count"": 0}","    method {:timeLimitMultiplier 2} write(txn: Txn, ino: Ino, i: MemInode, off: uint64, bs: Bytes)
+      returns (ok: bool)
+      modifies Repr, bs, i.Repr
+      requires ValidIno(ino, i) ensures ok ==> ValidIno(ino, i)
+      requires bs !in i.Repr
+      requires has_jrnl(txn)
+      requires |bs.data| <= WT_MAX as nat
+      requires off as nat <= |data[ino]|
+      requires off as nat + |bs.data| <= Inode.MAX_SZ
+      ensures ok ==>
+                && data == old(data[ino := write_data(data[ino], off as nat, bs.data)])
+      ensures types_unchanged()
+    {
+      if bs.Len() == 0 {
+        assert bs.data == [];
+        assert write_data(data[ino], off as nat, []) == data[ino];
+        return true;
+      }
+      reveal ValidFields();
+      ghost var data0 := bs.data;
+      // we do this so the loop only modifies fresh variables
+      var bs := bs.Split(0);
+      var written: uint64 := 0 as uint64;
+      assert data0[..written as nat] == [];
+      assert write_data(data[ino], off as nat, []) == data[ino];
+
+      while bs.Len() > 4096
+        decreases |data0| - written as nat
+        invariant fresh({bs})
+        invariant 0 < |bs.data| <= |data0| <= WT_MAX as nat
+        invariant ValidIno(ino, i)
+        invariant has_jrnl(txn)
+        invariant written as nat <= |data0|
+        invariant bs.data == data0[written..]
+        invariant data == old(data[ino := write_data(data[ino], off as nat, data0[..written])])
+        invariant types_unchanged()
+      {
+        ghost var metric0 := |bs.data|;
+        ghost var written0 := written as nat;
+        var bs_remaining := bs.Split(4096);
+        assert bs_remaining != bs;
+        ghost var bs_remaining_data0 := bs_remaining.data;
+        assert bs.data == data0[written..written + 4096];
+        ok := writeOne_(txn, ino, i, off + written, bs);
+        if !ok {
+          return;
+        }
+        assert bs_remaining.data == bs_remaining_data0;
+
+        assert data[ino] == old(write_data(data[ino], off as nat,
+                                           data0[..written + 4096])) by {
+          assert data[ino] == write_data(old(data[ino]), off as nat,
+                                         data0[..written] + data0[written..written + 4096]) by {
+            write_data_app(old(data[ino]), off as nat, data0[..written], data0[written..written + 4096]);
+            assert (off + written) as nat == off as nat + |data0[..written]|;
+          }
+          assert data0[..written] + data0[written..written + 4096] == data0[..written + 4096];
+        }
+
+        bs := bs_remaining;
+        written := written + 4096;
+        assert bs_remaining_data0 == data0[written0 + 4096..] by {
+          C.double_suffix(data0, written0, 4096);
+        }
+      }
+
+      ok := writeOne_(txn, ino, i, off + written, bs);
+
+      if !ok {
+        return;
+      }
+
+      // the proof through here takes about 10s, which is why
+      // :timeLimitMultiplier is needed
+
+      assert data[ino] == old(write_data(data[ino], off as nat, data0)) by {
+"
+H020,daisy-nfsd,fs/typed_fs.dfy,writeBlockFile,TimedOut,benchmarks/real_projects/daisy-nfsd/src/fs/typed_fs.dfy,true,"{""calc_count"": 0, ""ensures_count"": 2, ""invariant_count"": 0, ""is_lemma"": false, ""lemma_call"": false, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": false, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 0, ""trigger_count"": 0}","    method writeBlockFile(txn: Txn, ino: Ino, i: MemInode, bs: Bytes)
+      returns (ok: bool)
+      modifies Repr, i.Repr, bs
+      requires ValidIno(ino, i) ensures ok ==> ValidIno(ino, i)
+      requires bs !in i.Repr
+      requires has_jrnl(txn)
+      requires is_block(bs.data)
+      requires |data[ino]| == 4096
+      ensures types_unchanged()
+      ensures ok ==> && data == old(data[ino := bs.data])
+    {
+      reveal_valids();
+      reveal ValidFields();
+      C.splice_all(data[ino], bs.data);
+      ok := fs.alignedWrite(txn, ino, i, bs, 0);
+      data := fs.data();
+      reveal ValidInvalid();
+      reveal_valids();
+    }"
+H021,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaDivByMultipleIsStronglyOrdered,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaDivByMultipleIsStronglyOrdered(x: int, y: int, m: int, z: int)
+    requires x < y
+    requires y == m * z
+    requires 0 < z
+    ensures  x / z < y / z
+  {
+    LemmaModMultiplesBasic(m, z);
+    LemmaDivInductionAuto(z, y - x, yx => var u := yx + x; x < u && u % z == 0 ==> x / z < u / z);
+  }"
+H022,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaDivIsOrdered,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaDivIsOrdered(x: int, y: int, z: int)
+    requires x <= y
+    requires 0 < z
+    ensures x / z <= y / z
+  {
+    LemmaDivInductionAuto(z, x - y, xy => xy <= 0 ==> (xy + y) / z <= y / z);
+  }"
+H023,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaDivPosIsPos,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaDivPosIsPos(x: int, d: int)
+    requires 0 <= x
+    requires 0 < d
+    ensures 0 <= x / d
+  {
+    LemmaDivInductionAuto(d, x, u => 0 <= u ==> u / d >= 0);
+  }"
+H024,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaModAdds,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 2, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaModAdds(a: int, b: int, d: int)
+    requires 0 < d
+    ensures a % d + b % d == (a + b) % d + d * ((a % d + b % d) / d)
+    ensures (a % d + b % d) < d ==> a % d + b % d == (a + b) % d
+  {
+    LemmaMulAuto();
+    LemmaDivAuto(d);
+  }"
+H025,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaModNegNeg,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 2, ""trigger_count"": 2}","  lemma {:vcs_split_on_every_assert} LemmaModNegNeg(x: int, d: int)
+    requires 0 < d
+    ensures x % d == (x * (1 - d)) % d
+  {
+    assert (x - x * d) % d == x % d
+    by {
+      LemmaModAuto(d);
+      var f := i => (x - i * d) % d == x % d;
+      assert  MulAuto() ==> && f(0)
+                            && (forall i {:trigger IsLe(0, i)} :: IsLe(0, i) && f(i) ==> f(i + 1))
+                            && (forall i {:trigger IsLe(i, 0)} :: IsLe(i, 0) && f(i) ==> f(i - 1));
+      LemmaMulInductionAuto(x, f);
+    }
+    LemmaMulAuto();
+  }"
+H026,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaMulModNoopRight,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaMulModNoopRight(x: int, y: int, m: int)
+    requires 0 < m
+    ensures x * (y % m) % m == (x * y) % m
+  {
+    LemmaModAuto(m);
+    LemmaMulInductionAuto(x, u => u * (y % m) % m == (u * y) % m);
+  }"
+H027,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaRemainderLower,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaRemainderLower(x: int, d: int)
+    requires 0 <= x
+    requires 0 < d
+    ensures  x >= x / d * d
+  {
+    LemmaMulAuto();
+    LemmaDivInductionAuto(d, x, u => 0 <= u ==> u >= u / d * d);
+  }"
+H028,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaSubModNoopRight,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaSubModNoopRight(x: int, y: int, m: int)
+    requires 0 < m
+    ensures (x - (y % m)) % m == (x - y) % m
+  {
+    LemmaModAuto(m);
+  }"
+H029,dafny-libraries,src/dafny/NonlinearArithmetic/Internals/DivInternals.dfy,LemmaDivInductionAutoForall,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Internals/DivInternals.dfy,true,"{""calc_count"": 0, ""ensures_count"": 2, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 7, ""trigger_count"": 6}","  lemma LemmaDivInductionAutoForall(n:int, f:int->bool)
+    requires n > 0
+    requires DivAuto(n) ==> && (forall i {:trigger IsLe(0, i)} :: IsLe(0, i) && i < n ==> f(i))
+                            && (forall i {:trigger IsLe(0, i)} :: IsLe(0, i) && f(i) ==> f(i + n))
+                            && (forall i {:trigger IsLe(i + 1, n)} :: IsLe(i + 1, n) && f(i) ==> f(i - n))
+    ensures  DivAuto(n)
+    ensures  forall i {:trigger f(i)} :: f(i)
+  {
+    LemmaDivAuto(n);
+    assert forall i :: IsLe(0, i) && i < n ==> f(i);
+    assert forall i {:trigger f(i), f(i + n)} :: IsLe(0, i) && f(i) ==> f(i + n);
+    assert forall i {:trigger f(i), f(i - n)} :: IsLe(i + 1, n) && f(i) ==> f(i - n);
+    LemmaModInductionForall(n, f);
+  }"
+H030,dafny-libraries,src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy,LemmaModAuto,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy,true,"{""calc_count"": 0, ""ensures_count"": 3, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 2, ""trigger_count"": 2}","  lemma LemmaModAuto(n: int)
+    requires n > 0
+    ensures  ModAuto(n)
+  {
+    LemmaModBasics(n);
+    LemmaMulIsCommutativeAuto();
+    LemmaMulIsDistributiveAddAuto();
+    LemmaMulIsDistributiveSubAuto();
+
+    forall x: int, y: int {:trigger (x + y) % n}
+      ensures var z := (x % n) + (y % n);
+              || (0 <= z < n && (x + y) % n == z)
+              || (n <= z < 2 * n && (x + y) % n == z - n)
+    {
+      var xq, xr := x / n, x % n;
+      LemmaFundamentalDivMod(x, n);
+      assert x == xq * n + xr;
+      var yq, yr := y / n, y % n;
+      LemmaFundamentalDivMod(y, n);
+      assert y == yq * n + yr;
+      if xr + yr < n {
+        LemmaQuotientAndRemainder(x + y, xq + yq, xr + yr, n);
+      }
+      else {
+        LemmaQuotientAndRemainder(x + y, xq + yq + 1, xr + yr - n, n);
+      }
+    }
+
+    forall x: int, y: int {:trigger (x - y) % n}
+      ensures var z := (x % n) - (y % n);
+              || (0 <= z < n && (x - y) % n == z)
+              || (-n <= z < 0 && (x - y) % n == z + n)
+    {
+      var xq, xr := x / n, x % n;
+      LemmaFundamentalDivMod(x, n);
+      assert x == xq * n + xr;
+      var yq, yr := y / n, y % n;
+      LemmaFundamentalDivMod(y, n);
+      assert y == yq * n + yr;
+      if xr - yr >= 0 {
+        LemmaQuotientAndRemainder(x - y, xq - yq, xr - yr, n);
+      }
+      else {
+        LemmaQuotientAndRemainder(x - y, xq - yq - 1, xr - yr + n, n);
+      }
+    }
+  }"
+H031,dafny-libraries,src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy,LemmaQuotientAndRemainder,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy,true,"{""calc_count"": 0, ""ensures_count"": 2, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma {:vcs_split_on_every_assert} LemmaQuotientAndRemainder(x: int, q: int, r: int, n: int)
+    requires n > 0
+    requires 0 <= r < n
+    requires x == q * n + r
+    ensures  q == x / n
+    ensures  r == x % n
+    decreases if q > 0 then q else -q
+  {
+    LemmaModBasics(n);
+
+    if q > 0 {
+      MulInternalsNonlinear.LemmaMulIsDistributiveAdd(n, q - 1, 1);
+      LemmaMulIsCommutativeAuto();
+      assert q * n + r == (q - 1) * n + n + r;
+      LemmaQuotientAndRemainder(x - n, q - 1, r, n);
+    }
+    else if q < 0 {
+      Multiply.LemmaMulIsDistributiveSub(n, q + 1, 1);
+      LemmaMulIsCommutativeAuto();
+      assert q * n + r == (q + 1) * n - n + r;
+      LemmaQuotientAndRemainder(x + n, q + 1, r, n);
+    }
+    else {
+      LemmaSmallDiv();
+      assert r / n == 0;
+    }
+  }"
+H032,dafny-libraries,src/dafny/NonlinearArithmetic/Multiply.dfy,LemmaMulInequalityConverse,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Multiply.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": false, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaMulInequalityConverse(x: int, y: int, z: int)
+    requires x * z <= y * z
+    requires z > 0
+    ensures  x <= y
+  {
+    LemmaMulInductionAuto(z, u => x * u <= y * u && u > 0 ==> x <= y);
+  }"
+H033,dafny-libraries,src/dafny/NonlinearArithmetic/Multiply.dfy,LemmaMulNonnegative,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Multiply.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaMulNonnegative(x: int, y: int)
+    requires 0 <= x
+    requires 0 <= y
+    ensures  0 <= x * y
+  {
+    LemmaMulInductionAuto(x, u => 0 <= u ==> 0 <= u * y);
+  }"
+H034,dafny-libraries,src/dafny/NonlinearArithmetic/Multiply.dfy,LemmaMulUnaryNegation,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Multiply.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaMulUnaryNegation(x: int, y: int)
+    ensures (-x) * y == -(x * y) == x * (-y)
+  {
+    LemmaMulInductionAuto(x, u => (-u) * y == -(u * y) == u * (-y));
+  }"
+H035,dafny-libraries,src/dafny/NonlinearArithmetic/Power2.dfy,LemmaPow2MaskDiv2,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Power2.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 2, ""trigger_count"": 2}","  lemma LemmaPow2MaskDiv2(e: nat)
+    requires 0 < e
+    ensures (Pow2(e) - 1) / 2 == Pow2(e - 1) - 1
+  {
+    LemmaPow2Auto();
+    LemmaPowAuto();
+    var f := e => 0 < e ==> (Pow2(e) - 1) / 2 == Pow2(e - 1) - 1;
+    assert forall i {:trigger IsLe(0, i)} :: IsLe(0, i) && f(i) ==> f(i + 1);
+    assert forall i {:trigger IsLe(i, 0)} :: IsLe(i, 0) && f(i) ==> f(i - 1);
+    LemmaMulInductionAuto(e, f);
+  }"
+H036,daisy-nfsd,fs/byte_fs.dfy,Init,TimedOut,benchmarks/real_projects/daisy-nfsd/src/fs/byte_fs.dfy,true,"{""calc_count"": 0, ""ensures_count"": 3, ""invariant_count"": 0, ""is_lemma"": false, ""lemma_call"": false, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": false, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 0, ""trigger_count"": 1}","    constructor Init(d: Disk)
+      ensures Valid()
+      ensures fresh(Repr)
+      ensures data() == map ino: Ino {:trigger}"
+H037,daisy-nfsd,fs/indirect_fs.dfy,Init,TimedOut,benchmarks/real_projects/daisy-nfsd/src/fs/indirect_fs.dfy,true,"{""calc_count"": 0, ""ensures_count"": 3, ""invariant_count"": 0, ""is_lemma"": false, ""lemma_call"": false, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": false, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 0, ""trigger_count"": 1}","    constructor Init(d: Disk)
+      ensures ValidQ()
+      ensures fresh(Repr)
+      ensures data == imap pos: Pos {:trigger pos.idx.data?()}"
+H038,daisy-nfsd,fs/indirect_fs.dfy,writeInodeMeta,TimedOut,benchmarks/real_projects/daisy-nfsd/src/fs/indirect_fs.dfy,true,"{""calc_count"": 0, ""ensures_count"": 3, ""invariant_count"": 0, ""is_lemma"": false, ""lemma_call"": false, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": false, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 0, ""trigger_count"": 0}","    method writeInodeMeta(ghost ino: Ino, i: MemInode, meta: Inode.Meta)
+      modifies Repr, i
+      requires ValidIno(ino, i)
+      requires meta.sz <= Inode.MAX_SZ_u64
+      ensures ValidIno(ino, i)
+      ensures data == old(data)
+      ensures metadata == old(metadata[ino := meta])
+    {
+      i.set_sz(meta.sz);
+      i.set_attrs(meta.attrs);
+      fs.writeInode(ino, i);
+      metadata := metadata[ino := meta];
+      assert ValidBasics();
+      assert ValidMetadata() by { reveal ValidMetadata(); }
+      assert ValidInodes() by { reveal ValidInodes(); }
+      assert ValidPos() by { reveal ValidPos(); }
+      assert ValidIndirect() by { reveal ValidIndirect(); }
+      assert ValidData() by { reveal ValidData(); }
+    }"
+H039,daisy-nfsd,fs/typed_fs.dfy,writeBlock,TimedOut,benchmarks/real_projects/daisy-nfsd/src/fs/typed_fs.dfy,true,"{""calc_count"": 0, ""ensures_count"": 2, ""invariant_count"": 0, ""is_lemma"": false, ""lemma_call"": false, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": false, ""nonlinear_ensures"": false, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","    method writeBlock(txn: Txn, ino: Ino, i: MemInode, off: uint64, bs: Bytes)
+      returns (ok: bool)
+      modifies Repr, i.Repr, bs
+      requires has_jrnl(txn)
+      requires ValidIno(ino, i) ensures ok ==> ValidIno(ino, i)
+      requires bs !in i.Repr
+      requires |bs.data| == 4096
+      requires off % 4096 == 0
+      requires off as nat + 4096 <= |data[ino]|
+      ensures ok ==>
+                data == old(data[ino := C.splice(data[ino], off as nat, bs.data)])
+      ensures types_unchanged()
+    {
+      reveal_valids();
+      reveal ValidFields();
+      ok := fs.alignedWrite(txn, ino, i, bs, off);
+      data := fs.data();
+      reveal ValidInvalid();
+      reveal_valids();
+    }"
+H040,daisy-nfsd,fs/typed_fs.dfy,writeOne_,TimedOut,benchmarks/real_projects/daisy-nfsd/src/fs/typed_fs.dfy,true,"{""calc_count"": 0, ""ensures_count"": 2, ""invariant_count"": 0, ""is_lemma"": false, ""lemma_call"": false, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": false, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 0, ""trigger_count"": 0}","    method writeOne_(txn: Txn, ino: Ino, i: MemInode, off: uint64, bs: Bytes)
+      returns (ok: bool)
+      modifies Repr, bs, i.Repr
+      requires ValidIno(ino, i) ensures ok ==> ValidIno(ino, i)
+      requires bs !in i.Repr
+      requires has_jrnl(txn)
+      requires 0 < |bs.data| <= 4096
+      requires off as nat <= |data[ino]|
+      requires off as nat + |bs.data| <= Inode.MAX_SZ
+      ensures ok ==>
+                && data == old(data[ino := write_data(data[ino], off as nat, bs.data)])
+      ensures types_unchanged()
+    {
+      reveal ValidFields();
+      reveal_valids();
+      ok := fs.write(txn, ino, i, off, bs);
+      if !ok {
+        return;
+      }
+      data := fs.data();
+      assert ValidIno(ino, i) by {
+        reveal_valids();
+        reveal ValidInvalid();
+      }
+    }"
+H041,dafny-libraries,src/NonlinearArithmetic/Power.dfy,LemmaPowIncreases,TimedOut,benchmarks/real_projects/dafny-libraries/src/NonlinearArithmetic/Power.dfy,true,"{""calc_count"": 1, ""ensures_count"": 2, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 1, ""trigger_count"": 1}","  lemma LemmaPowIncreases(b: nat, e1: nat, e2: nat)
+    requires b > 0
+    requires e1 <= e2
+    ensures Pow(b, e1) <= Pow(b, e2)
+  {
+    reveal Pow();
+    LemmaPowAuto();
+    var f := e => 0 <= e ==> Pow(b, e1) <= Pow(b, e1 + e);
+    forall i {:trigger IsLe(0, i)} | IsLe(0, i) && f(i)
+      ensures f(i + 1)
+    {
+      calc {
+        Pow(b, e1 + i);
+      <= { LemmaPowPositive(b, e1 + i);
+           LemmaMulLeftInequality(Pow(b, e1 + i), 1, b); }
+        Pow(b, e1 + i) * b;
+      == { LemmaPow1(b); }
+        Pow(b, e1 + i) * Pow(b, 1);
+      == { LemmaPowAdds(b, e1 + i, 1); }
+        Pow(b, e1 + i + 1);
+      }
+    }
+    LemmaMulInductionAuto(e2 - e1, f);
+    assert Pow(b, e1) <= Pow(b, e1 + (e2 - e1)) by {
+      assert 0 <= e2 - e1;
+    }
+  }"
+H042,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaDivDecreases,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaDivDecreases(x: int, d: int)
+    requires 0 < x
+    requires 1 < d
+    ensures x / d  < x
+  {
+    LemmaDivInductionAuto(d, x, u => 0 < u ==> u / d < u);
+  }"
+H043,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaDivIsStrictlyOrderedByDenominator,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaDivIsStrictlyOrderedByDenominator(x: int, d: int)
+    requires 0 < x
+    requires 1 < d
+    ensures x / d  < x
+    decreases x
+  {
+    LemmaDivInductionAuto(d, x, u => 0 < u ==> u / d < u);
+  }"
+H044,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaFundamentalDivModConverse,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 2, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma {:timeLimitMultiplier 5} LemmaFundamentalDivModConverse(x: int, d: int, q: int, r: int)
+    requires d != 0
+    requires 0 <= r < d
+    requires x == q * d + r
+    ensures q == x / d
+    ensures r == x % d
+  {
+    LemmaDivAuto(d);
+    LemmaMulInductionAuto(q, u => u == (u * d + r) / d);
+    LemmaMulInductionAuto(q, u => r == (u * d + r) % d);
+  }"
+H045,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaModEquivalence,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaModEquivalence(x: int, y: int, m: int)
+    requires 0 < m
+    ensures x % m == y % m <==> (x - y) % m == 0
+  {
+    LemmaModAuto(m);
+  }"
+H046,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaModSubtraction,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaModSubtraction(x: nat, s: nat, d: nat)
+    requires 0 < d
+    requires 0 <= s <= x % d
+    ensures x % d - s % d == (x - s) % d
+  {
+    LemmaModAuto(d);
+  }"
+H047,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaMultiplyDivideLe,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaMultiplyDivideLe(a: int, b: int, c: int)
+    requires 0 < b
+    requires a <= b * c
+    ensures  a / b <= c
+  {
+    LemmaModMultiplesBasic(c, b);
+    LemmaDivInductionAuto(b, b * c - a, i => 0 <= i && (i + a) % b == 0 ==> a / b <= (i + a) / b);
+    LemmaDivMultiplesVanish(c, b);
+  }"
+H048,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaRemainderUpper,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaRemainderUpper(x: int, d: int)
+    requires 0 <= x
+    requires 0 < d
+    ensures x - d < x / d * d
+  {
+    LemmaMulAuto();
+    LemmaDivInductionAuto(d, x, u => 0 <= u ==> u - d < u / d * d);
+  }"
+H049,dafny-libraries,src/dafny/NonlinearArithmetic/Internals/DivInternals.dfy,LemmaDivAuto,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Internals/DivInternals.dfy,true,"{""calc_count"": 0, ""ensures_count"": 13, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 6, ""trigger_count"": 2}","  lemma LemmaDivAuto(n: int)
+    requires n > 0
+    ensures  DivAuto(n)
+  {
+    LemmaModAuto(n);
+    LemmaDivBasics(n);
+    assert (0 + n) / n == 1;
+    assert (0 - n) / n == -1;
+    forall x:int, y:int {:trigger (x + y) / n}
+      ensures  var z := (x % n) + (y % n);
+               (|| (0 <= z < n && (x + y) / n == x / n + y / n)
+                || (n <= z < 2 * n && (x + y) / n == x / n + y / n + 1))
+    {
+      var f := (xx:int, yy:int) =>
+          (var z := (xx % n) + (yy % n);
+           (   (0 <= z < n && (xx + yy) / n == xx / n + yy / n)
+               || (n <= z < 2 * n && (xx + yy) / n == xx / n + yy / n + 1)));
+      forall i, j
+        ensures j >= 0 && f(i, j) ==> f(i, j + n)
+        ensures i < n  && f(i, j) ==> f(i - n, j)
+        ensures j < n  && f(i, j) ==> f(i, j - n)
+        ensures i >= 0 && f(i, j) ==> f(i + n, j)
+      {
+        assert ((i + n) + j) / n == ((i + j) + n) / n;
+        assert (i + (j + n)) / n == ((i + j) + n) / n;
+        assert ((i - n) + j) / n == ((i + j) - n) / n;
+        assert (i + (j - n)) / n == ((i + j) - n) / n;
+      }
+      forall i, j
+        ensures 0 <= i < n && 0 <= j < n ==> f(i, j)
+      {
+        assert ((i + n) + j) / n == ((i + j) + n) / n;
+        assert (i + (j + n)) / n == ((i + j) + n) / n;
+        assert ((i - n) + j) / n == ((i + j) - n) / n;
+        assert (i + (j - n)) / n == ((i + j) - n) / n;
+      }
+      LemmaModInductionForall2(n, f);
+      assert f(x, y);
+    }
+    forall x:int, y:int {:trigger (x - y) / n}
+      ensures  var z := (x % n) - (y % n);
+               (|| (0 <= z < n && (x - y) / n == x / n - y / n)
+                || (-n <= z < 0 && (x - y) / n == x / n - y / n - 1))
+    {
+      var f := (xx:int, yy:int) =>
+          (var z := (xx % n) - (yy % n);
+           (   (0 <= z < n && (xx - yy) / n == xx / n - yy / n)
+               || (-n <= z < 0 && (xx - yy) / n == xx / n - yy / n - 1)));
+      forall i, j
+        ensures j >= 0 && f(i, j) ==> f(i, j + n)
+        ensures i < n  && f(i, j) ==> f(i - n, j)
+        ensures j < n  && f(i, j) ==> f(i, j - n)
+        ensures i >= 0 && f(i, j) ==> f(i + n, j)
+      {
+        assert ((i + n) - j) / n == ((i - j) + n) / n;
+        assert (i - (j - n)) / n == ((i - j) + n) / n;
+        assert ((i - n) - j) / n == ((i - j) - n) / n;
+        assert (i - (j + n)) / n == ((i - j) - n) / n;
+      }
+      forall i, j
+        ensures 0 <= i < n && 0 <= j < n ==> f(i, j)
+      {
+        assert ((i + n) - j) / n == ((i - j) + n) / n;
+        assert (i - (j - n)) / n == ((i - j) + n) / n;
+        assert ((i - n) - j) / n == ((i - j) - n) / n;
+        assert (i - (j + n)) / n == ((i - j) - n) / n;
+      }
+      LemmaModInductionForall2(n, f);
+      assert f(x, y);
+    }
+  }"
+H050,dafny-libraries,src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy,LemmaDivAddDenominator,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaDivAddDenominator(n: int, x: int)
+    requires n > 0
+    ensures (x + n) / n == x / n + 1
+  {
+    LemmaFundamentalDivMod(x, n);
+    LemmaFundamentalDivMod(x + n, n);
+    var zp := (x + n) / n - x / n - 1;
+    assert 0 == n * zp + ((x + n) % n) - (x % n) by { LemmaMulAuto(); }
+    if (zp > 0) { LemmaMulInequality(1, zp, n); }
+    if (zp < 0) { LemmaMulInequality(zp, -1, n); }
+  }"
+H051,dafny-libraries,src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy,LemmaModInductionAuto,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy,true,"{""calc_count"": 0, ""ensures_count"": 2, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 6, ""trigger_count"": 5}","  lemma LemmaModInductionAuto(n: int, x: int, f: int -> bool)
+    requires n > 0
+    requires ModAuto(n) ==> && (forall i {:trigger IsLe(0, i)} :: IsLe(0, i) && i < n ==> f(i))
+                            && (forall i {:trigger IsLe(0, i)} :: IsLe(0, i) && f(i) ==> f(i + n))
+                            && (forall i {:trigger IsLe(i + 1, n)} :: IsLe(i + 1, n) && f(i) ==> f(i - n))
+    ensures  ModAuto(n)
+    ensures  f(x)
+  {
+    LemmaModAuto(n);
+    assert forall i :: IsLe(0, i) && i < n ==> f(i);
+    assert forall i {:trigger f(i), f(i + n)} :: IsLe(0, i) && f(i) ==> f(i + n);
+    assert forall i {:trigger f(i), f(i - n)} :: IsLe(i + 1, n) && f(i) ==> f(i - n);
+    LemmaModInductionForall(n, f);
+    assert f(x);
+  }"
+H052,dafny-libraries,src/dafny/NonlinearArithmetic/Multiply.dfy,LemmaMulEqualityConverse,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Multiply.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": false, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaMulEqualityConverse(m: int, x: int, y: int)
+    requires m != 0
+    requires m * x == m * y
+    ensures x == y
+  {
+    LemmaMulInductionAuto(m, u => x > y && 0 < u ==> x * u > y * u);
+    LemmaMulInductionAuto(m, u => x > y && 0 > u ==> x * u < y * u);
+    LemmaMulInductionAuto(m, u => x < y && 0 < u ==> x * u < y * u);
+    LemmaMulInductionAuto(m, u => x < y && 0 > u ==> x * u > y * u);
+  }"
+H053,dafny-libraries,src/dafny/NonlinearArithmetic/Multiply.dfy,LemmaMulIsMulPos,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Multiply.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaMulIsMulPos(x: int, y: int)
+    requires x >= 0
+    ensures x * y == MulPos(x, y)
+  {
+    reveal MulPos();
+    LemmaMulInductionAuto(x, u => u >= 0 ==> u * y == MulPos(u, y));
+  }"
+H054,dafny-libraries,src/dafny/NonlinearArithmetic/Multiply.dfy,LemmaMulProperties,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Multiply.dfy,true,"{""calc_count"": 0, ""ensures_count"": 15, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 15, ""trigger_count"": 17}","  lemma LemmaMulProperties()
+    ensures forall x: int, y: int {:trigger x * y} :: x * y == y * x
+    ensures forall x: int {:trigger x * 1}{:trigger 1 * x} :: x * 1 == 1 * x == x
+    ensures forall x: int, y: int, z: int {:trigger x * z, y * z} :: x < y && z > 0 ==> x * z < y * z
+    ensures forall x: int, y: int, z: int {:trigger x * z, y * z} :: x <= y && z >= 0 ==> x * z <= y * z
+    ensures forall x: int, y: int, z: int {:trigger x * (y + z)} :: x * (y + z) == x * y + x * z
+    ensures forall x: int, y: int, z: int {:trigger x * (y - z)} :: x * (y - z) == x * y - x * z
+    ensures forall x: int, y: int, z: int {:trigger (y + z) * x} :: (y + z) * x == y * x + z * x
+    ensures forall x: int, y: int, z: int {:trigger (y - z) * x} :: (y - z) * x == y * x - z * x
+    ensures forall x: int, y: int, z: int {:trigger x * (y * z)}{:trigger (x * y) * z} :: x * (y * z) == (x * y) * z
+    ensures forall x: int, y: int {:trigger x * y} :: x * y != 0 <==> x != 0 && y != 0
+    ensures forall x: int, y: int {:trigger x * y} :: 0 <= x && 0 <= y ==> 0 <= x * y
+    ensures forall x: int, y: int {:trigger x * y} :: 0 < x && 0 < y && 0 <= x * y ==> x <= x * y && y <= x * y
+    ensures forall x: int, y: int {:trigger x * y} :: (1 < x && 0 < y) ==> (y < x * y)
+    ensures forall x: int, y: int {:trigger x * y} :: (0 < x && 0 < y) ==> (y <= x * y)
+    ensures forall x: int, y: int {:trigger x * y} :: (0 < x && 0 < y) ==> (0 < x * y)
+  {
+    LemmaMulStrictInequalityAuto();
+    LemmaMulInequalityAuto();
+    LemmaMulIsDistributiveAuto();
+    LemmaMulIsAssociativeAuto();
+    LemmaMulOrderingAuto();
+    LemmaMulNonzeroAuto();
+    LemmaMulNonnegativeAuto();
+    LemmaMulStrictlyIncreasesAuto();
+    LemmaMulIncreasesAuto();
+  }"
+H055,dafny-libraries,src/dafny/NonlinearArithmetic/Power.dfy,LemmaPowAuto,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Power.dfy,true,"{""calc_count"": 0, ""ensures_count"": 9, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 9, ""trigger_count"": 9}","  lemma LemmaPowAuto()
+    ensures forall x: int {:trigger Pow(x, 0)} :: Pow(x, 0) == 1
+    ensures forall x: int {:trigger Pow(x, 1)} :: Pow(x, 1) == x
+    ensures forall x: int, y: int {:trigger Pow(x, y)} :: y == 0 ==> Pow(x, y) == 1
+    ensures forall x: int, y: int {:trigger Pow(x, y)} :: y == 1 ==> Pow(x, y) == x
+    ensures forall x: int, y: int {:trigger x * y} :: 0 < x && 0 < y ==> x <= x * y
+    ensures forall x: int, y: int {:trigger x * y} :: 0 < x && 1 < y ==> x < x * y
+    ensures forall x: int, y: nat, z: nat {:trigger Pow(x, y + z)} :: Pow(x, y + z) == Pow(x, y) * Pow(x, z)
+    ensures forall x: int, y: nat, z: nat {:trigger Pow(x, y - z)} :: y >= z ==> Pow(x, y - z) * Pow(x, z) == Pow(x, y)
+    ensures forall x: int, y: int, z: nat {:trigger Pow(x * y, z)} :: Pow(x * y, z) == Pow(x, z) * Pow(y, z)
+  {
+    reveal Pow();
+
+    LemmaPow0Auto();
+    LemmaPow1Auto();
+
+    LemmaPowDistributesAuto();
+    LemmaPowAddsAuto();
+    LemmaPowSubAddCancelAuto();
+
+    LemmaMulAuto();
+    LemmaMulIncreasesAuto();
+    LemmaMulStrictlyIncreasesAuto();
+  }"
+H056,daisy-nfsd,fs/byte_fs.dfy,write,TimedOut,benchmarks/real_projects/daisy-nfsd/src/fs/byte_fs.dfy,true,"{""calc_count"": 1, ""ensures_count"": 2, ""invariant_count"": 0, ""is_lemma"": false, ""lemma_call"": false, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": false, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 0, ""trigger_count"": 0}","    method {:timeLimitMultiplier 2} write(txn: Txn, ino: Ino, i: MemInode, off: uint64, bs: Bytes)
+      returns (ok: bool)
+      modifies Repr, bs, i.Repr
+      requires fs.has_jrnl(txn)
+      requires fs.ValidIno(ino, i) ensures fs.ValidIno(ino, i)
+      requires bs !in i.Repr
+      requires 0 < |bs.data| <= 4096
+      requires off as nat <= |data()[ino]|
+      requires off as nat + |bs.data| <= Inode.MAX_SZ
+      ensures types_unchanged()
+      ensures ok ==>
+                && data() == old(
+                               var d0 := data()[ino];
+                               var d := write_data(d0, off as nat, bs.data);
+                               data()[ino := d])
+    {
+      ghost var d0 := data()[ino];
+      fs.inode_metadata(ino, i);
+      assert |d0| == i.sz as nat;
+      if off + bs.Len() <= i.sz {
+        // all in place
+        ok := this.overwrite(txn, ino, i, off, bs);
+        return;
+      }
+      if off == i.sz {
+        write_data_append(d0, off as nat, bs.data);
+        ok := this.appendIno(txn, ino, i, bs);
+        return;
+      }
+      write_data_past_end(d0, off as nat, bs.data);
+      // need to write some
+      var bs' := bs.Split(i.sz - off);
+      ghost var bs1 := bs.data;
+      ghost var bs2 := bs'.data;
+      assert bs1 + bs2 == old(bs.data);
+      ok := this.overwrite(txn, ino, i, off, bs);
+      if !ok {
+        return;
+      }
+      assert data()[ino] == d0[..off as nat] + bs1;
+      ok := this.appendIno(txn, ino, i, bs');
+      if !ok {
+        return;
+      }
+      calc {
+        data()[ino];
+        d0[..off as nat] + bs1 + bs2;
+        d0[..off as nat] + (bs1 + bs2);
+      }
+    }"
+H057,daisy-nfsd,fs/byte_fs.dfy,zeroFromRaw,TimedOut,benchmarks/real_projects/daisy-nfsd/src/fs/byte_fs.dfy,true,"{""calc_count"": 0, ""ensures_count"": 5, ""invariant_count"": 0, ""is_lemma"": false, ""lemma_call"": false, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": false, ""nonlinear_ensures"": false, ""nonlinear_source"": true, ""quantifier_count"": 3, ""trigger_count"": 0}","    method zeroFromRaw(txn: Txn, ghost ino: Ino, i: MemInode,
+                       off: uint64, sz_hint: uint64)
+      returns (done: bool)
+      modifies Repr, i.Repr
+      requires fs.has_jrnl(txn)
+      requires fs.ValidIno(ino, i) ensures fs.ValidIno(ino, i)
+      requires off % 4096 == 0 && off as nat < Inode.MAX_SZ
+      ensures var ino0 := ino;
+              forall ino:Ino | ino != ino0 ::
+                data()[ino] == old(data()[ino])
+      ensures var off0 := off;
+              forall off:uint64 | off < off0 ::
+                raw_data(ino)[off] == old(raw_data(ino)[off])
+      ensures fs.metadata == old(fs.metadata)
+      ensures types_unchanged()
+    {
+      var sz_hint := sz_hint;
+      if sz_hint > Inode.MAX_SZ_u64 {
+        sz_hint := Inode.MAX_SZ_u64;
+      }
+      var sz_blocks: uint64 := Round.div_roundup64(sz_hint, 4096);
+      if sz_blocks <= off / 4096 {
+        done := true;
+        return;
+      }
+      var len: uint64 := sz_blocks - off / 4096;
+      done := block_zero_free(fs, txn, ino, i, off / 4096, len);
+      reveal raw_inode_data();
+      inode_types_metadata_unchanged();
+      ghost var off0 := off;
+      forall off:uint64 | off < off0
+        ensures raw_data(ino)[off] == old(raw_data(ino)[off])
+      {
+        ghost var blks := old(block_data(fs.data)[ino].blks);
+        ghost var blks' := block_data(fs.data)[ino].blks;
+        C.concat_homogeneous_spec_alt(blks, 4096);
+        C.concat_homogeneous_spec_alt(blks', 4096);
+        // assert old(raw_data(ino)[off]) == blks[off / 4096][off % 4096];
+        // assert raw_data(ino)[off] == blks'[off / 4096][off % 4096];
+      }
+    }"
+H058,daisy-nfsd,fs/typed_fs.dfy,Init,TimedOut,benchmarks/real_projects/daisy-nfsd/src/fs/typed_fs.dfy,true,"{""calc_count"": 0, ""ensures_count"": 3, ""invariant_count"": 0, ""is_lemma"": false, ""lemma_call"": false, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": false, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 0, ""trigger_count"": 1}","    constructor Init(d: Disk)
+      ensures Valid()
+      ensures fresh(Repr)
+      ensures data == map ino:Ino {:trigger false}"
+H059,dafny-libraries,src/NonlinearArithmetic/Power.dfy,LemmaPowStrictlyIncreases,TimedOut,benchmarks/real_projects/dafny-libraries/src/NonlinearArithmetic/Power.dfy,true,"{""calc_count"": 2, ""ensures_count"": 2, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 1, ""trigger_count"": 1}","  lemma LemmaPowStrictlyIncreases(b: nat, e1: nat, e2: nat)
+    requires 1 < b
+    requires e1 < e2
+    ensures Pow(b, e1) < Pow(b, e2)
+  {
+    reveal Pow();
+    LemmaPowAuto();
+    var f := e => 0 < e ==> Pow(b, e1) < Pow(b, e1 + e);
+    forall i {:trigger IsLe(0, i)} | IsLe(0, i) && f(i)
+      ensures f(i + 1)
+    {
+      assert 0 < i ==> Pow(b, e1) < Pow(b, e1 + i);
+      calc {
+         Pow(b, e1 + i);
+      <= { LemmaPowPositive(b, e1 + i);
+           LemmaMulLeftInequality(Pow(b, e1 + i), 1, b); }
+         Pow(b, e1 + i) * b;
+      == { LemmaPow1(b); }
+         Pow(b, e1 + i) * Pow(b, 1);
+      == { LemmaPowAdds(b, e1 + i, 1); }
+         Pow(b, e1 + i + 1);
+      == calc {
+           e1 + i + 1;
+           e1 + (i + 1);
+         }
+         Pow(b, e1 + (i + 1));
+      }
+      assert f(i+1);
+    }
+    LemmaMulInductionAuto(e2 - e1, f);
+    assert Pow(b, e1) < Pow(b, e1 + (e2 - e1)) == Pow(b, e2) by {
+      assert 0 < e2 - e1;
+    }
+  }"
+H060,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaDivDenominator,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 3, ""ensures_count"": 2, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaDivDenominator(x: int,c: nat,d: nat)
+    requires 0 <= x
+    requires 0 < c
+    requires 0 < d
+    ensures c * d != 0
+    ensures (x / c) / d == x / (c * d)
+  {
+    LemmaMulStrictlyPositiveAuto();
+    var R := x % (c * d);
+    LemmaModPropertiesAuto();
+
+    LemmaDivPosIsPos(R, c);
+    if (R / c >= d) {
+      LemmaFundamentalDivMod(R, c);
+      LemmaMulInequality(d, R / c, c);
+      LemmaMulIsCommutativeAuto();
+      assert false;
+    }
+    assert R / c < d;
+
+    LemmaMulBasicsAuto();
+    LemmaFundamentalDivModConverse(R / c, d, 0, R / c);
+    assert (R / c) % d == R / c;
+
+    LemmaFundamentalDivMod(R, c);
+    assert c * (R / c) + R % c == R;
+
+    assert c * ((R / c) % d) + R % c == R;
+
+    var k := x / (c * d);
+    LemmaFundamentalDivMod(x, c * d);
+    assert x == (c * d) * (x / (c * d)) + x % (c * d);
+    assert R == x - (c * d) * (x / (c * d));
+    assert R == x - (c * d) * k;
+
+    calc {
+      c * ((x / c) % d) + x % c;
+      { LemmaModMultiplesVanish(-k, x / c, d); LemmaMulIsCommutativeAuto(); }
+      c * ((x / c + (-k) * d) % d) + x % c;
+      { LemmaHoistOverDenominator(x, (-k)*d, c); }
+      c * (((x + (((-k) * d) * c)) / c) % d) + x % c;
+      { LemmaMulIsAssociative(-k, d, c); }
+      c * (((x + ((-k) * (d * c))) / c) % d) + x % c;
+      { LemmaMulUnaryNegation(k, d * c); }
+      c * (((x + (-(k * (d * c)))) / c) % d) + x % c;
+      { LemmaMulIsAssociative(k, d, c); }
+      c * (((x + (-(k * d * c))) / c) % d) + x % c;
+      c * (((x - k * d * c) / c) % d) + x % c;
+      {
+        LemmaMulIsAssociativeAuto();
+        LemmaMulIsCommutativeAuto();
+      }
+      c * ((R / c) % d) + x % c;
+      c * (R / c) + x % c;
+      { LemmaFundamentalDivMod(R, c);
+        assert R == c * (R / c) + R % c;
+        LemmaModMod(x, c, d);
+        assert R % c == x % c;
+      }
+      R;
+      { LemmaModIsModRecursiveAuto(); }
+      R % (c * d);
+      (x - (c * d) * k) % (c * d);
+      { LemmaMulUnaryNegation(c * d, k); }
+      (x + (c * d) * (-k)) % (c * d);
+      { LemmaModMultiplesVanish(-k, x, c * d); }
+      x % (c * d);
+    }
+    calc ==> {
+      c * (x / c) + x % c - R == c * (x / c) - c * ((x / c) % d);
+      { LemmaFundamentalDivMod(x, c); }
+      x - R == c * (x / c) - c * ((x / c) % d);
+    }
+    calc ==> {
+      true;
+      { LemmaFundamentalDivMod(x / c, d); }
+      d * ((x / c) / d) == x / c - ((x / c) % d);
+      c * (d * ((x / c) / d)) == c * (x / c - ((x / c) % d));
+      { LemmaMulIsAssociativeAuto(); }
+      (c * d) * ((x / c) / d) == c * (x / c - ((x / c) % d));
+      { LemmaMulIsDistributiveAuto(); }
+      (c * d) * ((x / c) / d) == c * (x / c) - c * ((x / c) % d);
+      (c * d) * ((x / c) / d) == x - R;
+      { LemmaFundamentalDivMod(x, c * d); }
+      (c * d) * ((x / c) / d) == (c * d) * (x / (c * d)) + x % (c * d) - R;
+      (c * d) * ((x / c) / d) == (c * d) * (x / (c * d));
+      { LemmaMulEqualityConverse(c * d, (x / c) / d, x / (c * d)); }
+      (x / c) / d == x / (c * d);
+    }
+  }"
+H061,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaDivMultiplesVanishFancy,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaDivMultiplesVanishFancy(x: int, b: int, d: int)
+    requires 0 < d
+    requires 0 <= b < d
+    ensures (d * x + b) / d == x
+  {
+    LemmaDivAuto(d);
+    var f := u => (d * u + b) / d == u;
+    LemmaMulInductionAuto(x, f);
+    assert f(x);
+  }"
+H062,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaHoistOverDenominator,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaHoistOverDenominator(x: int, j: int, d: nat)
+    requires 0 < d
+    ensures x / d + j == (x + j * d) / d
+  {
+    LemmaDivAuto(d);
+    LemmaMulInductionAuto(j, u => x / d  + u == (x + u * d) / d);
+  }"
+H063,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaModMultiplesBasic,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaModMultiplesBasic(x: int, m: int)
+    requires m > 0
+    ensures (x * m) % m == 0
+  {
+    LemmaModAuto(m);
+    LemmaMulInductionAuto(x, u => (u * m) % m == 0);
+  }"
+H064,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaMulHoistInequality,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 1, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaMulHoistInequality(x: int, y: int, z: int)
+    requires 0 <= x
+    requires 0 < z
+    ensures x * (y / z) <= (x * y) / z
+  {
+    calc {
+      (x * y) / z;
+        { LemmaFundamentalDivMod(y, z); }
+      (x * (z * (y / z) + y % z)) / z;
+        { LemmaMulIsDistributiveAuto(); }
+      (x * (z * (y / z)) + x * (y % z)) / z;
+    >=  {
+          LemmaModPropertiesAuto();
+          LemmaMulNonnegative(x, y % z);
+          LemmaDivIsOrdered(x * (z * (y / z)), x * (z * (y / z)) + x * (y % z), z); }
+      (x * (z * (y / z))) / z;
+        { LemmaMulIsAssociativeAuto();
+          LemmaMulIsCommutativeAuto(); }
+      (z * (x * (y / z))) / z;
+        { LemmaDivMultiplesVanish(x * (y / z), z); }
+      x * (y / z);
+    }
+  }"
+H065,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaMultiplyDivideLt,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaMultiplyDivideLt(a: int, b: int, c: int)
+    requires 0 < b
+    requires a < b * c
+    ensures  a / b < c
+  {
+    LemmaModMultiplesBasic(c, b);
+    LemmaDivInductionAuto(b, b * c - a, i => 0 < i && (i + a) % b == 0 ==> a / b < (i + a) / b);
+    LemmaDivMultiplesVanish(c, b);
+  }"
+H066,dafny-libraries,src/dafny/NonlinearArithmetic/DivMod.dfy,LemmaRoundDown,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/DivMod.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaRoundDown(a: int, r: int, d: int)
+    requires 0 < d
+    requires a % d == 0
+    requires 0 <= r < d
+    ensures a == d * ((a + r) / d)
+  {
+    LemmaMulAuto();
+    LemmaDivInductionAuto(d, a, u => u % d == 0 ==> u == d * ((u + r) / d));
+  }"
+H067,dafny-libraries,src/dafny/NonlinearArithmetic/Internals/DivInternals.dfy,LemmaDivBasics,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Internals/DivInternals.dfy,true,"{""calc_count"": 0, ""ensures_count"": 5, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 4, ""trigger_count"": 3}","  lemma LemmaDivBasics(n: int)
+    requires n > 0
+    ensures  n / n == -((-n) / n) == 1
+    ensures  forall x:int {:trigger x / n} :: 0 <= x < n <==> x / n == 0
+    ensures  forall x:int {:trigger (x + n) / n} :: (x + n) / n == x / n + 1
+    ensures  forall x:int {:trigger (x - n) / n} :: (x - n) / n == x / n - 1
+  {
+    LemmaModAuto(n);
+    LemmaModBasics(n);
+    LemmaSmallDiv();
+    LemmaDivBySelf(n);
+    forall x: int | x / n == 0
+      ensures 0 <= x < n
+    {
+      LemmaFundamentalDivMod(x, n);
+    }
+  }"
+H068,dafny-libraries,src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy,LemmaDivSubDenominator,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaDivSubDenominator(n: int, x: int)
+    requires n > 0
+    ensures (x - n) / n == x / n - 1
+  {
+    LemmaFundamentalDivMod(x, n);
+    LemmaFundamentalDivMod(x - n, n);
+    var zm := (x - n) / n - x / n + 1;
+    assert 0 == n * zm + ((x - n) % n) - (x % n) by { LemmaMulAuto(); }
+    if (zm > 0) { LemmaMulInequality(1, zm, n); }
+    if (zm < 0) { LemmaMulInequality(zm, -1, n); }
+  }"
+H069,dafny-libraries,src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy,LemmaModInductionAutoForall,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Internals/ModInternals.dfy,true,"{""calc_count"": 0, ""ensures_count"": 2, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 7, ""trigger_count"": 6}","  lemma LemmaModInductionAutoForall(n: int, f: int -> bool)
+    requires n > 0
+    requires ModAuto(n) ==> && (forall i {:trigger IsLe(0, i)} :: IsLe(0, i) && i < n ==> f(i))
+                            && (forall i {:trigger IsLe(0, i)} :: IsLe(0, i) && f(i) ==> f(i + n))
+                            && (forall i {:trigger IsLe(i + 1, n)} :: IsLe(i + 1, n) && f(i) ==> f(i - n))
+    ensures  ModAuto(n)
+    ensures  forall i {:trigger f(i)} :: f(i)
+  {
+    LemmaModAuto(n);
+    assert forall i :: IsLe(0, i) && i < n ==> f(i);
+    assert forall i {:trigger f(i), f(i + n)} :: IsLe(0, i) && f(i) ==> f(i + n);
+    assert forall i {:trigger f(i), f(i - n)} :: IsLe(i + 1, n) && f(i) ==> f(i - n);
+    LemmaModInductionForall(n, f);
+  }"
+H070,dafny-libraries,src/dafny/NonlinearArithmetic/Multiply.dfy,LemmaMulIncreases,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Multiply.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaMulIncreases(x: int, y: int)
+    requires 0 < x
+    requires 0 < y
+    ensures y <= x * y
+  {
+    LemmaMulInductionAuto(x, u => 0 < u ==> y <= u * y);
+  }"
+H071,dafny-libraries,src/dafny/NonlinearArithmetic/Multiply.dfy,LemmaMulIsMulRecursive,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Multiply.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": true, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaMulIsMulRecursive(x: int, y: int)
+    ensures x * y == MulRecursive(x, y)
+  {
+    if (x >= 0) { LemmaMulIsMulPos(x, y); }
+    if (x <= 0) { LemmaMulIsMulPos(-x, y); }
+    LemmaMulAuto();
+  }"
+H072,dafny-libraries,src/dafny/NonlinearArithmetic/Multiply.dfy,LemmaMulStrictInequalityConverse,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Multiply.dfy,true,"{""calc_count"": 0, ""ensures_count"": 1, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": false, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","  lemma LemmaMulStrictInequalityConverse(x: int, y: int, z: int)
+    requires x * z < y * z
+    requires z >= 0
+    ensures  x < y
+  {
+    LemmaMulInductionAuto(z, u => x * u < y * u && u >= 0 ==> x < y);
+  }"
+H073,dafny-libraries,src/dafny/NonlinearArithmetic/Power.dfy,LemmaPowIncreases,TimedOut,benchmarks/real_projects/dafny-libraries/src/dafny/NonlinearArithmetic/Power.dfy,true,"{""calc_count"": 1, ""ensures_count"": 2, ""invariant_count"": 0, ""is_lemma"": true, ""lemma_call"": true, ""loop_count"": 0, ""nia_method_name"": true, ""nia_path"": true, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 1, ""trigger_count"": 1}","  lemma LemmaPowIncreases(b: nat, e1: nat, e2: nat)
+    requires b > 0
+    requires e1 <= e2
+    ensures Pow(b, e1) <= Pow(b, e2)
+  {
+    reveal Pow();
+    LemmaPowAuto();
+    var f := e => 0 <= e ==> Pow(b, e1) <= Pow(b, e1 + e);
+    forall i {:trigger IsLe(0, i)} | IsLe(0, i) && f(i)
+      ensures f(i + 1)
+    {
+      calc {
+        Pow(b, e1 + i);
+      <= { LemmaPowPositive(b, e1 + i);
+           LemmaMulLeftInequality(Pow(b, e1 + i), 1, b); }
+        Pow(b, e1 + i) * b;
+      == { LemmaPow1(b); }
+        Pow(b, e1 + i) * Pow(b, 1);
+      == { LemmaPowAdds(b, e1 + i, 1); }
+        Pow(b, e1 + i + 1);
+      }
+    }
+    LemmaMulInductionAuto(e2 - e1, f);
+    assert Pow(b, e1) <= Pow(b, e1 + (e2 - e1)) by {
+      assert 0 <= e2 - e1;
+    }
+  }"
+H074,daisy-nfsd,fs/byte_fs.dfy,readWithInode,TimedOut,benchmarks/real_projects/daisy-nfsd/src/fs/byte_fs.dfy,true,"{""calc_count"": 1, ""ensures_count"": 4, ""invariant_count"": 0, ""is_lemma"": false, ""lemma_call"": false, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": false, ""nonlinear_ensures"": false, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","    method readWithInode(txn: Txn, ino: Ino, i: MemInode, off: uint64, len: uint64)
+      returns (bs: Bytes, ok: bool)
+      modifies fs.fs
+      requires fs.has_jrnl(txn)
+      requires fs.ValidIno(ino, i)
+      ensures fs.ValidIno(ino, i)
+      requires len <= 32*4096
+      ensures fresh(bs)
+      ensures fs.fs.cur_inode == old(fs.fs.cur_inode)
+      ensures ok ==>
+                && off as nat + len as nat <= |data()[ino]|
+                && bs.data == this.data()[ino][off..off+len]
+    {
+      fs.inode_metadata(ino, i);
+
+      if sum_overflows(off, len) || off+len > i.sz {
+        ok := false;
+        bs := NewBytes(0);
+        return;
+      }
+      assert off as nat + len as nat <= |data()[ino]|;
+
+      ok := true;
+      if len == 0 {
+        bs := NewBytes(0);
+        calc {
+          this.data()[ino][off..off+len];
+          { assert off+len == off; }
+          this.data()[ino][off..off];
+          [];
+          bs.data;
+        }
+        return;
+      }
+      assert 0 < len <= 32*4096;
+      bs := readInternalLarge(txn, ino, i, off, len);
+      assert data() == old(data());
+    }"
+H075,daisy-nfsd,fs/byte_fs.dfy,shrinkTo,TimedOut,benchmarks/real_projects/daisy-nfsd/src/fs/byte_fs.dfy,true,"{""calc_count"": 0, ""ensures_count"": 3, ""invariant_count"": 0, ""is_lemma"": false, ""lemma_call"": false, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": false, ""nonlinear_ensures"": false, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","    method {:timeLimitMultiplier 2} shrinkTo(txn: Txn, ghost ino: Ino, i: MemInode, sz': uint64)
+      modifies Repr, i.Repr
+      requires fs.has_jrnl(txn)
+      requires fs.ValidIno(ino, i) ensures fs.ValidIno(ino, i)
+      requires sz' <= i.sz
+      ensures sz' as nat <= old(|data()[ino]|)
+      ensures data() == old(data()[ino := data()[ino][..sz' as nat]])
+      ensures types_unchanged()
+    {
+      fs.inode_metadata(ino, i);
+      var old_sz := i.sz;
+      fs.writeInodeMeta(ino, i, i.meta().(sz := sz'));
+      assert data()[ino] == old(data()[ino][..sz' as nat]);
+      assert types_unchanged() by {
+        reveal inode_types();
+      }
+
+      // zero a limited amount of free space right away, within the same
+      // transaction
+      var size_to_zero := old_sz;
+      if size_to_zero - sz' > 4096*(8 + 3*512) {
+        size_to_zero := sz' + 4096*(8 + 3*512);
+      }
+      var _ := zeroFreeSpace(txn, ino, i, size_to_zero);
+    }"
+H076,daisy-nfsd,fs/typed_fs.dfy,read,TimedOut,benchmarks/real_projects/daisy-nfsd/src/fs/typed_fs.dfy,true,"{""calc_count"": 0, ""ensures_count"": 3, ""invariant_count"": 0, ""is_lemma"": false, ""lemma_call"": false, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": false, ""nonlinear_ensures"": false, ""nonlinear_source"": true, ""quantifier_count"": 0, ""trigger_count"": 0}","    method read(txn: Txn, ino: Ino, i: MemInode, off: uint64, len: uint64)
+      returns (bs: Bytes, ok: bool, eof: bool)
+      modifies fs.fs.fs
+      requires has_jrnl(txn)
+      requires ValidIno(ino, i) ensures ValidIno(ino, i)
+      ensures fs.fs.fs.cur_inode == old(fs.fs.fs.cur_inode)
+      requires i.Valid() && inode_unchanged(ino, i.val())
+      requires len <= 32*4096
+      ensures fresh(bs)
+      ensures ok ==> Nfs.is_read_data(data[ino], off as nat, len as nat, bs.data, eof)
+    {
+      bs := NewBytes(0);
+      ok := false;
+      eof := false;
+      if sum_overflows(off, len) {
+        return;
+      }
+      inode_metadata(ino, i);
+      if off > i.sz {
+        ok := true;
+        eof := true;
+        return;
+      }
+      var readLen: uint64 := len;
+      if off + len >= i.sz {
+        readLen := i.sz - off;
+        eof := true;
+      } else {
+        eof := false;
+      }
+      reveal_valids();
+      bs, ok := fs.readWithInode(txn, ino, i, off, readLen);
+      reveal_valids();
+      reveal ValidFields();
+    }"
+H077,daisy-nfsd,fs/typed_fs.dfy,startInode,TimedOut,benchmarks/real_projects/daisy-nfsd/src/fs/typed_fs.dfy,true,"{""calc_count"": 0, ""ensures_count"": 7, ""invariant_count"": 0, ""is_lemma"": false, ""lemma_call"": false, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": false, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 0, ""trigger_count"": 0}","    method startInode(txn: Txn, ino: Ino) returns (ok: bool, i': MemInode)
+      modifies fs.fs.fs
+      requires Valid()
+      ensures ok ==> ValidIno(ino, i')
+      ensures !ok ==> Valid()
+      requires has_jrnl(txn)
+      ensures ok ==> i'.Valid()
+      ensures ok ==> inode_unchanged(ino, i'.val())
+      ensures fresh(i'.Repr)
+      ensures ok ==> i'.attrs == types[ino]
+      ensures !ok ==> old(types[ino].ty.InvalidType?)
+    {
+      reveal_valids();
+      i' := fs.startInode(txn, ino);
+      fs.inode_metadata(ino, i');
+      if i'.ty().InvalidType? {
+        ok := false;
+        fs.finishInodeReadonly(ino, i');
+        reveal_valids();
+        reveal ValidFields();
+        return;
+      }
+      ok := true;
+      reveal_valids();
+      reveal ValidFields();
+    }"
+H078,daisy-nfsd,fs/typed_fs.dfy,zeroFreeSpace,TimedOut,benchmarks/real_projects/daisy-nfsd/src/fs/typed_fs.dfy,true,"{""calc_count"": 0, ""ensures_count"": 2, ""invariant_count"": 0, ""is_lemma"": false, ""lemma_call"": false, ""loop_count"": 0, ""nia_method_name"": false, ""nia_path"": false, ""nonlinear_ensures"": false, ""nonlinear_source"": false, ""quantifier_count"": 0, ""trigger_count"": 0}","    method zeroFreeSpace(txn: Txn, ino: Ino, sz_hint: uint64)
+      returns (done: bool)
+      modifies Repr
+      requires has_jrnl(txn)
+      requires Valid() ensures Valid()
+      ensures data == old(data)
+      ensures types == old(types)
+    {
+      reveal ValidFields();
+      reveal_valids();
+      var i := fs.startInode(txn, ino);
+      done := fs.zeroFreeSpace(txn, ino, i, sz_hint);
+      fs.finishInode(txn, ino, i);
+      reveal_valids();
+    }"

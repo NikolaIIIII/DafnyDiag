@@ -1,0 +1,204 @@
+{
+  "n_total_samples": 224,
+  "n_timed_out": 224,
+  "wilson_ci": [
+    {
+      "system": "z3_tuning",
+      "n_samples": 221,
+      "n_resolved": 41,
+      "fix_rate": "18.6%",
+      "ci_lower": "14.0%",
+      "ci_upper": "24.2%",
+      "wilson_95ci": "[14.0%, 24.2%]"
+    },
+    {
+      "system": "rule_only",
+      "n_samples": 221,
+      "n_resolved": 4,
+      "fix_rate": "1.8%",
+      "ci_lower": "0.7%",
+      "ci_upper": "4.6%",
+      "wilson_95ci": "[0.7%, 4.6%]"
+    },
+    {
+      "system": "llm_direct",
+      "n_samples": 0,
+      "n_resolved": 0,
+      "fix_rate": "N/A",
+      "ci_lower": "N/A",
+      "ci_upper": "N/A",
+      "wilson_95ci": "N/A"
+    },
+    {
+      "system": "dafnydiag_full",
+      "n_samples": 0,
+      "n_resolved": 0,
+      "fix_rate": "N/A",
+      "ci_lower": "N/A",
+      "ci_upper": "N/A",
+      "wilson_95ci": "N/A"
+    }
+  ],
+  "mcnemar": [
+    {
+      "system_a": "z3_tuning",
+      "system_b": "rule_only",
+      "n_common": 221,
+      "a_only_wins": 40,
+      "b_only_wins": 3,
+      "both_win": 1,
+      "both_lose": 177,
+      "mcnemar_chi2": 30.1395,
+      "mcnemar_p": 0.0,
+      "mcnemar_sig": "yes",
+      "fisher_p": 0.0,
+      "fisher_sig": "yes"
+    }
+  ],
+  "category_breakdown": [
+    {
+      "category": "N/A",
+      "system": "z3_tuning",
+      "n_samples": 178,
+      "n_resolved": 33,
+      "fix_rate": "18.5%",
+      "ci_lower": "13.5%",
+      "ci_upper": "24.9%"
+    },
+    {
+      "category": "N/A",
+      "system": "rule_only",
+      "n_samples": 178,
+      "n_resolved": 4,
+      "fix_rate": "2.2%",
+      "ci_lower": "0.9%",
+      "ci_upper": "5.6%"
+    },
+    {
+      "category": "N/A",
+      "system": "llm_direct",
+      "n_samples": 0,
+      "n_resolved": 0,
+      "fix_rate": "N/A",
+      "ci_lower": "N/A",
+      "ci_upper": "N/A"
+    },
+    {
+      "category": "N/A",
+      "system": "dafnydiag_full",
+      "n_samples": 0,
+      "n_resolved": 0,
+      "fix_rate": "N/A",
+      "ci_lower": "N/A",
+      "ci_upper": "N/A"
+    },
+    {
+      "category": "missing_lemma",
+      "system": "z3_tuning",
+      "n_samples": 29,
+      "n_resolved": 2,
+      "fix_rate": "6.9%",
+      "ci_lower": "1.9%",
+      "ci_upper": "22.0%"
+    },
+    {
+      "category": "missing_lemma",
+      "system": "rule_only",
+      "n_samples": 29,
+      "n_resolved": 0,
+      "fix_rate": "0.0%",
+      "ci_lower": "0.0%",
+      "ci_upper": "11.7%"
+    },
+    {
+      "category": "missing_lemma",
+      "system": "llm_direct",
+      "n_samples": 0,
+      "n_resolved": 0,
+      "fix_rate": "N/A",
+      "ci_lower": "N/A",
+      "ci_upper": "N/A"
+    },
+    {
+      "category": "missing_lemma",
+      "system": "dafnydiag_full",
+      "n_samples": 0,
+      "n_resolved": 0,
+      "fix_rate": "N/A",
+      "ci_lower": "N/A",
+      "ci_upper": "N/A"
+    },
+    {
+      "category": "missing_loop_invariant",
+      "system": "z3_tuning",
+      "n_samples": 4,
+      "n_resolved": 2,
+      "fix_rate": "50.0%",
+      "ci_lower": "15.0%",
+      "ci_upper": "85.0%"
+    },
+    {
+      "category": "missing_loop_invariant",
+      "system": "rule_only",
+      "n_samples": 4,
+      "n_resolved": 0,
+      "fix_rate": "0.0%",
+      "ci_lower": "0.0%",
+      "ci_upper": "49.0%"
+    },
+    {
+      "category": "missing_loop_invariant",
+      "system": "llm_direct",
+      "n_samples": 0,
+      "n_resolved": 0,
+      "fix_rate": "N/A",
+      "ci_lower": "N/A",
+      "ci_upper": "N/A"
+    },
+    {
+      "category": "missing_loop_invariant",
+      "system": "dafnydiag_full",
+      "n_samples": 0,
+      "n_resolved": 0,
+      "fix_rate": "N/A",
+      "ci_lower": "N/A",
+      "ci_upper": "N/A"
+    },
+    {
+      "category": "missing_trigger",
+      "system": "z3_tuning",
+      "n_samples": 10,
+      "n_resolved": 4,
+      "fix_rate": "40.0%",
+      "ci_lower": "16.8%",
+      "ci_upper": "68.7%"
+    },
+    {
+      "category": "missing_trigger",
+      "system": "rule_only",
+      "n_samples": 10,
+      "n_resolved": 0,
+      "fix_rate": "0.0%",
+      "ci_lower": "0.0%",
+      "ci_upper": "27.8%"
+    },
+    {
+      "category": "missing_trigger",
+      "system": "llm_direct",
+      "n_samples": 0,
+      "n_resolved": 0,
+      "fix_rate": "N/A",
+      "ci_lower": "N/A",
+      "ci_upper": "N/A"
+    },
+    {
+      "category": "missing_trigger",
+      "system": "dafnydiag_full",
+      "n_samples": 0,
+      "n_resolved": 0,
+      "fix_rate": "N/A",
+      "ci_lower": "N/A",
+      "ci_upper": "N/A"
+    }
+  ]
+}

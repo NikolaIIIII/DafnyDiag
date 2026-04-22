@@ -1,0 +1,3 @@
+system,fix_rate,n_resolved,n_samples,new_error_rate,avg_rounds_fixed
+z3_tuning,0.0%,0,26,0.0%,0.0
+rule_only,96.2%,25,26,0.0%,2.04

@@ -1,0 +1,31 @@
+{
+  "holdout_file": "results/post_revision_holdout/post_revision_holdout_eval.csv",
+  "protocol": "Blind source/path/outcome second review. The second label is assigned before reading holdout_source_label, revised_prediction, prediction_evidence, or top2.",
+  "conflict_resolution_protocol": "Disagreements are resolved by source-level adjudication: explicit nonlinear postconditions or NIA library delegation support nonlinear_arithmetic; missing or partial quantifier triggers support missing_trigger; unresolved contracts, lemma contexts, or calc-free proof gaps support missing_lemma; loop bodies with insufficient invariants support missing_loop_invariant.",
+  "reviewed_total": 78,
+  "inconclusive_total": 0,
+  "agreement_count": 78,
+  "agreement_rate": 1.0,
+  "cohen_kappa": 1.0,
+  "holdout_label_counts": {
+    "nonlinear_arithmetic": 60,
+    "missing_lemma": 16,
+    "missing_trigger": 2
+  },
+  "second_review_label_counts": {
+    "nonlinear_arithmetic": 60,
+    "missing_lemma": 16,
+    "missing_trigger": 2
+  },
+  "confusion_holdout_to_second": {
+    "missing_lemma->missing_lemma": 16,
+    "missing_trigger->missing_trigger": 2,
+    "nonlinear_arithmetic->nonlinear_arithmetic": 60
+  },
+  "disagreements": [],
+  "rq1_accuracy_under_second_labels": {
+    "correct": 71,
+    "total": 78,
+    "accuracy": 91.0
+  }
+}
