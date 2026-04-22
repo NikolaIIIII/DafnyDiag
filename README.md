@@ -5,7 +5,7 @@ signals, Boogie/SMT evidence, rule-based scoring, optional LLM corroboration,
 and validation by rerunning Dafny on candidate repairs.
 
 This directory is a cleaned artifact export. It keeps the code, annotations,
-benchmark snapshots, paper sources, and result summaries needed to inspect and
+benchmark snapshots, paper figures, and result summaries needed to inspect and
 reproduce the paper's main claims. Large solver logs, debug runs, LaTeX build
 files, nested Git histories, and local machine paths were excluded.
 
@@ -21,7 +21,7 @@ files, nested Git histories, and local machine paths were excluded.
 - `benchmarks/real_projects/`: selected real-project snapshots used by the
   paper.
 - `results/`: compact result summaries for paper tables and audits.
-- `QRS2026/`: paper source, final PDF, class file, and referenced figures.
+- `QRS2026/`: paper class file and referenced figures.
 
 ## Setup
 
